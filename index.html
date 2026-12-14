@@ -1,0 +1,3336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Pomodoro — Giấy Note Tối Giản</title>
+  <style>
+    /* =========================================================================
+       PHẦN 1: GIAO DIỆN & BẢNG MÀU (DỄ CHỈNH SỬA)
+       Phong cách sổ tay giấy note tối giản, độ tương phản thấp, dịu mắt:
+       - Khung & nền trung tính hoàn toàn (kem ấm + chỉ khâu be mờ).
+       - Giữ 1 điểm nhấn nhỏ là chiếc ghim sao vải wash nhạt ở góc sổ.
+       - Màu pastel chỉ xuất hiện tinh tế qua chấm tròn & vạch màu môn học.
+       ========================================================================= */
+    :root {
+      /* Nền giấy sổ tay chấm bi */
+      --bg-paper: #FAF6F0;
+      --bg-dot: #E2DACD;
+
+      /* Khung trang giấy note sạch, không còn viền xanh đậm */
+      --card-bg: #FFFDF9;
+      --card-border: #E6DDD0;
+      --card-stitch: rgba(166, 146, 126, 0.28);
+      --paper-shadow: 0 6px 20px rgba(82, 59, 49, 0.06);
+
+      /* Bảng màu Pastel cực dịu theo chế độ đồng hồ */
+      --focus-accent: #84A97E;       /* Xanh lá xô thơm (Tập trung) */
+      --focus-soft: #F3F7F1;
+      --short-accent: #CF969C;       /* Hồng phấn đất (Nghỉ ngắn) */
+      --short-soft: #FAF3F4;
+      --long-accent: #8DA4BA;        /* Xanh mây trầm (Nghỉ dài) */
+      --long-soft: #F2F5F9;
+
+      /* Màu hiện tại (JS tự cập nhật khi đổi chế độ) */
+      --active-accent: var(--focus-accent);
+      --active-soft: var(--focus-soft);
+
+      /* Màu chữ & viền nâu sô-cô-la ấm */
+      --ink-main: #4A372B;
+      --ink-sub: #826E60;
+      --ink-muted: #A69588;
+      --outline-warm: #523B31;
+
+      /* Nút bấm & cảnh báo */
+      --btn-bg: #FFFDF9;
+      --btn-hover: #F5EFE5;
+      --danger: #C26B6B;
+      --danger-soft: #FCEFEF;
+
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+
+      /* Font chữ gọn gàng, chạy tốt hoàn toàn offline */
+      --font-sans: "Quicksand", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 24px 16px 50px;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Thanh tiêu đề sổ tay */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #F4EDE1;
+      border: 1.5px solid #E2D6C3;
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(82, 59, 49, 0.06);
+    }
+
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 8px;
+      border: 1px dashed rgba(130, 110, 96, 0.35);
+      pointer-events: none;
+    }
+
+    .brand h1 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink-main);
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bố cục 2 cột trên máy tính, 1 cột trên điện thoại */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 435px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       THẺ TRANG GIẤY NOTE SẠCH & NHẸ MẮT
+       - Không dùng khung viền xanh đậm; thay bằng giấy trắng ngà + viền be mảnh
+         và 1 đường chỉ khâu rất mờ bên trong để giữ chất sổ tay thủ công.
+       ========================================================================= */
+    .paper-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px 22px;
+      box-shadow: var(--paper-shadow);
+    }
+
+    /* Đường chỉ khâu thủ công siêu mảnh cùng tông giấy (không gây rối mắt) */
+    .paper-card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 12px;
+      border: 1px dashed var(--card-stitch);
+      pointer-events: none;
+    }
+
+    /* Miếng băng dính washi kem nhạt tinh tế ở đỉnh thẻ Nhật ký */
+    .paper-card.journal-card::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(1.2deg);
+      width: 88px;
+      height: 18px;
+      background: #F3EAD9;
+      border: 1px solid rgba(130, 110, 96, 0.18);
+      border-radius: 4px;
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Chiếc ghim băng đồng + ngôi sao vải wash nhạt nhỏ gọn ở góc trên trái */
+    .soft-pin-charm {
+      position: absolute;
+      top: -17px;
+      left: -11px;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.9;
+      filter: drop-shadow(0 2px 4px rgba(82, 59, 49, 0.14));
+    }
+
+    /* Nút bấm cơ bản */
+    button {
+      font-family: inherit;
+      color: var(--ink-main);
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, filter 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--card-border);
+      background: var(--btn-bg);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--btn-hover);
+      border-color: #D6C9B4;
+    }
+
+    .btn-primary {
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+      color: #FFFDF9;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(0.95);
+      background: var(--active-accent);
+      border-color: var(--active-accent);
+    }
+
+    .btn-save-early {
+      background: #FBF4DE;
+      border-color: #E3D3A3;
+      color: var(--ink-main);
+    }
+
+    .btn-save-early:hover:not(:disabled) {
+      background: #F7ECC8;
+      border-color: #D4C085;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    .btn-link-subtle {
+      border: none;
+      background: transparent;
+      color: var(--ink-sub);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .btn-link-subtle:hover {
+      color: var(--ink-main);
+    }
+
+    .kbd {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(82, 59, 49, 0.08);
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    /* Tabs chọn chế độ Pomodoro */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #F4EFE6;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+    }
+
+    .mode-tab.active {
+      background: var(--card-bg);
+      color: var(--ink-main);
+      box-shadow: 0 2px 6px rgba(82, 59, 49, 0.07);
+    }
+
+    /* Đồng hồ chính */
+    .timer-stage {
+      text-align: center;
+      padding: 16px 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--active-soft);
+      border: 1px dashed rgba(82, 59, 49, 0.16);
+      margin-bottom: 16px;
+    }
+
+    .timer-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
+    .status-dot.running {
+      background: var(--active-accent);
+      box-shadow: 0 0 0 4px rgba(132, 169, 126, 0.24);
+    }
+
+    .timer-digits {
+      font-family: var(--font-mono);
+      font-size: clamp(2.6rem, 7vw, 3.55rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-main);
+      line-height: 1.15;
+      margin: 4px 0 8px;
+    }
+
+    .elapsed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(82, 59, 49, 0.12);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: rgba(255, 253, 249, 0.88);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(82, 59, 49, 0.1);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--active-accent);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    /* Ô nhập tên phiên học + chip môn gọn (nền kem đồng nhất + 1 chấm màu nhỏ) */
+    .field-block {
+      margin-bottom: 14px;
+    }
+
+    .field-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .subject-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .subject-live-dot {
+      position: absolute;
+      left: 12px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .text-input, .num-input, .select-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+      background: #FFFDF9;
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      outline: none;
+    }
+
+    .text-input.with-dot {
+      padding-left: 29px;
+    }
+
+    .text-input:focus, .num-input:focus, .select-input:focus {
+      border-color: var(--focus-accent);
+      box-shadow: 0 0 0 3px rgba(132, 169, 126, 0.16);
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Giảm rối màu: chip dùng nền kem đồng nhất + chấm màu nhỏ; chỉ lên màu nền dịu khi đang chọn */
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #E7DFD2;
+      background: #FAF7F1;
+      color: var(--ink-sub);
+    }
+
+    .tag-chip:hover {
+      background: var(--chip-bg, #F5EFE5);
+      border-color: var(--chip-border, #DDD2C0);
+      color: var(--ink-main);
+    }
+
+    .tag-chip.selected {
+      background: var(--chip-bg, #F3F7F1);
+      border-color: var(--chip-accent, var(--focus-accent));
+      color: var(--ink-main);
+    }
+
+    .tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--chip-accent, var(--focus-accent));
+      flex-shrink: 0;
+    }
+
+    /* Cụm nút điều khiển đồng hồ */
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .timer-controls-secondary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .dashed-divider {
+      border: none;
+      border-top: 1.5px dashed #E4DACB;
+      margin: 16px 0;
+    }
+
+    /* Cài đặt preset & thời gian */
+    .section-mini-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--card-border);
+      background: #FAF6F0;
+      color: var(--ink-main);
+    }
+
+    .preset-btn.active {
+      background: var(--focus-soft);
+      border-color: var(--focus-accent);
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .duration-box label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-bottom: 4px;
+    }
+
+    .duration-box input {
+      text-align: center;
+      padding: 7px 6px;
+      font-weight: 700;
+    }
+
+    /* Cài đặt chuông báo */
+    .bell-panel {
+      background: #FAF6F0;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bell-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bell-row .select-input {
+      width: auto;
+      flex: 1;
+      min-width: 145px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--ink-sub);
+      width: 100%;
+    }
+
+    .volume-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--focus-accent);
+    }
+
+    /* =========================================================================
+       PHẦN SỔ NHẬT KÝ (NGÀY / TUẦN / THÁNG)
+       ========================================================================= */
+    .journal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #F4EFE6;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .view-tab.active {
+      background: var(--card-bg);
+      color: var(--ink-main);
+      box-shadow: 0 2px 5px rgba(82, 59, 49, 0.07);
+    }
+
+    .period-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .period-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .period-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: #FAF6F0;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    /* Thanh tóm tắt môn học: nền kem trung tính + chấm màu pastel nhỏ -> cực kỳ sạch mắt */
+    .subject-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FAF7F1;
+      border: 1px solid #E6DDD0;
+      color: var(--ink-main);
+    }
+
+    .subject-pill-time {
+      color: var(--ink-sub);
+      font-weight: 600;
+    }
+
+    /* Danh sách thẻ giấy note: nền pastel siêu nhẹ + vạch màu bên trái phân biệt môn rõ ràng */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--subj-bg, #FCF9EE);
+      border: 1px solid var(--subj-border, #EAE2CA);
+      border-left: 4.5px solid var(--subj-accent, #84A97E);
+      border-radius: 12px;
+      padding: 12px 15px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .note-item:hover {
+      box-shadow: 0 3px 10px rgba(82, 59, 49, 0.07);
+    }
+
+    .note-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .note-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .early-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(82, 59, 49, 0.07);
+      color: var(--ink-sub);
+    }
+
+    .note-meta {
+      font-size: 0.86rem;
+      color: var(--ink-sub);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .note-memo {
+      font-size: 0.82rem;
+      color: var(--ink-sub);
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    .note-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .note-btn {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid rgba(82, 59, 49, 0.13);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    .note-btn:hover {
+      background: #FFFDF9;
+      border-color: rgba(82, 59, 49, 0.26);
+    }
+
+    .note-btn.delete:hover {
+      background: var(--danger-soft);
+      border-color: #E0ACAC;
+      color: var(--danger);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      border: 1.5px dashed #E2D8C8;
+      border-radius: var(--radius-md);
+      color: var(--ink-sub);
+      background: #FCF9F3;
+    }
+
+    .empty-state p {
+      margin-top: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Biểu đồ cột tuần (xanh lá xô thơm đơn sắc dịu mắt) */
+    .week-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 220px;
+      padding: 16px 10px 10px;
+      background: #FAF6F0;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 4px 2px;
+    }
+
+    .week-col:hover {
+      background: rgba(132, 169, 126, 0.12);
+    }
+
+    .week-bar-val {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      text-align: center;
+      min-height: 16px;
+    }
+
+    .week-bar-track {
+      width: 100%;
+      max-width: 38px;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: #EFE9DD;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .week-bar-fill {
+      width: 100%;
+      background: #9CC096;
+      border-radius: 9px 9px 0 0;
+      min-height: 0;
+      transition: height 0.25s ease;
+    }
+
+    .week-col.is-today .week-bar-fill {
+      background: #779F71;
+    }
+
+    .week-day-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .week-date-label {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    /* Lịch Heatmap Tháng (tông xanh lá xô thơm dịu) */
+    .month-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 0.92;
+      border-radius: 10px;
+      border: 1.5px solid var(--card-border);
+      background: #FAF6F0;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .day-cell:not(.empty):hover {
+      border-color: var(--outline-warm);
+    }
+
+    .day-cell.today {
+      border-color: var(--outline-warm);
+      box-shadow: inset 0 0 0 1px var(--outline-warm);
+    }
+
+    .day-cell.lv1 { background: #EDF5EB; border-color: #D6E7D2; }
+    .day-cell.lv2 { background: #D4E7D0; border-color: #B9D8B3; }
+    .day-cell.lv3 { background: #AED0A8; border-color: #93BC8C; }
+    .day-cell.lv4 { background: #7FA779; border-color: #699163; color: #FFFDF9; }
+
+    .day-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .day-dur {
+      font-size: 0.67rem;
+      font-weight: 600;
+      opacity: 0.92;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--ink-sub);
+    }
+
+    .legend-swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid rgba(82, 59, 49, 0.14);
+    }
+
+    /* Footer lưu ý & phím tắt */
+    .journal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #E4DACB;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       MODAL CHUNG (SỬA PHIÊN HỌC & QUẢN LÝ MÀU MÔN HỌC)
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 55, 43, 0.34);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 16px 38px rgba(74, 55, 43, 0.18);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .time-range-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .color-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .color-dot-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--dot-border);
+      background: var(--dot-bg);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .color-dot-btn::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot-accent);
+    }
+
+    .color-dot-btn.active {
+      box-shadow: 0 0 0 2px #FFFDF9, 0 0 0 3.5px var(--outline-warm);
+    }
+
+    .subject-manager-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      padding-right: 2px;
+    }
+
+    .subject-manager-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--row-bg);
+      border: 1px solid var(--row-border);
+      border-left: 4px solid var(--row-accent);
+    }
+
+    .subject-manager-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .subject-manager-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .add-subject-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Thông báo Toast góc dưới */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--outline-warm);
+      color: #FFFDF9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 150;
+      box-shadow: 0 8px 20px rgba(82, 59, 49, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       PHẦN 2: CẤU TRÚC HTML
+       ========================================================================= -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.2L14.5 8.5L20.3 9.3L16 13.4L17.1 19.2L12 16.4L6.9 19.2L8 13.4L3.7 9.3L9.5 8.5L12 3.2Z" fill="#8C9FB5" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sổ Tay Pomodoro</h1>
+          <p>Giấy note gọn mắt theo màu từng môn · lưu chính xác giờ, phút, giây</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btnManualAdd">+ Ghi thêm phiên</button>
+        <button class="btn btn-sm" id="btnExport">Xuất sao lưu (.json)</button>
+        <button class="btn btn-sm" id="btnImport">Nhập sao lưu</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- CỘT TRÁI: TRANG GIẤY ĐỒNG HỒ -->
+      <section class="paper-card" aria-label="Đồng hồ Pomodoro">
+        <!-- Điểm nhấn nhỏ duy nhất: ghim băng đồng + sao vải wash nhạt dịu mắt -->
+        <svg class="soft-pin-charm" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="softBrassPin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C6B091"/>
+              <stop offset="55%" stop-color="#9A8366"/>
+              <stop offset="100%" stop-color="#766148"/>
+            </linearGradient>
+          </defs>
+          <g transform="rotate(25 42 46)">
+            <rect x="27" y="12" width="21" height="68" rx="10.5" stroke="url(#softBrassPin)" stroke-width="4" fill="none"/>
+            <path d="M27 25 C27 13, 48 13, 48 25 L45 31 L30 31 Z" fill="url(#softBrassPin)" stroke="#68543C" stroke-width="1.2"/>
+            <circle cx="37.5" cy="72" r="4.5" fill="#FAF6F0" stroke="#856F53" stroke-width="2.6"/>
+          </g>
+          <!-- Ngôi sao vải denim wash nhạt -->
+          <path d="M56 28 L64.5 45 L83 47.5 L69.5 60 L73 78.5 L56 69.5 L39 78.5 L42.5 60 L29 47.5 L47.5 45 Z"
+                fill="#8EA1B6" stroke="#EEF2F6" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M56 37 L61.5 48 L73.5 49.5 L64.8 57.8 L67 69.5 L56 63.5 L45 69.5 L47.2 57.8 L38.5 49.5 L50.5 48 Z"
+                fill="#768BA3" stroke="rgba(255,253,249,0.6)" stroke-width="1" stroke-dasharray="2.2 2"/>
+        </svg>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="focus" role="tab">Tập trung <span class="kbd">1</span></button>
+          <button class="mode-tab" data-mode="shortBreak" role="tab">Nghỉ ngắn <span class="kbd">2</span></button>
+          <button class="mode-tab" data-mode="longBreak" role="tab">Nghỉ dài <span class="kbd">3</span></button>
+        </div>
+
+        <div class="timer-stage">
+          <div class="timer-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Sẵn sàng bắt đầu</span>
+          </div>
+          <div class="timer-digits" id="timerDisplay">52:00</div>
+          <div class="elapsed-pill" id="elapsedPill">Đã học phiên này: 0 giây</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <div class="field-header-row">
+            <label class="field-label" for="sessionTitleInput">Đang học / làm gì?</label>
+            <button type="button" class="btn-link-subtle" id="btnManageSubjects">Màu môn học</button>
+          </div>
+          <div class="subject-input-wrap">
+            <span class="subject-live-dot" id="subjectLiveDot"></span>
+            <input
+              type="text"
+              id="sessionTitleInput"
+              class="text-input with-dot"
+              placeholder="Ví dụ: Ôn từ vựng, Reading, Toán..."
+              maxlength="80"
+            />
+          </div>
+          <div class="tag-chips" id="tagChips"></div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btnStartPause">
+            <span id="startPauseLabel">Bắt đầu</span> <span class="kbd">Space</span>
+          </button>
+          <button class="btn" id="btnReset" title="Đặt lại đồng hồ (không lưu)">
+            Đặt lại <span class="kbd">R</span>
+          </button>
+        </div>
+
+        <div class="timer-controls-secondary">
+          <button class="btn btn-save-early" id="btnSaveEarly" disabled>
+            <span id="saveEarlyLabel">✓ Hoàn thành &amp; Lưu</span> <span class="kbd">S</span>
+          </button>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <!-- Cài đặt thời gian Pomodoro -->
+        <div class="section-mini-title">
+          <span>Cài đặt Pomodoro (phút)</span>
+          <span style="font-weight:500; color:var(--ink-muted);">Tự động lưu</span>
+        </div>
+
+        <div class="preset-row" id="presetRow"></div>
+
+        <div class="duration-grid">
+          <div class="duration-box">
+            <label for="inputFocusMin">Tập trung</label>
+            <input type="number" id="inputFocusMin" class="num-input" min="1" max="360" value="52" />
+          </div>
+          <div class="duration-box">
+            <label for="inputShortMin">Nghỉ ngắn</label>
+            <input type="number" id="inputShortMin" class="num-input" min="1" max="120" value="17" />
+          </div>
+          <div class="duration-box">
+            <label for="inputLongMin">Nghỉ dài</label>
+            <input type="number" id="inputLongMin" class="num-input" min="1" max="180" value="25" />
+          </div>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <!-- Cài đặt chuông báo -->
+        <div class="section-mini-title">
+          <span>Chuông báo hết giờ</span>
+          <button class="btn btn-sm" id="btnToggleBell">🔔 Đang bật</button>
+        </div>
+
+        <div class="bell-panel">
+          <div class="bell-row">
+            <select id="bellSoundSelect" class="select-input" aria-label="Chọn kiểu chuông">
+              <option value="chime">Chuông gió êm dịu</option>
+              <option value="piano">Hợp âm Piano ấm</option>
+              <option value="classic">Chuông cổ điển</option>
+            </select>
+            <button class="btn btn-sm" id="btnTestBell">Thử chuông</button>
+          </div>
+          <div class="volume-wrap">
+            <span>Âm lượng</span>
+            <input type="range" id="bellVolume" min="0" max="1" step="0.05" value="0.7" />
+            <span id="bellVolumeLabel">70%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI: SỔ NHẬT KÝ NGÀY / TUẦN / THÁNG -->
+      <section class="paper-card journal-card" aria-label="Sổ nhật ký học tập">
+        <div class="journal-header">
+          <div class="view-tabs" role="tablist">
+            <button class="view-tab active" data-view="day">Ngày</button>
+            <button class="view-tab" data-view="week">Tuần</button>
+            <button class="view-tab" data-view="month">Tháng</button>
+          </div>
+          <div id="journalExtraAction"></div>
+        </div>
+
+        <!-- Nội dung từng tab được render động bởi JournalUI -->
+        <div id="journalBody"></div>
+
+        <div class="journal-footer">
+          <span>Dữ liệu tự lưu trên trình duyệt (giữ nguyên kho lưu cũ).</span>
+          <span>Space: Chạy/Dừng · S: Lưu sớm · R: Đặt lại</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL THÊM / SỬA PHIÊN HỌC -->
+  <div class="modal-backdrop" id="sessionModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+      <div class="modal-title">
+        <span id="modalTitleText">Sửa phiên học</span>
+        <button class="btn btn-sm" id="btnCloseModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="sessionForm">
+        <input type="hidden" id="editSessionId" />
+
+        <div class="field-block">
+          <label class="field-label" for="modalTitleInput">Nội dung / Môn học</label>
+          <input type="text" id="modalTitleInput" class="text-input" required maxlength="80" placeholder="Ví dụ: Ôn từ vựng" />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Màu pastel cho môn này</label>
+          <div class="color-swatch-row" id="modalColorSwatches"></div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="modalDateInput">Ngày</label>
+          <input type="date" id="modalDateInput" class="text-input" required />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Khung giờ</label>
+          <div class="time-range-grid">
+            <input type="time" step="1" id="modalStartTime" class="text-input" aria-label="Giờ bắt đầu" />
+            <input type="time" step="1" id="modalEndTime" class="text-input" aria-label="Giờ kết thúc" />
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label">Thời lượng</label>
+          <div class="hms-grid">
+            <div>
+              <label class="field-label" for="modalHours" style="font-weight:500;">Giờ</label>
+              <input type="number" id="modalHours" class="num-input" min="0" max="23" value="0" />
+            </div>
+            <div>
+              <label class="field-label" for="modalMinutes" style="font-weight:500;">Phút</label>
+              <input type="number" id="modalMinutes" class="num-input" min="0" max="59" value="25" />
+            </div>
+            <div>
+              <label class="field-label" for="modalSeconds" style="font-weight:500;">Giây</label>
+              <input type="number" id="modalSeconds" class="num-input" min="0" max="59" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="modalNoteInput">Ghi chú ngắn (không bắt buộc)</label>
+          <input type="text" id="modalNoteInput" class="text-input" maxlength="160" placeholder="Cảm nhận, trang đã học, điều cần nhớ..." />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn" id="btnCancelModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu ghi chú</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL QUẢN LÝ MÀU TỪNG MÔN HỌC -->
+  <div class="modal-backdrop" id="subjectModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+      <div class="modal-title">
+        <span id="subjectModalTitle">Màu pastel từng môn học</span>
+        <button class="btn btn-sm" id="btnCloseSubjectModal" aria-label="Đóng">✕</button>
+      </div>
+
+      <form id="addSubjectForm" class="add-subject-row">
+        <input type="text" id="newSubjectInput" class="text-input" maxlength="40" placeholder="Thêm môn mới (ví dụ: Tiếng Pháp)..." />
+        <button type="submit" class="btn btn-primary btn-sm">Thêm</button>
+      </form>
+
+      <div class="subject-manager-list" id="subjectManagerList"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-sm" id="btnResetSubjectColors">Mặc định</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnDoneSubjectModal">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       PHẦN 3: CẤU HÌNH DỄ CHỈNH SỬA (APP_CONFIG)
+       - GIỮ NGUYÊN STORAGE_KEY = "pomodoro_paper_note_v2" để đọc lại 100% dữ liệu cũ!
+       - Bảng màu pastel được pha thêm nhiều sắc kem (rất nhẹ, không gây rối mắt).
+       ========================================================================= */
+    const APP_CONFIG = {
+      STORAGE_KEY: "pomodoro_paper_note_v2",
+      LEGACY_KEYS: ["pomodoro_note_data_v1", "pomodoro_note_sessions_v1"],
+
+      DEFAULT_SETTINGS: {
+        focusMin: 52,
+        shortBreakMin: 17,
+        longBreakMin: 25,
+        bellEnabled: true,
+        bellSound: "chime",
+        bellVolume: 0.7,
+        quickTags: null,
+        subjectColors: {}
+      },
+
+      // 10 tông Pastel pha kem siêu dịu (nền thẻ rất nhẹ, vạch màu bên trái rõ ràng)
+      SUBJECT_PALETTE: {
+        sage:      { name: "Xanh lá dịu",      bg: "#F5F9F3", border: "#DFEBD9", accent: "#88AE81" },
+        butter:    { name: "Vàng kem bơ",      bg: "#FDF9EC", border: "#EFE6C6", accent: "#CBB36C" },
+        sky:       { name: "Xanh mây nhạt",    bg: "#F4F8FC", border: "#DCE7F2", accent: "#84A5C4" },
+        rose:      { name: "Hồng đất dịu",     bg: "#FCF5F6", border: "#EFE0E3", accent: "#C9939D" },
+        lavender:  { name: "Tím oải hương",    bg: "#F8F6FC", border: "#E6E0F2", accent: "#A294C2" },
+        peach:     { name: "Cam đào sữa",      bg: "#FDF7F1", border: "#F0E2D4", accent: "#CC9D7C" },
+        mint:      { name: "Bạc hà khói",      bg: "#F3F9F7", border: "#DAEBE5", accent: "#7EAEA4" },
+        sand:      { name: "Nâu kem ấm",       bg: "#F9F6F1", border: "#E7DFD3", accent: "#B09B84" },
+        denim:     { name: "Xanh khói nhạt",   bg: "#F4F6FA", border: "#DCE2EC", accent: "#7E91AD" },
+        mauve:     { name: "Hồng khói nhạt",   bg: "#FAF5F9", border: "#EAE0E9", accent: "#B893AF" }
+      },
+
+      // Màu riêng dịu nhẹ cho thẻ "Nghỉ"
+      BREAK_THEME: { name: "Nghỉ", bg: "#F6F4F0", border: "#E5DFD6", accent: "#B4A79B" },
+
+      DEFAULT_SUBJECT_COLORS: {
+        "ôn từ vựng": "sage",
+        "reading":    "butter",
+        "listening":  "sky",
+        "writing":    "rose",
+        "speaking":   "lavender",
+        "toán":       "peach",
+        "văn":        "mint",
+        "đọc sách":   "sand"
+      },
+
+      DEFAULT_QUICK_TAGS: [
+        "Ôn từ vựng",
+        "Reading",
+        "Listening",
+        "Writing",
+        "Speaking",
+        "Toán",
+        "Văn",
+        "Đọc sách"
+      ],
+
+      PRESETS: [
+        { label: "52 / 17", focus: 52, shortBreak: 17, longBreak: 25 },
+        { label: "50 / 10", focus: 50, shortBreak: 10, longBreak: 20 },
+        { label: "25 / 5",  focus: 25, shortBreak: 5,  longBreak: 15 },
+        { label: "90 / 20", focus: 90, shortBreak: 20, longBreak: 30 }
+      ],
+
+      HEATMAP_LEVELS_SEC: [1, 1800, 5400, 10800],
+
+      // Khoảng trống tối thiểu (giây) giữa các phiên học để tự tính là "Nghỉ"
+      MIN_AUTO_BREAK_SEC: 10
+    };
+
+    /* =========================================================================
+       PHẦN 4: QUẢN LÝ MÀU SẮC TỪNG MÔN HỌC (SubjectTheme)
+       ========================================================================= */
+    const SubjectTheme = {
+      normalizeKey(name) {
+        return String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+      },
+
+      getQuickTags() {
+        const custom = StorageModule.state.settings.quickTags;
+        if (Array.isArray(custom) && custom.length > 0) return custom;
+        return [...APP_CONFIG.DEFAULT_QUICK_TAGS];
+      },
+
+      getColorKey(subjectName) {
+        const key = this.normalizeKey(subjectName);
+        const paletteKeys = Object.keys(APP_CONFIG.SUBJECT_PALETTE);
+        if (!key) return "butter";
+
+        const userMap = StorageModule.state.settings.subjectColors || {};
+        if (userMap[key] && APP_CONFIG.SUBJECT_PALETTE[userMap[key]]) {
+          return userMap[key];
+        }
+        if (APP_CONFIG.DEFAULT_SUBJECT_COLORS[key]) {
+          return APP_CONFIG.DEFAULT_SUBJECT_COLORS[key];
+        }
+        const combined = { ...APP_CONFIG.DEFAULT_SUBJECT_COLORS, ...userMap };
+        const sortedKnown = Object.keys(combined).sort((a, b) => b.length - a.length);
+        for (const known of sortedKnown) {
+          if (known && (key.startsWith(known) || key.includes(known))) {
+            const cKey = combined[known];
+            if (APP_CONFIG.SUBJECT_PALETTE[cKey]) return cKey;
+          }
+        }
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) {
+          hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+        }
+        return paletteKeys[hash % paletteKeys.length];
+      },
+
+      getTheme(subjectName, sessionType = "focus") {
+        if (sessionType === "break" || this.normalizeKey(subjectName) === "nghỉ") {
+          return { key: "break", ...APP_CONFIG.BREAK_THEME };
+        }
+        const colorKey = this.getColorKey(subjectName);
+        return {
+          key: colorKey,
+          ...(APP_CONFIG.SUBJECT_PALETTE[colorKey] || APP_CONFIG.SUBJECT_PALETTE.butter)
+        };
+      },
+
+      setColorForSubject(subjectName, colorKey) {
+        const key = this.normalizeKey(subjectName);
+        if (!key || !APP_CONFIG.SUBJECT_PALETTE[colorKey]) return;
+        if (!StorageModule.state.settings.subjectColors) {
+          StorageModule.state.settings.subjectColors = {};
+        }
+        StorageModule.state.settings.subjectColors[key] = colorKey;
+        StorageModule.save();
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 5: HÀM TIỆN ÍCH THỜI GIAN (TimeUtils)
+       ========================================================================= */
+    const TimeUtils = {
+      pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+      },
+
+      toDateKey(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = this.pad2(dateObj.getMonth() + 1);
+        const d = this.pad2(dateObj.getDate());
+        return `${y}-${m}-${d}`;
+      },
+
+      parseDateKey(dateKey) {
+        const [y, m, d] = dateKey.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      },
+
+      formatClockHMS(dateObj = new Date()) {
+        return `${this.pad2(dateObj.getHours())}:${this.pad2(dateObj.getMinutes())}:${this.pad2(dateObj.getSeconds())}`;
+      },
+
+      // Đổi chuỗi "HH:MM" hoặc "HH:MM:SS" sang tổng giây trong ngày (-1 nếu trống/lỗi)
+      clockToSeconds(timeStr) {
+        if (!timeStr || typeof timeStr !== "string") return -1;
+        const parts = timeStr.trim().split(":").map(Number);
+        if (parts.length < 2 || parts.some((n) => !Number.isFinite(n))) return -1;
+        const h = parts[0] || 0;
+        const m = parts[1] || 0;
+        const s = parts[2] || 0;
+        if (h < 0 || h > 23 || m < 0 || m > 59 || s < 0 || s > 59) return -1;
+        return h * 3600 + m * 60 + s;
+      },
+
+      secondsToClockHMS(totalSec) {
+        const clamped = Math.max(0, Math.min(86399, Math.floor(totalSec)));
+        const h = Math.floor(clamped / 3600);
+        const m = Math.floor((clamped % 3600) / 60);
+        const s = clamped % 60;
+        return `${this.pad2(h)}:${this.pad2(m)}:${this.pad2(s)}`;
+      },
+
+      formatTimerDigits(totalSeconds) {
+        const safe = Math.max(0, Math.ceil(totalSeconds));
+        const h = Math.floor(safe / 3600);
+        const m = Math.floor((safe % 3600) / 60);
+        const s = safe % 60;
+        if (h > 0) {
+          return `${this.pad2(h)}:${this.pad2(m)}:${this.pad2(s)}`;
+        }
+        return `${this.pad2(m)}:${this.pad2(s)}`;
+      },
+
+      // Định dạng đồng hồ đếm xuôi (sau khi hết đếm ngược)
+      formatTimerDigitsUp(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        const h = Math.floor(safe / 3600);
+        const m = Math.floor((safe % 3600) / 60);
+        const s = safe % 60;
+        if (h > 0) {
+          return `+${this.pad2(h)}:${this.pad2(m)}:${this.pad2(s)}`;
+        }
+        return `+${this.pad2(m)}:${this.pad2(s)}`;
+      },
+
+      splitHMS(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        return {
+          h: Math.floor(safe / 3600),
+          m: Math.floor((safe % 3600) / 60),
+          s: safe % 60
+        };
+      },
+
+      formatDurationVN(totalSeconds, showZeroText = "0 giây") {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        if (safe === 0) return showZeroText;
+        const { h, m, s } = this.splitHMS(safe);
+        const parts = [];
+        if (h > 0) parts.push(`${h} giờ`);
+        if (m > 0 || (h > 0 && s > 0)) parts.push(`${m} phút`);
+        if (s > 0 || parts.length === 0) parts.push(`${s} giây`);
+        return parts.join(" ");
+      },
+
+      formatDurationCompact(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        if (safe === 0) return "";
+        const { h, m, s } = this.splitHMS(safe);
+        if (h > 0) return m > 0 ? `${h}g ${m}p` : (s > 0 ? `${h}g ${s}s` : `${h}g`);
+        if (m > 0) return s > 0 ? `${m}p ${s}s` : `${m}p`;
+        return `${s}s`;
+      },
+
+      formatVietnameseDate(dateKey) {
+        const d = this.parseDateKey(dateKey);
+        const weekdays = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+        return `${weekdays[d.getDay()]}, ${this.pad2(d.getDate())}/${this.pad2(d.getMonth() + 1)}/${d.getFullYear()}`;
+      },
+
+      addDays(dateKey, delta) {
+        const d = this.parseDateKey(dateKey);
+        d.setDate(d.getDate() + delta);
+        return this.toDateKey(d);
+      },
+
+      getMondayOfWeek(dateKey) {
+        const d = this.parseDateKey(dateKey);
+        const day = d.getDay();
+        const diff = day === 0 ? -6 : 1 - day;
+        d.setDate(d.getDate() + diff);
+        return this.toDateKey(d);
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 6: QUẢN LÝ DỮ LIỆU & SAO LƯU (StorageModule)
+       ========================================================================= */
+    const StorageModule = {
+      state: {
+        settings: { ...APP_CONFIG.DEFAULT_SETTINGS, subjectColors: {} },
+        sessions: [],
+        dismissedGaps: [],
+        activeTimer: null
+      },
+
+      normalizeSession(raw) {
+        let durationSeconds = Number(raw.durationSeconds);
+        if (!Number.isFinite(durationSeconds) || durationSeconds < 0) {
+          const mins = Number(raw.durationMinutes ?? raw.minutes ?? 0);
+          durationSeconds = Math.max(0, Math.round(mins * 60));
+        } else {
+          durationSeconds = Math.floor(durationSeconds);
+        }
+
+        const cleanTitle = (raw.title || (raw.type === "break" ? "Nghỉ" : "Phiên tập trung")).trim();
+        const isBreak = raw.type === "break" || SubjectTheme.normalizeKey(cleanTitle) === "nghỉ";
+
+        return {
+          id: raw.id || `s_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          type: isBreak ? "break" : "focus",
+          date: raw.date || TimeUtils.toDateKey(),
+          title: isBreak ? "Nghỉ" : cleanTitle,
+          note: (raw.note || "").trim(),
+          startTime: raw.startTime || "",
+          endTime: raw.endTime || "",
+          durationSeconds,
+          savedEarly: isBreak ? false : Boolean(raw.savedEarly),
+          createdAt: raw.createdAt || Date.now()
+        };
+      },
+
+      load() {
+        try {
+          let rawText = localStorage.getItem(APP_CONFIG.STORAGE_KEY);
+          if (!rawText) {
+            for (const legacyKey of APP_CONFIG.LEGACY_KEYS) {
+              const found = localStorage.getItem(legacyKey);
+              if (found) {
+                rawText = found;
+                break;
+              }
+            }
+          }
+
+          if (rawText) {
+            const parsed = JSON.parse(rawText);
+            if (Array.isArray(parsed)) {
+              this.state.sessions = parsed.map((item) => this.normalizeSession(item));
+            } else if (parsed && typeof parsed === "object") {
+              this.state.settings = {
+                ...APP_CONFIG.DEFAULT_SETTINGS,
+                ...(parsed.settings || {}),
+                subjectColors: { ...((parsed.settings && parsed.settings.subjectColors) || {}) }
+              };
+              const list = Array.isArray(parsed.sessions) ? parsed.sessions : [];
+              this.state.sessions = list.map((item) => this.normalizeSession(item));
+              this.state.dismissedGaps = Array.isArray(parsed.dismissedGaps) ? parsed.dismissedGaps : [];
+              this.state.activeTimer = (parsed.activeTimer && typeof parsed.activeTimer === "object") ? parsed.activeTimer : null;
+            }
+          }
+        } catch (err) {
+          console.error("Không thể đọc dữ liệu đã lưu:", err);
+        }
+      },
+
+      save() {
+        try {
+          localStorage.setItem(APP_CONFIG.STORAGE_KEY, JSON.stringify(this.state));
+        } catch (err) {
+          console.error("Không thể lưu dữ liệu:", err);
+        }
+      },
+
+      addSession(sessionData) {
+        const entry = this.normalizeSession(sessionData);
+        this.state.sessions.unshift(entry);
+        this.save();
+        return entry;
+      },
+
+      updateSession(id, updates) {
+        const idx = this.state.sessions.findIndex((s) => s.id === id);
+        if (idx === -1) return null;
+        this.state.sessions[idx] = this.normalizeSession({
+          ...this.state.sessions[idx],
+          ...updates,
+          id
+        });
+        this.save();
+        return this.state.sessions[idx];
+      },
+
+      deleteSession(id) {
+        this.state.sessions = this.state.sessions.filter((s) => s.id !== id);
+        this.save();
+      },
+
+      getByDate(dateKey) {
+        return this.state.sessions
+          .filter((s) => s.date === dateKey)
+          .sort((a, b) => {
+            const bEnd = TimeUtils.clockToSeconds(b.endTime || b.startTime);
+            const aEnd = TimeUtils.clockToSeconds(a.endTime || a.startTime);
+            if (bEnd !== aEnd) return bEnd - aEnd;
+            const bStart = TimeUtils.clockToSeconds(b.startTime);
+            const aStart = TimeUtils.clockToSeconds(a.startTime);
+            if (bStart !== aStart) return bStart - aStart;
+            return (b.createdAt || 0) - (a.createdAt || 0);
+          });
+      },
+
+      isBreak(session) {
+        return session && (session.type === "break" || SubjectTheme.normalizeKey(session.title) === "nghỉ");
+      },
+
+      isGapDismissed(gapKey) {
+        return Array.isArray(this.state.dismissedGaps) && this.state.dismissedGaps.includes(gapKey);
+      },
+
+      dismissGap(gapKey) {
+        if (!Array.isArray(this.state.dismissedGaps)) {
+          this.state.dismissedGaps = [];
+        }
+        if (!this.state.dismissedGaps.includes(gapKey)) {
+          this.state.dismissedGaps.push(gapKey);
+          this.save();
+        }
+      },
+
+      // Tự động tính các khoảng thời gian không bấm đồng hồ học thành "Nghỉ"
+      buildDailyTimeline(dateKey) {
+        const realSessions = this.getByDate(dateKey);
+        const intervals = [];
+
+        realSessions.forEach((s) => {
+          let startSec = TimeUtils.clockToSeconds(s.startTime);
+          let endSec = TimeUtils.clockToSeconds(s.endTime);
+          if (startSec >= 0 && endSec < 0 && s.durationSeconds > 0) {
+            endSec = Math.min(86400, startSec + s.durationSeconds);
+          } else if (startSec < 0 && endSec >= 0 && s.durationSeconds > 0) {
+            startSec = Math.max(0, endSec - s.durationSeconds);
+          }
+          if (startSec >= 0 && endSec >= 0) {
+            if (endSec < startSec) endSec = 86400; // Phiên xuyên qua 00:00
+            if (endSec > startSec) {
+              intervals.push({ start: startSec, end: endSec });
+            }
+          }
+        });
+
+        // Gộp các khoảng thời gian liền kề / chồng lấn
+        intervals.sort((a, b) => a.start - b.start || a.end - b.end);
+        const merged = [];
+        intervals.forEach((iv) => {
+          if (merged.length === 0 || iv.start > merged[merged.length - 1].end) {
+            merged.push({ start: iv.start, end: iv.end });
+          } else if (iv.end > merged[merged.length - 1].end) {
+            merged[merged.length - 1].end = iv.end;
+          }
+        });
+
+        const minGap = APP_CONFIG.MIN_AUTO_BREAK_SEC || 10;
+        const autoBreaks = [];
+
+        // 1) Khoảng trống giữa các phiên trong ngày
+        for (let i = 0; i < merged.length - 1; i++) {
+          const gapStart = merged[i].end;
+          const gapEnd = merged[i + 1].start;
+          const dur = gapEnd - gapStart;
+          if (dur >= minGap) {
+            const gapKey = `${dateKey}|${gapStart}|${gapEnd}`;
+            if (!this.isGapDismissed(gapKey)) {
+              autoBreaks.push({
+                id: `auto_${gapKey}`,
+                isAutoGap: true,
+                isLiveGap: false,
+                gapKey,
+                type: "break",
+                date: dateKey,
+                title: "Nghỉ",
+                note: "",
+                startSec: gapStart,
+                endSec: gapEnd,
+                startTime: TimeUtils.secondsToClockHMS(gapStart),
+                endTime: TimeUtils.secondsToClockHMS(gapEnd),
+                durationSeconds: dur,
+                savedEarly: false,
+                createdAt: 0
+              });
+            }
+          }
+        }
+
+        // 2) Hôm nay: khoảng từ phiên cuối đến hiện tại (hoặc đến lúc vừa bấm Bắt đầu)
+        let liveInfo = null;
+        if (dateKey === TimeUtils.toDateKey() && merged.length > 0) {
+          const lastEnd = merged[merged.length - 1].end;
+          let gapEnd = -1;
+          let isLive = false;
+
+          if (TimerModule.sessionStartedDate && TimeUtils.toDateKey(TimerModule.sessionStartedDate) === dateKey) {
+            const d = TimerModule.sessionStartedDate;
+            gapEnd = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+            isLive = false;
+          } else {
+            const now = new Date();
+            gapEnd = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            isLive = true;
+          }
+
+          const gapKey = `${dateKey}|${lastEnd}|live`;
+          if (!this.isGapDismissed(gapKey)) {
+            const dur = gapEnd - lastEnd;
+            liveInfo = { lastEnd, gapKey, isLive, active: dur >= minGap };
+            if (dur >= minGap) {
+              autoBreaks.push({
+                id: `auto_${gapKey}`,
+                isAutoGap: true,
+                isLiveGap: isLive,
+                gapKey,
+                type: "break",
+                date: dateKey,
+                title: "Nghỉ",
+                note: "",
+                startSec: lastEnd,
+                endSec: gapEnd,
+                startTime: TimeUtils.secondsToClockHMS(lastEnd),
+                endTime: TimeUtils.secondsToClockHMS(gapEnd),
+                durationSeconds: dur,
+                savedEarly: false,
+                createdAt: 0
+              });
+            }
+          }
+        }
+
+        const items = [...realSessions, ...autoBreaks].sort((a, b) => {
+          const bEnd = b.endSec !== undefined ? b.endSec : TimeUtils.clockToSeconds(b.endTime || b.startTime);
+          const aEnd = a.endSec !== undefined ? a.endSec : TimeUtils.clockToSeconds(a.endTime || a.startTime);
+          if (bEnd !== aEnd) return bEnd - aEnd;
+          const bStart = b.startSec !== undefined ? b.startSec : TimeUtils.clockToSeconds(b.startTime);
+          const aStart = a.startSec !== undefined ? a.startSec : TimeUtils.clockToSeconds(a.startTime);
+          if (bStart !== aStart) return bStart - aStart;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        return { items, realSessions, autoBreaks, liveInfo };
+      },
+
+      calculateStreak() {
+        const activeDates = new Set(
+          this.state.sessions.filter((s) => !this.isBreak(s) && s.durationSeconds > 0).map((s) => s.date)
+        );
+        if (activeDates.size === 0) return 0;
+
+        let streak = 0;
+        let cursor = TimeUtils.toDateKey();
+        if (!activeDates.has(cursor)) {
+          cursor = TimeUtils.addDays(cursor, -1);
+        }
+        while (activeDates.has(cursor)) {
+          streak++;
+          cursor = TimeUtils.addDays(cursor, -1);
+        }
+        return streak;
+      },
+
+      exportJSON() {
+        const exportData = {
+          settings: this.state.settings,
+          sessions: this.state.sessions,
+          dismissedGaps: this.state.dismissedGaps
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `sotay-pomodoro-${TimeUtils.toDateKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      },
+
+      importJSON(file, onDone) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.sessions) ? parsed.sessions : null);
+            if (!list) throw new Error("Định dạng file không hợp lệ");
+
+            if (parsed.settings && typeof parsed.settings === "object") {
+              this.state.settings = {
+                ...APP_CONFIG.DEFAULT_SETTINGS,
+                ...this.state.settings,
+                ...parsed.settings,
+                subjectColors: {
+                  ...(this.state.settings.subjectColors || {}),
+                  ...(parsed.settings.subjectColors || {})
+                }
+              };
+            }
+
+            const existingIds = new Set(this.state.sessions.map((s) => s.id));
+            let added = 0;
+            list.forEach((item) => {
+              const norm = this.normalizeSession(item);
+              if (!existingIds.has(norm.id)) {
+                this.state.sessions.push(norm);
+                existingIds.add(norm.id);
+                added++;
+              }
+            });
+            this.save();
+            onDone(true, added);
+          } catch (err) {
+            onDone(false, err.message);
+          }
+        };
+        reader.readAsText(file);
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 7: CHUÔNG BÁO OFFLINE (BellModule - Web Audio API)
+       ========================================================================= */
+    const BellModule = {
+      ctx: null,
+
+      getContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) this.ctx = new AudioCtx();
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        return this.ctx;
+      },
+
+      play(forceTest = false) {
+        const { bellEnabled, bellSound, bellVolume } = StorageModule.state.settings;
+        if (!forceTest && !bellEnabled) return;
+        const vol = Math.max(0.01, Number(bellVolume) || 0.5);
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+
+        const playTone = (freq, startOffset, duration, type = "sine", peakGain = 0.4) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now + startOffset);
+          gain.gain.setValueAtTime(0.0001, now + startOffset);
+          gain.gain.exponentialRampToValueAtTime(peakGain * vol, now + startOffset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + duration + 0.04);
+        };
+
+        if (bellSound === "piano") {
+          playTone(523.25, 0.0, 1.0, "triangle", 0.45);
+          playTone(659.25, 0.14, 1.0, "triangle", 0.40);
+          playTone(783.99, 0.28, 1.2, "triangle", 0.45);
+          playTone(1046.5, 0.45, 1.4, "sine", 0.35);
+        } else if (bellSound === "classic") {
+          playTone(880, 0.0, 0.28, "sine", 0.45);
+          playTone(880, 0.36, 0.28, "sine", 0.45);
+          playTone(1174.66, 0.72, 0.7, "sine", 0.48);
+        } else {
+          playTone(659.25, 0.0, 1.2, "sine", 0.40);
+          playTone(987.77, 0.22, 1.4, "sine", 0.35);
+          playTone(1318.5, 0.46, 1.7, "sine", 0.32);
+        }
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 8: ĐỒNG HỒ POMODORO (TimerModule)
+       ========================================================================= */
+    const TimerModule = {
+      mode: "focus",
+      isRunning: false,
+      targetSeconds: 52 * 60,
+      accumulatedMs: 0,
+      runStartedAt: null,
+      sessionStartedDate: null,
+      hasRungBell: false,
+      intervalId: null,
+
+      getModeTargetSeconds(mode) {
+        const s = StorageModule.state.settings;
+        if (mode === "shortBreak") return Math.max(1, Number(s.shortBreakMin) || 17) * 60;
+        if (mode === "longBreak") return Math.max(1, Number(s.longBreakMin) || 25) * 60;
+        return Math.max(1, Number(s.focusMin) || 52) * 60;
+      },
+
+      getElapsedMs() {
+        if (!this.isRunning || this.runStartedAt === null) {
+          return this.accumulatedMs;
+        }
+        return this.accumulatedMs + (Date.now() - this.runStartedAt);
+      },
+
+      getElapsedSeconds() {
+        return Math.floor(this.getElapsedMs() / 1000);
+      },
+
+      getRemainingSeconds() {
+        return Math.max(0, this.targetSeconds - this.getElapsedMs() / 1000);
+      },
+
+      isOvertime() {
+        return this.getElapsedMs() >= this.targetSeconds * 1000;
+      },
+
+      getOvertimeSeconds() {
+        return Math.max(0, Math.floor((this.getElapsedMs() - this.targetSeconds * 1000) / 1000));
+      },
+
+      applyModeTheme() {
+        const root = document.documentElement;
+        if (this.mode === "shortBreak") {
+          root.style.setProperty("--active-accent", "var(--short-accent)");
+          root.style.setProperty("--active-soft", "var(--short-soft)");
+        } else if (this.mode === "longBreak") {
+          root.style.setProperty("--active-accent", "var(--long-accent)");
+          root.style.setProperty("--active-soft", "var(--long-soft)");
+        } else {
+          root.style.setProperty("--active-accent", "var(--focus-accent)");
+          root.style.setProperty("--active-soft", "var(--focus-soft)");
+        }
+      },
+
+      persistState() {
+        if (!this.isRunning && this.accumulatedMs <= 0 && !this.sessionStartedDate) {
+          if (StorageModule.state.activeTimer !== null) {
+            StorageModule.state.activeTimer = null;
+            StorageModule.save();
+          }
+          return;
+        }
+        const titleEl = document.getElementById("sessionTitleInput");
+        StorageModule.state.activeTimer = {
+          mode: this.mode,
+          isRunning: this.isRunning,
+          targetSeconds: this.targetSeconds,
+          accumulatedMs: this.accumulatedMs,
+          runStartedAt: this.runStartedAt,
+          sessionStartedAt: this.sessionStartedDate ? this.sessionStartedDate.getTime() : null,
+          hasRungBell: this.hasRungBell,
+          title: titleEl ? titleEl.value : ""
+        };
+        StorageModule.save();
+      },
+
+      restore() {
+        const saved = StorageModule.state.activeTimer;
+        if (!saved || typeof saved !== "object") {
+          this.targetSeconds = this.getModeTargetSeconds("focus");
+          return false;
+        }
+
+        const validModes = ["focus", "shortBreak", "longBreak"];
+        const mode = validModes.includes(saved.mode) ? saved.mode : "focus";
+        const targetSec = Number(saved.targetSeconds);
+        const accMs = Math.max(0, Number(saved.accumulatedMs) || 0);
+        const startedAt = Number(saved.runStartedAt);
+        const hasRunning = Boolean(saved.isRunning) && Number.isFinite(startedAt) && startedAt > 0;
+
+        // Chỉ khôi phục khi người dùng thực sự đã bấm chạy trước đó (không tự chạy khi trống)
+        if (!hasRunning && accMs <= 0) {
+          StorageModule.state.activeTimer = null;
+          StorageModule.save();
+          this.targetSeconds = this.getModeTargetSeconds("focus");
+          return false;
+        }
+
+        this.mode = mode;
+        this.targetSeconds = (Number.isFinite(targetSec) && targetSec >= 1) ? targetSec : this.getModeTargetSeconds(mode);
+        this.accumulatedMs = accMs;
+
+        const sessStart = Number(saved.sessionStartedAt);
+        this.sessionStartedDate = (Number.isFinite(sessStart) && sessStart > 0) ? new Date(sessStart) : null;
+
+        const titleEl = document.getElementById("sessionTitleInput");
+        if (titleEl && typeof saved.title === "string" && saved.title.trim()) {
+          titleEl.value = saved.title;
+          updateLiveSubjectDot();
+        }
+
+        if (hasRunning) {
+          this.isRunning = true;
+          this.runStartedAt = startedAt;
+          this.hasRungBell = Boolean(saved.hasRungBell) || this.isOvertime();
+          this.intervalId = setInterval(() => this.tick(), 250);
+        } else {
+          this.isRunning = false;
+          this.runStartedAt = null;
+          this.hasRungBell = Boolean(saved.hasRungBell);
+        }
+        return true;
+      },
+
+      setMode(newMode) {
+        if (newMode === this.mode) return;
+        if (this.getElapsedSeconds() >= 1) {
+          const wantSwitch = confirm("Phiên hiện tại chưa lưu. Chuyển chế độ sẽ hủy phiên này. Tiếp tục?");
+          if (!wantSwitch) return;
+        }
+        this.stopInterval();
+        this.mode = newMode;
+        this.isRunning = false;
+        this.accumulatedMs = 0;
+        this.runStartedAt = null;
+        this.sessionStartedDate = null;
+        this.hasRungBell = false;
+        this.targetSeconds = this.getModeTargetSeconds(newMode);
+        this.persistState();
+        this.applyModeTheme();
+        this.updateUI();
+      },
+
+      syncDurationFromSettings() {
+        if (!this.isRunning && this.accumulatedMs === 0) {
+          this.targetSeconds = this.getModeTargetSeconds(this.mode);
+          this.updateUI();
+        }
+      },
+
+      start() {
+        if (this.isRunning) return;
+        if (!this.sessionStartedDate) {
+          this.sessionStartedDate = new Date();
+        }
+        this.isRunning = true;
+        this.runStartedAt = Date.now();
+        this.persistState();
+        this.intervalId = setInterval(() => this.tick(), 250);
+        this.updateUI();
+        JournalUI.refreshIfTodayView();
+      },
+
+      pause() {
+        if (!this.isRunning) return;
+        this.accumulatedMs = this.getElapsedMs();
+        this.isRunning = false;
+        this.runStartedAt = null;
+        this.stopInterval();
+        this.persistState();
+        this.updateUI();
+      },
+
+      toggleStartPause() {
+        if (this.isRunning) this.pause();
+        else this.start();
+      },
+
+      reset(skipConfirm = false) {
+        const elapsedSec = this.getElapsedSeconds();
+        if (!skipConfirm && elapsedSec >= 10) {
+          const ok = confirm(`Phiên đang ở ${TimeUtils.formatDurationVN(elapsedSec)}. Đặt lại sẽ không lưu. Tiếp tục?`);
+          if (!ok) return;
+        }
+        this.stopInterval();
+        this.isRunning = false;
+        this.accumulatedMs = 0;
+        this.runStartedAt = null;
+        this.sessionStartedDate = null;
+        this.hasRungBell = false;
+        this.targetSeconds = this.getModeTargetSeconds(this.mode);
+        this.persistState();
+        this.updateUI();
+        if (!skipConfirm) JournalUI.refreshIfTodayView();
+      },
+
+      saveSessionNow() {
+        const elapsedSec = this.getElapsedSeconds();
+        if (elapsedSec < 1) {
+          showToast("Hãy bấm Bắt đầu ít nhất 1 giây để lưu nhé!");
+          return;
+        }
+
+        const isBreak = this.mode !== "focus";
+        const now = new Date();
+        const startDateObj = this.sessionStartedDate || new Date(now.getTime() - elapsedSec * 1000);
+        const titleInput = document.getElementById("sessionTitleInput");
+        const title = isBreak ? "Nghỉ" : (titleInput.value.trim() || "Phiên tập trung");
+
+        const saved = StorageModule.addSession({
+          type: isBreak ? "break" : "focus",
+          date: TimeUtils.toDateKey(now),
+          title,
+          note: "",
+          startTime: TimeUtils.formatClockHMS(startDateObj),
+          endTime: TimeUtils.formatClockHMS(now),
+          durationSeconds: elapsedSec,
+          savedEarly: !isBreak && elapsedSec < this.targetSeconds
+        });
+
+        this.reset(true);
+        JournalUI.selectedDate = saved.date;
+        JournalUI.render();
+
+        const label = TimeUtils.formatDurationVN(saved.durationSeconds);
+        showToast(isBreak ? `Đã lưu Nghỉ: ${label}` : `Đã lưu: ${label}`);
+      },
+
+      tick() {
+        if (this.isOvertime() && !this.hasRungBell) {
+          this.hasRungBell = true;
+          this.persistState();
+          BellModule.play(false);
+        }
+        this.updateUI();
+      },
+
+      stopInterval() {
+        if (this.intervalId !== null) {
+          clearInterval(this.intervalId);
+          this.intervalId = null;
+        }
+      },
+
+      updateUI() {
+        const elapsedSec = this.getElapsedSeconds();
+        const overtime = this.isOvertime();
+        const digits = overtime
+          ? TimeUtils.formatTimerDigitsUp(this.getOvertimeSeconds())
+          : TimeUtils.formatTimerDigits(this.getRemainingSeconds());
+
+        document.getElementById("timerDisplay").textContent = digits;
+
+        if (this.isRunning) {
+          const modeLabel = this.mode === "focus" ? "Tập trung" : "Nghỉ";
+          document.title = `${digits} · ${modeLabel} — Sổ Tay Pomodoro`;
+        } else {
+          document.title = "Sổ Tay Pomodoro — Giấy Note Tối Giản";
+        }
+
+        const dot = document.getElementById("statusDot");
+        const statusText = document.getElementById("statusText");
+        dot.classList.toggle("running", this.isRunning);
+
+        if (this.isRunning) {
+          statusText.textContent = this.mode === "focus" ? "Đang tập trung..." : "Nghỉ";
+        } else if (elapsedSec > 0) {
+          statusText.textContent = "Đang tạm dừng";
+        } else {
+          statusText.textContent = "Sẵn sàng bắt đầu";
+        }
+
+        const elapsedPill = document.getElementById("elapsedPill");
+        elapsedPill.textContent = this.mode === "focus"
+          ? `Đã học phiên này: ${TimeUtils.formatDurationVN(elapsedSec)}`
+          : `Nghỉ: ${TimeUtils.formatDurationVN(elapsedSec)}`;
+
+        const pct = Math.min(100, Math.max(0, (this.getElapsedMs() / (this.targetSeconds * 1000)) * 100));
+        document.getElementById("progressFill").style.width = `${pct.toFixed(2)}%`;
+
+        const startPauseLabel = document.getElementById("startPauseLabel");
+        startPauseLabel.textContent = this.isRunning ? "Tạm dừng" : (elapsedSec > 0 ? "Tiếp tục" : "Bắt đầu");
+
+        const btnSaveEarly = document.getElementById("btnSaveEarly");
+        const saveEarlyLabel = document.getElementById("saveEarlyLabel");
+        const canSave = elapsedSec >= 1;
+        btnSaveEarly.disabled = !canSave;
+
+        if (!canSave) {
+          saveEarlyLabel.textContent = "✓ Hoàn thành & Lưu";
+        } else if (this.mode !== "focus") {
+          saveEarlyLabel.textContent = `✓ Lưu Nghỉ (${TimeUtils.formatDurationVN(elapsedSec)})`;
+        } else if (overtime) {
+          saveEarlyLabel.textContent = `✓ Kết thúc & Lưu (${TimeUtils.formatDurationVN(elapsedSec)})`;
+        } else {
+          saveEarlyLabel.textContent = `✓ Hoàn thành & Lưu sớm (${TimeUtils.formatDurationVN(elapsedSec)})`;
+        }
+
+        document.querySelectorAll(".mode-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.mode === this.mode);
+        });
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 9: SỔ NHẬT KÝ NGÀY / TUẦN / THÁNG (JournalUI)
+       ========================================================================= */
+    const JournalUI = {
+      view: "day",
+      selectedDate: TimeUtils.toDateKey(),
+      weekStartDate: TimeUtils.getMondayOfWeek(TimeUtils.toDateKey()),
+      monthYear: new Date().getFullYear(),
+      monthIndex: new Date().getMonth(),
+
+      render() {
+        document.querySelectorAll(".view-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === this.view);
+        });
+
+        const body = document.getElementById("journalBody");
+        const extra = document.getElementById("journalExtraAction");
+        extra.innerHTML = "";
+
+        if (this.view === "day") {
+          this.renderDayView(body, extra);
+        } else if (this.view === "week") {
+          this.renderWeekView(body);
+        } else {
+          this.renderMonthView(body);
+        }
+      },
+
+      lastRenderedItems: [],
+      liveState: null,
+
+      refreshIfTodayView() {
+        if (this.view === "day" && this.selectedDate === TimeUtils.toDateKey()) {
+          this.render();
+        }
+      },
+
+      // Cập nhật mượt từng giây cho thẻ "Nghỉ" đang diễn ra (không render lại cả danh sách)
+      tickLiveBreak() {
+        if (this.view !== "day" || this.selectedDate !== TimeUtils.toDateKey()) return;
+        if (ModalUI.backdrop.classList.contains("open") || SubjectModalUI.backdrop.classList.contains("open")) return;
+        if (!this.liveState || !this.liveState.isLive) return;
+
+        const now = new Date();
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        const dur = nowSec - this.liveState.lastEnd;
+
+        if (!this.liveState.active) {
+          if (dur >= (APP_CONFIG.MIN_AUTO_BREAK_SEC || 10)) {
+            this.render();
+          }
+          return;
+        }
+
+        const liveItem = this.lastRenderedItems.find((x) => x.isLiveGap);
+        if (liveItem) {
+          liveItem.endSec = nowSec;
+          liveItem.endTime = TimeUtils.secondsToClockHMS(nowSec);
+          liveItem.durationSeconds = Math.max(0, dur);
+        }
+
+        const metaEl = document.querySelector("[data-live-gap-meta]");
+        if (metaEl && liveItem) {
+          metaEl.innerHTML = `${escapeHTML(liveItem.startTime)} – ${escapeHTML(liveItem.endTime)} &nbsp;·&nbsp; <strong>${TimeUtils.formatDurationVN(liveItem.durationSeconds)}</strong>`;
+        }
+
+        const pillEl = document.querySelector("[data-break-pill-time]");
+        if (pillEl) {
+          const totalBreakSec = (this.liveState.staticBreakSec || 0) + Math.max(0, dur);
+          pillEl.textContent = TimeUtils.formatDurationCompact(totalBreakSec);
+        }
+      },
+
+      renderDayView(container, extraSlot) {
+        const timeline = StorageModule.buildDailyTimeline(this.selectedDate);
+        const sessions = timeline.items;
+        this.lastRenderedItems = sessions;
+
+        const studySessions = timeline.realSessions.filter((s) => !StorageModule.isBreak(s));
+        const totalSec = studySessions.reduce((sum, s) => sum + s.durationSeconds, 0);
+        const breakItems = sessions.filter((s) => StorageModule.isBreak(s));
+        const totalBreakSec = breakItems.reduce((sum, s) => sum + s.durationSeconds, 0);
+        const staticBreakSec = breakItems.filter((s) => !s.isLiveGap).reduce((sum, s) => sum + s.durationSeconds, 0);
+        this.liveState = timeline.liveInfo ? { ...timeline.liveInfo, staticBreakSec } : null;
+
+        const streak = StorageModule.calculateStreak();
+        const isToday = this.selectedDate === TimeUtils.toDateKey();
+
+        extraSlot.innerHTML = `
+          <input type="date" id="dayDatePicker" class="text-input" style="padding:6px 10px; font-size:0.84rem; width:auto;" value="${this.selectedDate}" />
+        `;
+
+        // Tổng hợp thời gian theo từng môn trong ngày + pill Nghỉ gọn ở cuối (nếu có)
+        const bySubject = new Map();
+        studySessions.forEach((s) => {
+          const norm = SubjectTheme.normalizeKey(s.title) || "phiên tập trung";
+          if (!bySubject.has(norm)) {
+            bySubject.set(norm, { label: s.title, seconds: 0, type: "focus" });
+          }
+          bySubject.get(norm).seconds += s.durationSeconds;
+        });
+
+        const summaryItems = Array.from(bySubject.values());
+        if (totalBreakSec > 0) {
+          summaryItems.push({ label: "Nghỉ", seconds: totalBreakSec, type: "break" });
+        }
+
+        const subjectSummaryHTML = summaryItems.length > 0
+          ? `<div class="subject-summary-strip">
+               ${summaryItems.map((item) => {
+                 const theme = SubjectTheme.getTheme(item.label, item.type);
+                 const timeAttr = item.type === "break" ? ` data-break-pill-time="1"` : "";
+                 return `
+                   <span class="subject-pill">
+                     <span class="tag-dot" style="background:${theme.accent};"></span>
+                     <span>${escapeHTML(item.label)}</span>
+                     <span class="subject-pill-time"${timeAttr}>${TimeUtils.formatDurationCompact(item.seconds)}</span>
+                   </span>
+                 `;
+               }).join("")}
+             </div>`
+          : "";
+
+        const listHTML = sessions.length === 0
+          ? `<div class="empty-state">
+               <div style="font-size:1.45rem;">🗒️</div>
+               <strong>Chưa có giấy note nào trong ngày này</strong>
+               <p>Bấm <b>Bắt đầu</b> để học — bạn có thể bấm <b>Hoàn thành &amp; Lưu sớm</b> bất cứ lúc nào kể cả khi mới học vài giây.</p>
+             </div>`
+          : `<div class="session-list">
+               ${sessions.map((s) => this.renderNoteCardHTML(s)).join("")}
+             </div>`;
+
+        container.innerHTML = `
+          <div class="period-nav">
+            <div class="period-nav-group">
+              <button class="btn btn-sm" id="btnPrevDay">←</button>
+              <span class="period-title">${TimeUtils.formatVietnameseDate(this.selectedDate)}</span>
+              <button class="btn btn-sm" id="btnNextDay">→</button>
+            </div>
+            ${!isToday ? `<button class="btn btn-sm" id="btnGoToday">Hôm nay</button>` : ""}
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-label">Tổng thời gian ngày</div>
+              <div class="stat-value">${TimeUtils.formatDurationVN(totalSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Số phiên đã lưu</div>
+              <div class="stat-value">${studySessions.length} phiên</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Chuỗi ngày liên tiếp</div>
+              <div class="stat-value">${streak} ngày 🔥</div>
+            </div>
+          </div>
+
+          ${subjectSummaryHTML}
+          ${listHTML}
+        `;
+
+        document.getElementById("dayDatePicker").addEventListener("change", (e) => {
+          if (e.target.value) {
+            this.selectedDate = e.target.value;
+            this.render();
+          }
+        });
+        document.getElementById("btnPrevDay").addEventListener("click", () => {
+          this.selectedDate = TimeUtils.addDays(this.selectedDate, -1);
+          this.render();
+        });
+        document.getElementById("btnNextDay").addEventListener("click", () => {
+          this.selectedDate = TimeUtils.addDays(this.selectedDate, 1);
+          this.render();
+        });
+        const goToday = document.getElementById("btnGoToday");
+        if (goToday) {
+          goToday.addEventListener("click", () => {
+            this.selectedDate = TimeUtils.toDateKey();
+            this.render();
+          });
+        }
+
+        this.bindNoteCardEvents(container);
+      },
+
+      renderNoteCardHTML(s) {
+        const isBreak = StorageModule.isBreak(s);
+        const theme = SubjectTheme.getTheme(s.title, isBreak ? "break" : "focus");
+        const rangeText = (s.startTime && s.endTime) ? `${s.startTime} – ${s.endTime}` : (s.startTime || "Ghi thủ công");
+        const durText = TimeUtils.formatDurationVN(s.durationSeconds);
+        const earlyTag = (!isBreak && s.savedEarly) ? `<span class="early-badge">Lưu sớm</span>` : "";
+        const memoHTML = s.note ? `<div class="note-memo">“${escapeHTML(s.note)}”</div>` : "";
+
+        const styleVars = `--subj-bg:${theme.bg}; --subj-border:${theme.border}; --subj-accent:${theme.accent};`;
+        const liveMetaAttr = s.isLiveGap ? ` data-live-gap-meta="1"` : "";
+        const autoAttr = s.isAutoGap ? ` data-auto-gap="1" data-gap-key="${escapeHTML(s.gapKey)}"` : "";
+
+        return `
+          <article class="note-item" data-id="${escapeHTML(s.id)}" style="${styleVars}">
+            <div class="note-info">
+              <div class="note-title">${escapeHTML(s.title)} ${earlyTag}</div>
+              <div class="note-meta"${liveMetaAttr}>${escapeHTML(rangeText)} &nbsp;·&nbsp; <strong>${durText}</strong></div>
+              ${memoHTML}
+            </div>
+            <div class="note-actions">
+              <button class="note-btn edit" data-action="edit" data-id="${escapeHTML(s.id)}"${autoAttr}>Sửa</button>
+              <button class="note-btn delete" data-action="delete" data-id="${escapeHTML(s.id)}"${autoAttr}>Xóa</button>
+            </div>
+          </article>
+        `;
+      },
+
+      bindNoteCardEvents(container) {
+        container.querySelectorAll("[data-action='edit']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.autoGap === "1") {
+              const item = this.lastRenderedItems.find((x) => x.id === btn.dataset.id);
+              if (item) ModalUI.openFromAutoGap(item);
+            } else {
+              ModalUI.openEdit(btn.dataset.id);
+            }
+          });
+        });
+        container.querySelectorAll("[data-action='delete']").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.autoGap === "1") {
+              if (confirm("Xóa khoảng nghỉ này?")) {
+                StorageModule.dismissGap(btn.dataset.gapKey);
+                this.render();
+                showToast("Đã xóa khoảng nghỉ");
+              }
+            } else if (confirm("Xóa tờ giấy note phiên học này?")) {
+              StorageModule.deleteSession(btn.dataset.id);
+              this.render();
+              showToast("Đã xóa phiên học");
+            }
+          });
+        });
+      },
+
+      renderWeekView(container) {
+        const dayNames = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+        const todayKey = TimeUtils.toDateKey();
+        const days = [];
+
+        for (let i = 0; i < 7; i++) {
+          const dk = TimeUtils.addDays(this.weekStartDate, i);
+          const dObj = TimeUtils.parseDateKey(dk);
+          const list = StorageModule.getByDate(dk).filter((s) => !StorageModule.isBreak(s));
+          const sec = list.reduce((sum, s) => sum + s.durationSeconds, 0);
+          days.push({
+            dateKey: dk,
+            dayName: dayNames[i],
+            shortDate: `${TimeUtils.pad2(dObj.getDate())}/${TimeUtils.pad2(dObj.getMonth() + 1)}`,
+            seconds: sec,
+            count: list.length
+          });
+        }
+
+        const totalSec = days.reduce((s, d) => s + d.seconds, 0);
+        const totalCount = days.reduce((s, d) => s + d.count, 0);
+        const avgSec = Math.floor(totalSec / 7);
+        const maxSec = Math.max(60, ...days.map((d) => d.seconds));
+        const rangeLabel = `${days[0].shortDate} – ${days[6].shortDate}/${TimeUtils.parseDateKey(days[6].dateKey).getFullYear()}`;
+
+        container.innerHTML = `
+          <div class="period-nav">
+            <div class="period-nav-group">
+              <button class="btn btn-sm" id="btnPrevWeek">←</button>
+              <span class="period-title">Tuần ${rangeLabel}</span>
+              <button class="btn btn-sm" id="btnNextWeek">→</button>
+            </div>
+            <button class="btn btn-sm" id="btnThisWeek">Tuần này</button>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-label">Tổng thời gian tuần</div>
+              <div class="stat-value">${TimeUtils.formatDurationVN(totalSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Trung bình / ngày</div>
+              <div class="stat-value">${TimeUtils.formatDurationVN(avgSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Tổng số phiên</div>
+              <div class="stat-value">${totalCount} phiên</div>
+            </div>
+          </div>
+
+          <div class="week-chart">
+            ${days.map((d) => {
+              const pct = d.seconds > 0 ? Math.max(6, Math.round((d.seconds / maxSec) * 100)) : 0;
+              return `
+                <div class="week-col ${d.dateKey === todayKey ? "is-today" : ""}" data-jump-date="${d.dateKey}" title="${TimeUtils.formatVietnameseDate(d.dateKey)}: ${TimeUtils.formatDurationVN(d.seconds)}">
+                  <div class="week-bar-val">${TimeUtils.formatDurationCompact(d.seconds)}</div>
+                  <div class="week-bar-track">
+                    <div class="week-bar-fill" style="height:${pct}%;"></div>
+                  </div>
+                  <div class="week-day-label">${d.dayName}</div>
+                  <div class="week-date-label">${d.shortDate}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <p style="font-size:0.8rem; color:var(--ink-sub); text-align:center;">
+            Bấm vào bất kỳ cột ngày nào để mở chi tiết giấy note của ngày đó.
+          </p>
+        `;
+
+        document.getElementById("btnPrevWeek").addEventListener("click", () => {
+          this.weekStartDate = TimeUtils.addDays(this.weekStartDate, -7);
+          this.render();
+        });
+        document.getElementById("btnNextWeek").addEventListener("click", () => {
+          this.weekStartDate = TimeUtils.addDays(this.weekStartDate, 7);
+          this.render();
+        });
+        document.getElementById("btnThisWeek").addEventListener("click", () => {
+          this.weekStartDate = TimeUtils.getMondayOfWeek(TimeUtils.toDateKey());
+          this.render();
+        });
+        container.querySelectorAll("[data-jump-date]").forEach((col) => {
+          col.addEventListener("click", () => {
+            this.selectedDate = col.dataset.jumpDate;
+            this.view = "day";
+            this.render();
+          });
+        });
+      },
+
+      renderMonthView(container) {
+        const y = this.monthYear;
+        const m = this.monthIndex;
+        const firstDay = new Date(y, m, 1);
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const todayKey = TimeUtils.toDateKey();
+
+        let totalSec = 0;
+        let activeDays = 0;
+        let totalSessions = 0;
+        const cells = [];
+
+        for (let i = 0; i < startOffset; i++) {
+          cells.push(`<div class="day-cell empty"></div>`);
+        }
+
+        const [l1, l2, l3, l4] = APP_CONFIG.HEATMAP_LEVELS_SEC;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dk = `${y}-${TimeUtils.pad2(m + 1)}-${TimeUtils.pad2(day)}`;
+          const list = StorageModule.getByDate(dk).filter((s) => !StorageModule.isBreak(s));
+          const sec = list.reduce((sum, s) => sum + s.durationSeconds, 0);
+          totalSec += sec;
+          totalSessions += list.length;
+          if (sec > 0) activeDays++;
+
+          let lv = "";
+          if (sec >= l4) lv = "lv4";
+          else if (sec >= l3) lv = "lv3";
+          else if (sec >= l2) lv = "lv2";
+          else if (sec >= l1) lv = "lv1";
+
+          const isToday = dk === todayKey ? "today" : "";
+          cells.push(`
+            <button type="button" class="day-cell ${lv} ${isToday}" data-jump-date="${dk}" title="${TimeUtils.formatVietnameseDate(dk)}: ${TimeUtils.formatDurationVN(sec)} (${list.length} phiên)">
+              <span class="day-num">${day}</span>
+              <span class="day-dur">${TimeUtils.formatDurationCompact(sec)}</span>
+            </button>
+          `);
+        }
+
+        container.innerHTML = `
+          <div class="period-nav">
+            <div class="period-nav-group">
+              <button class="btn btn-sm" id="btnPrevMonth">←</button>
+              <span class="period-title">Tháng ${m + 1} / ${y}</span>
+              <button class="btn btn-sm" id="btnNextMonth">→</button>
+            </div>
+            <button class="btn btn-sm" id="btnThisMonth">Tháng này</button>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-box">
+              <div class="stat-label">Tổng thời gian tháng</div>
+              <div class="stat-value">${TimeUtils.formatDurationVN(totalSec)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Số ngày có học</div>
+              <div class="stat-value">${activeDays} / ${daysInMonth} ngày</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Tổng số phiên</div>
+              <div class="stat-value">${totalSessions} phiên</div>
+            </div>
+          </div>
+
+          <div class="month-weekdays">
+            <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+          </div>
+          <div class="month-grid">${cells.join("")}</div>
+
+          <div class="heatmap-legend">
+            <span>Bấm vào một ngày để xem chi tiết từng phiên học</span>
+            <div class="legend-swatches">
+              <span>Ít</span>
+              <span class="swatch" style="background:#FAF6F0;"></span>
+              <span class="swatch" style="background:#EDF5EB;"></span>
+              <span class="swatch" style="background:#D4E7D0;"></span>
+              <span class="swatch" style="background:#AED0A8;"></span>
+              <span class="swatch" style="background:#7FA779;"></span>
+              <span>Nhiều</span>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("btnPrevMonth").addEventListener("click", () => {
+          if (this.monthIndex === 0) {
+            this.monthIndex = 11;
+            this.monthYear--;
+          } else {
+            this.monthIndex--;
+          }
+          this.render();
+        });
+        document.getElementById("btnNextMonth").addEventListener("click", () => {
+          if (this.monthIndex === 11) {
+            this.monthIndex = 0;
+            this.monthYear++;
+          } else {
+            this.monthIndex++;
+          }
+          this.render();
+        });
+        document.getElementById("btnThisMonth").addEventListener("click", () => {
+          const now = new Date();
+          this.monthYear = now.getFullYear();
+          this.monthIndex = now.getMonth();
+          this.render();
+        });
+        container.querySelectorAll("[data-jump-date]").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            this.selectedDate = cell.dataset.jumpDate;
+            this.view = "day";
+            this.render();
+          });
+        });
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 10: MODAL THÊM / SỬA PHIÊN & MODAL CHỈNH MÀU MÔN HỌC
+       ========================================================================= */
+    const ModalUI = {
+      backdrop: document.getElementById("sessionModal"),
+      selectedColorKey: "sage",
+
+      renderColorSwatches(activeKey) {
+        this.selectedColorKey = activeKey;
+        const wrap = document.getElementById("modalColorSwatches");
+        wrap.innerHTML = Object.entries(APP_CONFIG.SUBJECT_PALETTE).map(([key, p]) => `
+          <button
+            type="button"
+            class="color-dot-btn ${key === activeKey ? "active" : ""}"
+            data-color-key="${key}"
+            title="${p.name}"
+            style="--dot-bg:${p.bg}; --dot-border:${p.border}; --dot-accent:${p.accent};"
+          ></button>
+        `).join("");
+
+        wrap.querySelectorAll(".color-dot-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            this.renderColorSwatches(btn.dataset.colorKey);
+          });
+        });
+      },
+
+      openNew() {
+        const defaultTitle = document.getElementById("sessionTitleInput").value.trim() || "";
+        document.getElementById("modalTitleText").textContent = "Ghi thêm phiên học";
+        document.getElementById("editSessionId").value = "";
+        document.getElementById("modalTitleInput").value = defaultTitle;
+        document.getElementById("modalDateInput").value = JournalUI.selectedDate || TimeUtils.toDateKey();
+        document.getElementById("modalHours").value = 0;
+        document.getElementById("modalMinutes").value = 25;
+        document.getElementById("modalSeconds").value = 0;
+
+        const now = new Date();
+        const start = new Date(now.getTime() - 25 * 60 * 1000);
+        document.getElementById("modalStartTime").value = TimeUtils.formatClockHMS(start);
+        document.getElementById("modalEndTime").value = TimeUtils.formatClockHMS(now);
+        document.getElementById("modalNoteInput").value = "";
+
+        this.renderColorSwatches(SubjectTheme.getColorKey(defaultTitle));
+        this.show();
+      },
+
+      openEdit(id) {
+        const s = StorageModule.state.sessions.find((item) => item.id === id);
+        if (!s) return;
+        const { h, m, s: sec } = TimeUtils.splitHMS(s.durationSeconds);
+
+        document.getElementById("modalTitleText").textContent = "Sửa phiên học";
+        document.getElementById("editSessionId").value = s.id;
+        document.getElementById("modalTitleInput").value = s.title;
+        document.getElementById("modalDateInput").value = s.date;
+        document.getElementById("modalHours").value = h;
+        document.getElementById("modalMinutes").value = m;
+        document.getElementById("modalSeconds").value = sec;
+        document.getElementById("modalStartTime").value = s.startTime.length === 5 ? `${s.startTime}:00` : s.startTime;
+        document.getElementById("modalEndTime").value = s.endTime.length === 5 ? `${s.endTime}:00` : s.endTime;
+        document.getElementById("modalNoteInput").value = s.note || "";
+
+        this.renderColorSwatches(SubjectTheme.getColorKey(s.title));
+        this.show();
+      },
+
+      openFromAutoGap(gapItem) {
+        const { h, m, s: sec } = TimeUtils.splitHMS(gapItem.durationSeconds);
+
+        document.getElementById("modalTitleText").textContent = "Sửa phiên";
+        document.getElementById("editSessionId").value = "";
+        document.getElementById("modalTitleInput").value = gapItem.title || "Nghỉ";
+        document.getElementById("modalDateInput").value = gapItem.date;
+        document.getElementById("modalHours").value = h;
+        document.getElementById("modalMinutes").value = m;
+        document.getElementById("modalSeconds").value = sec;
+        document.getElementById("modalStartTime").value = gapItem.startTime || "";
+        document.getElementById("modalEndTime").value = gapItem.endTime || "";
+        document.getElementById("modalNoteInput").value = "";
+
+        this.renderColorSwatches(SubjectTheme.getColorKey(gapItem.title));
+        this.show();
+      },
+
+      syncDurationFromTimeRange() {
+        const startSec = TimeUtils.clockToSeconds(document.getElementById("modalStartTime").value);
+        const endSec = TimeUtils.clockToSeconds(document.getElementById("modalEndTime").value);
+        if (startSec < 0 || endSec < 0) return;
+
+        let diff = endSec - startSec;
+        // Hỗ trợ phiên học khuya xuyên qua 00:00 (bắt đầu từ 18h trở đi, kết thúc trước 6h sáng)
+        if (diff < 0 && startSec >= 18 * 3600 && endSec <= 6 * 3600) {
+          diff += 86400;
+        }
+        if (diff < 0) return;
+
+        const { h, m, s } = TimeUtils.splitHMS(diff);
+        document.getElementById("modalHours").value = h;
+        document.getElementById("modalMinutes").value = m;
+        document.getElementById("modalSeconds").value = s;
+      },
+
+      show() {
+        this.backdrop.classList.add("open");
+        this.backdrop.setAttribute("aria-hidden", "false");
+        document.getElementById("modalTitleInput").focus();
+      },
+
+      close() {
+        this.backdrop.classList.remove("open");
+        this.backdrop.setAttribute("aria-hidden", "true");
+      }
+    };
+
+    const SubjectModalUI = {
+      backdrop: document.getElementById("subjectModal"),
+
+      open() {
+        this.renderList();
+        this.backdrop.classList.add("open");
+        this.backdrop.setAttribute("aria-hidden", "false");
+      },
+
+      close() {
+        this.backdrop.classList.remove("open");
+        this.backdrop.setAttribute("aria-hidden", "true");
+      },
+
+      renderList() {
+        const tags = SubjectTheme.getQuickTags();
+        const wrap = document.getElementById("subjectManagerList");
+
+        wrap.innerHTML = tags.map((tag, idx) => {
+          const theme = SubjectTheme.getTheme(tag);
+          const swatchesHTML = Object.entries(APP_CONFIG.SUBJECT_PALETTE).map(([cKey, p]) => `
+            <button
+              type="button"
+              class="color-dot-btn ${cKey === theme.key ? "active" : ""}"
+              data-pick-subject="${escapeHTML(tag)}"
+              data-pick-color="${cKey}"
+              title="${p.name}"
+              style="--dot-bg:${p.bg}; --dot-border:${p.border}; --dot-accent:${p.accent}; width:22px; height:22px;"
+            ></button>
+          `).join("");
+
+          return `
+            <div class="subject-manager-row" style="--row-bg:${theme.bg}; --row-border:${theme.border}; --row-accent:${theme.accent};">
+              <div class="subject-manager-top">
+                <span class="subject-manager-name">${escapeHTML(tag)}</span>
+                <button type="button" class="btn btn-sm" data-remove-tag-idx="${idx}" style="padding:2px 8px; font-size:0.74rem;">Gỡ</button>
+              </div>
+              <div class="color-swatch-row" style="margin-top:2px; gap:6px;">
+                ${swatchesHTML}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll("[data-pick-color]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            SubjectTheme.setColorForSubject(btn.dataset.pickSubject, btn.dataset.pickColor);
+            this.renderList();
+            renderQuickTags();
+            updateLiveSubjectDot();
+            JournalUI.render();
+          });
+        });
+
+        wrap.querySelectorAll("[data-remove-tag-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const list = SubjectTheme.getQuickTags();
+            if (list.length <= 1) {
+              showToast("Cần giữ lại ít nhất 1 môn gợi ý");
+              return;
+            }
+            list.splice(Number(btn.dataset.removeTagIdx), 1);
+            StorageModule.state.settings.quickTags = list;
+            StorageModule.save();
+            this.renderList();
+            renderQuickTags();
+          });
+        });
+      }
+    };
+
+    /* =========================================================================
+       PHẦN 11: KHỞI TẠO ỨNG DỤNG & GẮN SỰ KIỆN
+       ========================================================================= */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function updateLiveSubjectDot() {
+      const val = document.getElementById("sessionTitleInput").value;
+      const theme = SubjectTheme.getTheme(val);
+      const dot = document.getElementById("subjectLiveDot");
+      dot.style.background = theme.accent;
+
+      const normVal = SubjectTheme.normalizeKey(val);
+      document.querySelectorAll(".tag-chip").forEach((chip) => {
+        chip.classList.toggle("selected", SubjectTheme.normalizeKey(chip.dataset.tag) === normVal);
+      });
+    }
+
+    function renderQuickTags() {
+      const wrap = document.getElementById("tagChips");
+      const tags = SubjectTheme.getQuickTags();
+      wrap.innerHTML = tags.map((tag) => {
+        const theme = SubjectTheme.getTheme(tag);
+        return `
+          <button
+            type="button"
+            class="tag-chip"
+            data-tag="${escapeHTML(tag)}"
+            style="--chip-bg:${theme.bg}; --chip-border:${theme.border}; --chip-accent:${theme.accent};"
+          >
+            <span class="tag-dot"></span>
+            <span>${escapeHTML(tag)}</span>
+          </button>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll(".tag-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("sessionTitleInput").value = btn.dataset.tag;
+          updateLiveSubjectDot();
+          if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+            TimerModule.persistState();
+          }
+        });
+      });
+      updateLiveSubjectDot();
+    }
+
+    function renderPresets() {
+      const row = document.getElementById("presetRow");
+      const { focusMin, shortBreakMin, longBreakMin } = StorageModule.state.settings;
+
+      row.innerHTML = APP_CONFIG.PRESETS.map((p, idx) => {
+        const isActive = p.focus === focusMin && p.shortBreak === shortBreakMin && p.longBreak === longBreakMin;
+        return `<button type="button" class="preset-btn ${isActive ? "active" : ""}" data-preset-idx="${idx}">${p.label}</button>`;
+      }).join("");
+
+      row.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = APP_CONFIG.PRESETS[Number(btn.dataset.presetIdx)];
+          StorageModule.state.settings.focusMin = p.focus;
+          StorageModule.state.settings.shortBreakMin = p.shortBreak;
+          StorageModule.state.settings.longBreakMin = p.longBreak;
+          StorageModule.save();
+          syncSettingsInputs();
+          TimerModule.syncDurationFromSettings();
+          renderPresets();
+          showToast(`Đã chọn chế độ ${p.label} phút`);
+        });
+      });
+    }
+
+    function syncSettingsInputs() {
+      const s = StorageModule.state.settings;
+      document.getElementById("inputFocusMin").value = s.focusMin;
+      document.getElementById("inputShortMin").value = s.shortBreakMin;
+      document.getElementById("inputLongMin").value = s.longBreakMin;
+      document.getElementById("bellSoundSelect").value = s.bellSound;
+      document.getElementById("bellVolume").value = s.bellVolume;
+      document.getElementById("bellVolumeLabel").textContent = `${Math.round(s.bellVolume * 100)}%`;
+      document.getElementById("btnToggleBell").textContent = s.bellEnabled ? "🔔 Đang bật" : "🔕 Đang tắt";
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".mode-tab").forEach((btn) => {
+        btn.addEventListener("click", () => TimerModule.setMode(btn.dataset.mode));
+      });
+
+      document.getElementById("sessionTitleInput").addEventListener("input", () => {
+        updateLiveSubjectDot();
+        if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+          TimerModule.persistState();
+        }
+      });
+      document.getElementById("btnManageSubjects").addEventListener("click", () => SubjectModalUI.open());
+
+      document.getElementById("btnStartPause").addEventListener("click", () => TimerModule.toggleStartPause());
+      document.getElementById("btnReset").addEventListener("click", () => TimerModule.reset(false));
+      document.getElementById("btnSaveEarly").addEventListener("click", () => TimerModule.saveSessionNow());
+
+      const onDurationChange = () => {
+        const s = StorageModule.state.settings;
+        s.focusMin = Math.min(360, Math.max(1, parseInt(document.getElementById("inputFocusMin").value, 10) || 52));
+        s.shortBreakMin = Math.min(120, Math.max(1, parseInt(document.getElementById("inputShortMin").value, 10) || 17));
+        s.longBreakMin = Math.min(180, Math.max(1, parseInt(document.getElementById("inputLongMin").value, 10) || 25));
+        StorageModule.save();
+        TimerModule.syncDurationFromSettings();
+        renderPresets();
+      };
+      ["inputFocusMin", "inputShortMin", "inputLongMin"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", onDurationChange);
+      });
+
+      // Chuông báo
+      document.getElementById("btnToggleBell").addEventListener("click", () => {
+        StorageModule.state.settings.bellEnabled = !StorageModule.state.settings.bellEnabled;
+        StorageModule.save();
+        syncSettingsInputs();
+      });
+      document.getElementById("bellSoundSelect").addEventListener("change", (e) => {
+        StorageModule.state.settings.bellSound = e.target.value;
+        StorageModule.save();
+        BellModule.play(true);
+      });
+      document.getElementById("bellVolume").addEventListener("input", (e) => {
+        StorageModule.state.settings.bellVolume = Number(e.target.value);
+        document.getElementById("bellVolumeLabel").textContent = `${Math.round(Number(e.target.value) * 100)}%`;
+        StorageModule.save();
+      });
+      document.getElementById("btnTestBell").addEventListener("click", () => BellModule.play(true));
+
+      // Tab sổ nhật ký Ngày / Tuần / Tháng
+      document.querySelectorAll(".view-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          JournalUI.view = btn.dataset.view;
+          JournalUI.render();
+        });
+      });
+
+      // Thêm thủ công & Sao lưu
+      document.getElementById("btnManualAdd").addEventListener("click", () => ModalUI.openNew());
+      document.getElementById("btnExport").addEventListener("click", () => {
+        StorageModule.exportJSON();
+        showToast("Đã tải xuống file sao lưu .json");
+      });
+      document.getElementById("btnImport").addEventListener("click", () => {
+        document.getElementById("importFileInput").click();
+      });
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        StorageModule.importJSON(file, (ok, info) => {
+          if (ok) {
+            syncSettingsInputs();
+            renderPresets();
+            renderQuickTags();
+            TimerModule.syncDurationFromSettings();
+            JournalUI.render();
+            showToast(`Đã nhập thêm ${info} phiên học!`);
+          } else {
+            showToast(`Lỗi nhập file: ${info}`);
+          }
+          e.target.value = "";
+        });
+      });
+
+      // Modal thêm / sửa phiên học
+      document.getElementById("btnCloseModal").addEventListener("click", () => ModalUI.close());
+      document.getElementById("btnCancelModal").addEventListener("click", () => ModalUI.close());
+      document.getElementById("sessionModal").addEventListener("click", (e) => {
+        if (e.target.id === "sessionModal") ModalUI.close();
+      });
+      document.getElementById("modalTitleInput").addEventListener("input", (e) => {
+        ModalUI.renderColorSwatches(SubjectTheme.getColorKey(e.target.value));
+      });
+      ["modalStartTime", "modalEndTime"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", () => ModalUI.syncDurationFromTimeRange());
+        el.addEventListener("change", () => ModalUI.syncDurationFromTimeRange());
+      });
+
+      document.getElementById("sessionForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("editSessionId").value;
+        const h = Math.max(0, parseInt(document.getElementById("modalHours").value, 10) || 0);
+        const m = Math.max(0, parseInt(document.getElementById("modalMinutes").value, 10) || 0);
+        const s = Math.max(0, parseInt(document.getElementById("modalSeconds").value, 10) || 0);
+        const totalSeconds = h * 3600 + m * 60 + s;
+
+        if (totalSeconds < 1) {
+          showToast("Thời lượng cần ít nhất 1 giây nhé!");
+          return;
+        }
+
+        const title = document.getElementById("modalTitleInput").value.trim() || "Phiên tập trung";
+        const isBreakTitle = SubjectTheme.normalizeKey(title) === "nghỉ";
+        if (!isBreakTitle) {
+          SubjectTheme.setColorForSubject(title, ModalUI.selectedColorKey);
+        }
+
+        const payload = {
+          type: isBreakTitle ? "break" : "focus",
+          title: isBreakTitle ? "Nghỉ" : title,
+          date: document.getElementById("modalDateInput").value || TimeUtils.toDateKey(),
+          durationSeconds: totalSeconds,
+          startTime: document.getElementById("modalStartTime").value || "",
+          endTime: document.getElementById("modalEndTime").value || "",
+          note: document.getElementById("modalNoteInput").value.trim()
+        };
+
+        if (id) {
+          StorageModule.updateSession(id, payload);
+          showToast("Đã cập nhật giấy note");
+        } else {
+          StorageModule.addSession(payload);
+          JournalUI.selectedDate = payload.date;
+          showToast(`Đã thêm: ${TimeUtils.formatDurationVN(totalSeconds)}`);
+        }
+
+        ModalUI.close();
+        renderQuickTags();
+        JournalUI.render();
+      });
+
+      // Modal quản lý màu môn học
+      document.getElementById("btnCloseSubjectModal").addEventListener("click", () => SubjectModalUI.close());
+      document.getElementById("btnDoneSubjectModal").addEventListener("click", () => SubjectModalUI.close());
+      document.getElementById("subjectModal").addEventListener("click", (e) => {
+        if (e.target.id === "subjectModal") SubjectModalUI.close();
+      });
+
+      document.getElementById("addSubjectForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("newSubjectInput");
+        const name = input.value.trim();
+        if (!name) return;
+
+        const list = SubjectTheme.getQuickTags();
+        const exists = list.some((t) => SubjectTheme.normalizeKey(t) === SubjectTheme.normalizeKey(name));
+        if (!exists) {
+          list.push(name);
+          StorageModule.state.settings.quickTags = list;
+          StorageModule.save();
+          renderQuickTags();
+          SubjectModalUI.renderList();
+          showToast(`Đã thêm môn "${name}"`);
+        } else {
+          showToast("Môn học này đã có sẵn rồi!");
+        }
+        input.value = "";
+      });
+
+      document.getElementById("btnResetSubjectColors").addEventListener("click", () => {
+        if (confirm("Đưa màu và danh sách môn gợi ý về mặc định?")) {
+          StorageModule.state.settings.subjectColors = {};
+          StorageModule.state.settings.quickTags = null;
+          StorageModule.save();
+          renderQuickTags();
+          SubjectModalUI.renderList();
+          JournalUI.render();
+          showToast("Đã khôi phục màu mặc định");
+        }
+      });
+
+      // Phím tắt bàn phím
+      document.addEventListener("keydown", (e) => {
+        if (ModalUI.backdrop.classList.contains("open")) {
+          if (e.key === "Escape") ModalUI.close();
+          return;
+        }
+        if (SubjectModalUI.backdrop.classList.contains("open")) {
+          if (e.key === "Escape") SubjectModalUI.close();
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          TimerModule.toggleStartPause();
+        } else if (e.key === "r" || e.key === "R") {
+          e.preventDefault();
+          TimerModule.reset(false);
+        } else if (e.key === "s" || e.key === "S") {
+          if (TimerModule.getElapsedSeconds() >= 1) {
+            e.preventDefault();
+            TimerModule.saveSessionNow();
+          }
+        } else if (e.key === "1") {
+          TimerModule.setMode("focus");
+        } else if (e.key === "2") {
+          TimerModule.setMode("shortBreak");
+        } else if (e.key === "3") {
+          TimerModule.setMode("longBreak");
+        }
+      });
+    }
+
+    // Khởi chạy ứng dụng (khôi phục phiên đang chạy/tạm dừng nếu trước đó chưa tắt)
+    (function initApp() {
+      StorageModule.load();
+      renderQuickTags();
+      renderPresets();
+      syncSettingsInputs();
+      TimerModule.restore();
+      TimerModule.applyModeTheme();
+      TimerModule.updateUI();
+      JournalUI.render();
+      bindEvents();
+      window.addEventListener("pagehide", () => {
+        if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+          TimerModule.persistState();
+        }
+      });
+      setInterval(() => JournalUI.tickLiveBreak(), 1000);
+    })();
+  </script>
+</body>
+</html>

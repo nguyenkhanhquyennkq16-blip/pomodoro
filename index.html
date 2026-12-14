@@ -1678,7 +1678,8 @@
       state: {
         settings: { ...APP_CONFIG.DEFAULT_SETTINGS, subjectColors: {} },
         sessions: [],
-        dismissedGaps: []
+        dismissedGaps: [],
+        activeTimer: null
       },
 
       normalizeSession(raw) {
@@ -1733,6 +1734,7 @@
               const list = Array.isArray(parsed.sessions) ? parsed.sessions : [];
               this.state.sessions = list.map((item) => this.normalizeSession(item));
               this.state.dismissedGaps = Array.isArray(parsed.dismissedGaps) ? parsed.dismissedGaps : [];
+              this.state.activeTimer = (parsed.activeTimer && typeof parsed.activeTimer === "object") ? parsed.activeTimer : null;
             }
           }
         } catch (err) {
@@ -1943,7 +1945,12 @@
       },
 
       exportJSON() {
-        const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: "application/json" });
+        const exportData = {
+          settings: this.state.settings,
+          sessions: this.state.sessions,
+          dismissedGaps: this.state.dismissedGaps
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -2103,6 +2110,76 @@
         }
       },
 
+      persistState() {
+        if (!this.isRunning && this.accumulatedMs <= 0 && !this.sessionStartedDate) {
+          if (StorageModule.state.activeTimer !== null) {
+            StorageModule.state.activeTimer = null;
+            StorageModule.save();
+          }
+          return;
+        }
+        const titleEl = document.getElementById("sessionTitleInput");
+        StorageModule.state.activeTimer = {
+          mode: this.mode,
+          isRunning: this.isRunning,
+          targetSeconds: this.targetSeconds,
+          accumulatedMs: this.accumulatedMs,
+          runStartedAt: this.runStartedAt,
+          sessionStartedAt: this.sessionStartedDate ? this.sessionStartedDate.getTime() : null,
+          hasRungBell: this.hasRungBell,
+          title: titleEl ? titleEl.value : ""
+        };
+        StorageModule.save();
+      },
+
+      restore() {
+        const saved = StorageModule.state.activeTimer;
+        if (!saved || typeof saved !== "object") {
+          this.targetSeconds = this.getModeTargetSeconds("focus");
+          return false;
+        }
+
+        const validModes = ["focus", "shortBreak", "longBreak"];
+        const mode = validModes.includes(saved.mode) ? saved.mode : "focus";
+        const targetSec = Number(saved.targetSeconds);
+        const accMs = Math.max(0, Number(saved.accumulatedMs) || 0);
+        const startedAt = Number(saved.runStartedAt);
+        const hasRunning = Boolean(saved.isRunning) && Number.isFinite(startedAt) && startedAt > 0;
+
+        // Chỉ khôi phục khi người dùng thực sự đã bấm chạy trước đó (không tự chạy khi trống)
+        if (!hasRunning && accMs <= 0) {
+          StorageModule.state.activeTimer = null;
+          StorageModule.save();
+          this.targetSeconds = this.getModeTargetSeconds("focus");
+          return false;
+        }
+
+        this.mode = mode;
+        this.targetSeconds = (Number.isFinite(targetSec) && targetSec >= 1) ? targetSec : this.getModeTargetSeconds(mode);
+        this.accumulatedMs = accMs;
+
+        const sessStart = Number(saved.sessionStartedAt);
+        this.sessionStartedDate = (Number.isFinite(sessStart) && sessStart > 0) ? new Date(sessStart) : null;
+
+        const titleEl = document.getElementById("sessionTitleInput");
+        if (titleEl && typeof saved.title === "string" && saved.title.trim()) {
+          titleEl.value = saved.title;
+          updateLiveSubjectDot();
+        }
+
+        if (hasRunning) {
+          this.isRunning = true;
+          this.runStartedAt = startedAt;
+          this.hasRungBell = Boolean(saved.hasRungBell) || this.isOvertime();
+          this.intervalId = setInterval(() => this.tick(), 250);
+        } else {
+          this.isRunning = false;
+          this.runStartedAt = null;
+          this.hasRungBell = Boolean(saved.hasRungBell);
+        }
+        return true;
+      },
+
       setMode(newMode) {
         if (newMode === this.mode) return;
         if (this.getElapsedSeconds() >= 1) {
@@ -2117,6 +2194,7 @@
         this.sessionStartedDate = null;
         this.hasRungBell = false;
         this.targetSeconds = this.getModeTargetSeconds(newMode);
+        this.persistState();
         this.applyModeTheme();
         this.updateUI();
       },
@@ -2135,6 +2213,7 @@
         }
         this.isRunning = true;
         this.runStartedAt = Date.now();
+        this.persistState();
         this.intervalId = setInterval(() => this.tick(), 250);
         this.updateUI();
         JournalUI.refreshIfTodayView();
@@ -2146,6 +2225,7 @@
         this.isRunning = false;
         this.runStartedAt = null;
         this.stopInterval();
+        this.persistState();
         this.updateUI();
       },
 
@@ -2167,6 +2247,7 @@
         this.sessionStartedDate = null;
         this.hasRungBell = false;
         this.targetSeconds = this.getModeTargetSeconds(this.mode);
+        this.persistState();
         this.updateUI();
         if (!skipConfirm) JournalUI.refreshIfTodayView();
       },
@@ -2206,6 +2287,7 @@
       tick() {
         if (this.isOvertime() && !this.hasRungBell) {
           this.hasRungBell = true;
+          this.persistState();
           BellModule.play(false);
         }
         this.updateUI();
@@ -2973,6 +3055,9 @@
         btn.addEventListener("click", () => {
           document.getElementById("sessionTitleInput").value = btn.dataset.tag;
           updateLiveSubjectDot();
+          if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+            TimerModule.persistState();
+          }
         });
       });
       updateLiveSubjectDot();
@@ -3018,7 +3103,12 @@
         btn.addEventListener("click", () => TimerModule.setMode(btn.dataset.mode));
       });
 
-      document.getElementById("sessionTitleInput").addEventListener("input", updateLiveSubjectDot);
+      document.getElementById("sessionTitleInput").addEventListener("input", () => {
+        updateLiveSubjectDot();
+        if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+          TimerModule.persistState();
+        }
+      });
       document.getElementById("btnManageSubjects").addEventListener("click", () => SubjectModalUI.open());
 
       document.getElementById("btnStartPause").addEventListener("click", () => TimerModule.toggleStartPause());
@@ -3223,17 +3313,22 @@
       });
     }
 
-    // Khởi chạy ứng dụng (đồng hồ luôn ở trạng thái chờ, không tự chạy)
+    // Khởi chạy ứng dụng (khôi phục phiên đang chạy/tạm dừng nếu trước đó chưa tắt)
     (function initApp() {
       StorageModule.load();
       renderQuickTags();
       renderPresets();
       syncSettingsInputs();
-      TimerModule.targetSeconds = TimerModule.getModeTargetSeconds("focus");
+      TimerModule.restore();
       TimerModule.applyModeTheme();
       TimerModule.updateUI();
       JournalUI.render();
       bindEvents();
+      window.addEventListener("pagehide", () => {
+        if (TimerModule.isRunning || TimerModule.accumulatedMs > 0) {
+          TimerModule.persistState();
+        }
+      });
       setInterval(() => JournalUI.tickLiveBreak(), 1000);
     })();
   </script>

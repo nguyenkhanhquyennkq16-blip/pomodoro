@@ -7424,7 +7424,7 @@
       monthIndex: new Date().getMonth(),
 
       render() {
-        document.querySelectorAll(".view-tab").forEach((btn) => {
+        document.querySelectorAll(".view-tab[data-view]").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.view === this.view);
         });
 
@@ -8606,8 +8606,7 @@
           const c = palette[item.color] || palette.cream;
           const isActive = item.id === activeId;
           const checkDone = item.checklist.filter((x) => x.done).length;
-          const snippetSource = item.content.trim().split(/?
-/).find((l) => l.trim())
+          const snippetSource = item.content.trim().split(/\r?\n/).find((l) => l.trim())
             || (item.checklist.length > 0 ? `☑ ${checkDone}/${item.checklist.length} việc` : "Trống");
 
           if (isDiary) {
@@ -8971,12 +8970,8 @@
         const end = field.selectionEnd ?? field.value.length;
         const before = field.value.slice(0, start);
         const after = field.value.slice(end);
-        const needNewline = before.length > 0 && !before.endsWith("
-") && !before.endsWith(" ");
-        const prefix = (needNewline && token !== "time") ? "
-" : (before.length > 0 && !before.endsWith("
-") && token === "time" ? "
-" : "");
+        const needNewline = before.length > 0 && !before.endsWith("\n") && !before.endsWith(" ");
+        const prefix = (needNewline && token !== "time") ? "\n" : (before.length > 0 && !before.endsWith("\n") && token === "time" ? "\n" : "");
         const nextVal = before + prefix + insertStr + after;
         field.value = nextVal;
         const caret = before.length + prefix.length + insertStr.length;
@@ -9156,12 +9151,9 @@
         if (item.title.trim()) parts.push(item.title.trim());
         if (item.content.trim()) parts.push(item.content.trim());
         if (item.checklist.length > 0) {
-          parts.push(item.checklist.map((c) => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("
-"));
+          parts.push(item.checklist.map((c) => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("\n"));
         }
-        const text = parts.join("
-
-");
+        const text = parts.join("\n\n");
         if (!text) {
           showToast(this.mode === "diary" ? "Trang nhật ký đang trống" : "Ghi chú đang trống");
           return;
@@ -9971,7 +9963,7 @@
       document.getElementById("btnTestBell").addEventListener("click", () => BellModule.play(true));
 
       // Tab sổ nhật ký Ngày / Tuần / Tháng
-      document.querySelectorAll(".view-tab").forEach((btn) => {
+      document.querySelectorAll(".view-tab[data-view]").forEach((btn) => {
         btn.addEventListener("click", () => {
           JournalUI.view = btn.dataset.view;
           JournalUI.render();

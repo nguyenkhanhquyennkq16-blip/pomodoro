@@ -2177,15 +2177,113 @@
       padding: 24px;
     }
 
+    /* Thanh đầu trang Ghi Chú / Nhật Ký có thể thu gọn siêu tiết kiệm diện tích */
+    .note-editor-head-wrap {
+      position: relative;
+      z-index: 15;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1.25px dashed rgba(82, 59, 49, 0.15);
+    }
+
+    .note-head-slim {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 28px;
+    }
+
+    .note-head-summary {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .note-slim-meta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 253, 249, 0.58);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .note-slim-meta-btn:hover {
+      background: rgba(255, 253, 249, 0.92);
+      border-color: rgba(82, 59, 49, 0.14);
+      color: var(--ink-main);
+    }
+
+    .note-slim-meta-btn.mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .note-slim-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.4px solid var(--slim-dot-border, #A9957E);
+      background: var(--slim-dot-bg, #FFFDF9);
+      flex-shrink: 0;
+    }
+
+    .note-collapse-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 59, 49, 0.15);
+      background: rgba(255, 253, 249, 0.85);
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .note-collapse-btn:hover {
+      background: #FFFDF9;
+      border-color: rgba(82, 59, 49, 0.28);
+      color: var(--ink-main);
+    }
+
+    .note-collapse-btn.open {
+      background: #F4EFE6;
+      border-color: rgba(82, 59, 49, 0.22);
+      color: var(--ink-main);
+    }
+
+    .note-tools-panel {
+      margin-top: 7px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 253, 249, 0.74);
+      border: 1px solid rgba(82, 59, 49, 0.11);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .note-tools-panel[hidden] {
+      display: none;
+    }
+
     .note-editor-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 9px;
-      margin-bottom: 9px;
-      border-bottom: 1.25px dashed rgba(82, 59, 49, 0.16);
+      gap: 6px;
       position: relative;
       z-index: 5;
     }
@@ -2194,19 +2292,19 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .note-color-dots {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
     .note-color-dot {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       border: 1.5px solid var(--dot-border);
       background: var(--dot-bg);
@@ -2214,16 +2312,16 @@
     }
 
     .note-color-dot.active {
-      box-shadow: 0 0 0 2px #FFFDF9, 0 0 0 3.2px var(--outline-warm);
+      box-shadow: 0 0 0 1.8px #FFFDF9, 0 0 0 3px var(--outline-warm);
     }
 
     .note-paper-select {
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 7px;
-      border: 1px solid rgba(82, 59, 49, 0.16);
-      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(82, 59, 49, 0.15);
+      background: rgba(255, 253, 249, 0.92);
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--ink-sub);
       outline: none;
@@ -2243,11 +2341,11 @@
     }
 
     .note-tool-btn {
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 7px;
-      border: 1px solid rgba(82, 59, 49, 0.14);
-      background: rgba(255, 253, 249, 0.86);
-      font-size: 0.75rem;
+      border: 1px solid rgba(82, 59, 49, 0.13);
+      background: rgba(255, 253, 249, 0.9);
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--ink-sub);
     }
@@ -2270,40 +2368,45 @@
       color: var(--danger);
     }
 
-    /* Thanh thông tin Nhật Ký (Biểu cảm gấu trắng + Ngày & Giờ viết + Ký hiệu Bullet Journal) */
+    /* Hàng Ngày/Giờ + Ký hiệu Bullet Journal gọn bên trong khay công cụ */
     .diary-meta-strip {
       position: relative;
-      z-index: 8;
+      z-index: 6;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 9px;
-      margin-bottom: 9px;
-      border-radius: 10px;
-      background: rgba(255, 253, 249, 0.68);
-      border: 1px solid rgba(82, 59, 49, 0.1);
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(82, 59, 49, 0.13);
+    }
+
+    .diary-meta-strip[hidden] {
+      display: none;
     }
 
     .diary-meta-left {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
     }
 
     .diary-mood-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 9px 3px 4px;
+      gap: 5px;
+      padding: 2px 9px 2px 3px;
       border-radius: 999px;
       border: 1px solid rgba(82, 59, 49, 0.14);
       background: #FFFDF9;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--ink-main);
+    }
+
+    .diary-mood-btn[hidden] {
+      display: none;
     }
 
     .diary-mood-btn:hover {
@@ -2312,8 +2415,8 @@
     }
 
     .diary-mood-icon {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       display: grid;
       place-items: center;
     }
@@ -2324,12 +2427,12 @@
     }
 
     .diary-dt-input {
-      padding: 3px 7px;
+      padding: 2px 6px;
       border-radius: 7px;
       border: 1px solid rgba(82, 59, 49, 0.13);
-      background: rgba(255, 253, 249, 0.9);
+      background: rgba(255, 253, 249, 0.94);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--ink-sub);
       outline: none;
@@ -2343,7 +2446,7 @@
     /* Popover chọn biểu cảm khuôn mặt Gấu Trắng */
     .diary-mood-popover {
       position: absolute;
-      top: calc(100% + 6px);
+      top: 34px;
       left: 0;
       width: 296px;
       max-width: 100%;
@@ -2404,15 +2507,15 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
     }
 
     .bujo-key-btn {
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--ink-sub);
     }
@@ -3572,49 +3675,72 @@
           </div>
 
           <div id="noteEditorContent" style="display:none; flex:1; flex-direction:column;">
-            <div class="note-editor-toolbar">
-              <div class="note-toolbar-left">
-                <div class="note-color-dots" id="noteColorDots"></div>
-                <select id="notePaperStyleSelect" class="note-paper-select" title="Chọn loại giấy">
-                  <option value="lined">Giấy kẻ ngang</option>
-                  <option value="dots">Giấy chấm bi</option>
-                  <option value="grid">Giấy ô ly</option>
-                  <option value="cornell">Giấy lề nhật ký</option>
-                  <option value="plain">Giấy trơn</option>
-                </select>
-              </div>
-              <div class="note-toolbar-btns">
-                <button type="button" class="note-tool-btn" id="btnToggleNotePin">📌 Ghim</button>
-                <button type="button" class="note-tool-btn" id="btnToggleNoteChecklist">☑ Checklist</button>
-                <button type="button" class="note-tool-btn" id="btnCopyNote">Sao chép</button>
-                <button type="button" class="note-tool-btn danger" id="btnDeleteNote">Xóa</button>
-              </div>
-            </div>
+            <div class="note-editor-head-wrap" id="noteEditorHeadWrap">
+              <!-- Thanh 1 dòng siêu gọn luôn hiển thị -->
+              <div class="note-head-slim">
+                <div class="note-head-summary">
+                  <button type="button" class="diary-mood-btn" id="btnPickDiaryMood" title="Chọn biểu cảm Gấu Trắng hôm nay" hidden>
+                    <span class="diary-mood-icon" id="diaryMoodIcon"></span>
+                    <span id="diaryMoodLabel">Bình yên</span>
+                  </button>
+                  <button type="button" class="note-slim-meta-btn mono" id="btnDiaryStampSummary" title="Bấm để mở/thu gọn chỉnh ngày giờ &amp; công cụ" hidden>17/12 · 17:25</button>
 
-            <!-- Thanh Nhật Ký Bullet Journal (hiện khi ở tab Nhật Ký) -->
-            <div class="diary-meta-strip" id="diaryMetaStrip" hidden>
-              <div class="diary-meta-left">
-                <button type="button" class="diary-mood-btn" id="btnPickDiaryMood" title="Chọn biểu cảm Gấu Trắng hôm nay">
-                  <span class="diary-mood-icon" id="diaryMoodIcon"></span>
-                  <span id="diaryMoodLabel">Bình yên</span>
+                  <button type="button" class="note-slim-meta-btn" id="btnNoteStyleSummary" title="Bấm để mở/thu gọn màu giấy &amp; công cụ">
+                    <span class="note-slim-dot" id="noteSlimColorDot"></span>
+                    <span id="noteSlimPaperText">Giấy kẻ ngang</span>
+                    <span id="noteSlimPinIcon" hidden>· 📌</span>
+                  </button>
+                </div>
+
+                <button type="button" class="note-collapse-btn" id="btnToggleNoteTools" aria-expanded="false" title="Mở hoặc thu gọn thanh công cụ">
+                  <span id="noteToolsToggleText">Tùy chỉnh</span>
+                  <span id="noteToolsChevron">▾</span>
                 </button>
-                <input type="date" id="diaryDateField" class="diary-dt-input" aria-label="Ngày viết nhật ký" />
-                <input type="time" id="diaryTimeField" class="diary-dt-input" aria-label="Giờ viết nhật ký" />
-              </div>
-
-              <div class="bujo-quick-bar" aria-label="Chèn ký hiệu Bullet Journal">
-                <button type="button" class="bujo-key-btn" data-bujo-insert="time" title="Chèn giờ hiện tại">+ Giờ</button>
-                <button type="button" class="bujo-key-btn" data-bujo-insert="• " title="Ghi chú">•</button>
-                <button type="button" class="bujo-key-btn" data-bujo-insert="○ " title="Sự kiện">○</button>
-                <button type="button" class="bujo-key-btn" data-bujo-insert="★ " title="Điều đáng nhớ">★</button>
-                <button type="button" class="bujo-key-btn" data-bujo-insert="♡ " title="Điều biết ơn">♡</button>
-                <button type="button" class="bujo-key-btn" data-bujo-insert="→ " title="Dời sang mai">→</button>
               </div>
 
               <!-- Popover chọn 12 biểu cảm khuôn mặt Gấu Trắng -->
               <div class="diary-mood-popover" id="diaryMoodPopover" hidden>
                 <div class="diary-mood-popover-title">Tâm trạng Gấu Trắng hôm nay</div>
                 <div class="diary-mood-grid" id="diaryMoodGrid"></div>
+              </div>
+
+              <!-- Khay công cụ có thể thu gọn gọn gàng -->
+              <div class="note-tools-panel" id="noteToolsPanel" hidden>
+                <div class="note-editor-toolbar">
+                  <div class="note-toolbar-left">
+                    <div class="note-color-dots" id="noteColorDots"></div>
+                    <select id="notePaperStyleSelect" class="note-paper-select" title="Chọn loại giấy">
+                      <option value="lined">Giấy kẻ ngang</option>
+                      <option value="dots">Giấy chấm bi</option>
+                      <option value="grid">Giấy ô ly</option>
+                      <option value="cornell">Giấy lề nhật ký</option>
+                      <option value="plain">Giấy trơn</option>
+                    </select>
+                  </div>
+                  <div class="note-toolbar-btns">
+                    <button type="button" class="note-tool-btn" id="btnToggleNotePin">📌 Ghim</button>
+                    <button type="button" class="note-tool-btn" id="btnToggleNoteChecklist">☑ Checklist</button>
+                    <button type="button" class="note-tool-btn" id="btnCopyNote">Sao chép</button>
+                    <button type="button" class="note-tool-btn danger" id="btnDeleteNote">Xóa</button>
+                  </div>
+                </div>
+
+                <!-- Thanh Nhật Ký Bullet Journal (hiện khi ở tab Nhật Ký) -->
+                <div class="diary-meta-strip" id="diaryMetaStrip" hidden>
+                  <div class="diary-meta-left">
+                    <input type="date" id="diaryDateField" class="diary-dt-input" aria-label="Ngày viết nhật ký" />
+                    <input type="time" id="diaryTimeField" class="diary-dt-input" aria-label="Giờ viết nhật ký" />
+                  </div>
+
+                  <div class="bujo-quick-bar" aria-label="Chèn ký hiệu Bullet Journal">
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="time" title="Chèn giờ hiện tại">+ Giờ</button>
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="• " title="Ghi chú">•</button>
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="○ " title="Sự kiện">○</button>
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="★ " title="Điều đáng nhớ">★</button>
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="♡ " title="Điều biết ơn">♡</button>
+                    <button type="button" class="bujo-key-btn" data-bujo-insert="→ " title="Dời sang mai">→</button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -8366,10 +8492,37 @@
       filter: "all",            // "all" | "pinned" (ở Ghi Chú) hoặc "all" | "today" (ở Nhật Ký)
       searchQuery: "",
       forceChecklistVisible: false,
+      toolsOpen: false,
       stickerDrawerOpen: false,
       stickerTab: "bears",      // "bears" | "bujo" | "shop" | "washi"
       stickersLocked: false,
       selectedPageStkUid: null,
+
+      PAPER_LABELS: {
+        lined: "Giấy kẻ ngang",
+        dots: "Giấy chấm bi",
+        grid: "Giấy ô ly",
+        cornell: "Giấy lề nhật ký",
+        plain: "Giấy trơn"
+      },
+
+      syncToolsPanel() {
+        const panel = document.getElementById("noteToolsPanel");
+        const btn = document.getElementById("btnToggleNoteTools");
+        const txt = document.getElementById("noteToolsToggleText");
+        const chev = document.getElementById("noteToolsChevron");
+        if (!panel || !btn) return;
+        panel.hidden = !this.toolsOpen;
+        btn.classList.toggle("open", this.toolsOpen);
+        btn.setAttribute("aria-expanded", String(this.toolsOpen));
+        if (txt) txt.textContent = this.toolsOpen ? "Thu gọn" : "Tùy chỉnh";
+        if (chev) chev.textContent = this.toolsOpen ? "▴" : "▾";
+      },
+
+      toggleToolsPanel(forceState = null) {
+        this.toolsOpen = (typeof forceState === "boolean") ? forceState : !this.toolsOpen;
+        this.syncToolsPanel();
+      },
 
       getBearMood(id) {
         return (APP_CONFIG.BEAR_MOODS || []).find((m) => m.id === id) || APP_CONFIG.BEAR_MOODS[0];
@@ -9041,6 +9194,25 @@
         pinBtn.classList.toggle("active", item.pinned);
         pinBtn.textContent = item.pinned ? "📌 Đã ghim" : "📌 Ghim";
 
+        // Cập nhật thanh tóm tắt 1 dòng siêu gọn
+        const moodBtn = document.getElementById("btnPickDiaryMood");
+        const diaryStampBtn = document.getElementById("btnDiaryStampSummary");
+        const noteStyleBtn = document.getElementById("btnNoteStyleSummary");
+        const slimDot = document.getElementById("noteSlimColorDot");
+        const slimPaper = document.getElementById("noteSlimPaperText");
+        const slimPin = document.getElementById("noteSlimPinIcon");
+
+        moodBtn.hidden = !isDiary;
+        diaryStampBtn.hidden = !isDiary;
+        noteStyleBtn.hidden = isDiary;
+
+        if (slimDot) {
+          slimDot.style.setProperty("--slim-dot-bg", c.bg);
+          slimDot.style.setProperty("--slim-dot-border", c.accent);
+        }
+        if (slimPaper) slimPaper.textContent = this.PAPER_LABELS[pStyle] || "Giấy kẻ ngang";
+        if (slimPin) slimPin.hidden = !item.pinned;
+
         // Thanh Nhật Ký (Biểu cảm Gấu Trắng + Ngày/Giờ + Ký hiệu Bullet Journal)
         const diaryStrip = document.getElementById("diaryMetaStrip");
         diaryStrip.hidden = !isDiary;
@@ -9050,8 +9222,11 @@
           document.getElementById("diaryMoodLabel").textContent = mood.name;
           document.getElementById("diaryDateField").value = item.date;
           document.getElementById("diaryTimeField").value = item.time;
+          diaryStampBtn.textContent = `${this.formatDateKeyShort(item.date)} · ${item.time}${item.pinned ? " · 📌" : ""}`;
           this.renderMoodPopover(item.mood);
         }
+
+        this.syncToolsPanel();
 
         const titleField = document.getElementById("noteTitleField");
         const bodyField = document.getElementById("noteBodyField");
@@ -10211,10 +10386,21 @@
         NotesModalUI.searchQuery = e.target.value;
         NotesModalUI.renderSidebar();
       });
+      document.getElementById("btnToggleNoteTools").addEventListener("click", () => {
+        NotesModalUI.toggleToolsPanel();
+      });
+      document.getElementById("btnNoteStyleSummary").addEventListener("click", () => {
+        NotesModalUI.toggleToolsPanel();
+      });
+      document.getElementById("btnDiaryStampSummary").addEventListener("click", () => {
+        NotesModalUI.toggleToolsPanel();
+      });
       document.getElementById("notePaperStyleSelect").addEventListener("change", (e) => {
         const updated = NotesModalUI.updateActiveItem({ paperStyle: e.target.value });
         if (updated) {
           document.getElementById("noteBodyField").className = `note-body-field paper-${updated.paperStyle}`;
+          const slimPaper = document.getElementById("noteSlimPaperText");
+          if (slimPaper) slimPaper.textContent = NotesModalUI.PAPER_LABELS[updated.paperStyle] || "Giấy kẻ ngang";
         }
       });
       document.getElementById("noteTitleField").addEventListener("input", (e) => {
@@ -10322,6 +10508,8 @@
         if (!e.target.value) return;
         const updated = NotesModalUI.updateActiveItem({ date: e.target.value });
         if (updated) {
+          const stampBtn = document.getElementById("btnDiaryStampSummary");
+          if (stampBtn) stampBtn.textContent = `${NotesModalUI.formatDateKeyShort(updated.date)} · ${updated.time}${updated.pinned ? " · 📌" : ""}`;
           NotesModalUI.renderSidebar();
           NotesModalUI.updateEditorFooter(updated);
         }
@@ -10330,6 +10518,8 @@
         if (!e.target.value) return;
         const updated = NotesModalUI.updateActiveItem({ time: e.target.value.slice(0, 5) });
         if (updated) {
+          const stampBtn = document.getElementById("btnDiaryStampSummary");
+          if (stampBtn) stampBtn.textContent = `${NotesModalUI.formatDateKeyShort(updated.date)} · ${updated.time}${updated.pinned ? " · 📌" : ""}`;
           NotesModalUI.renderSidebar();
           NotesModalUI.updateEditorFooter(updated);
         }

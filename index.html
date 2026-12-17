@@ -2072,6 +2072,35 @@
       margin-bottom: 7px;
     }
 
+    .face-theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+
+    .face-theme-pill {
+      border: 1px solid #E5DBCB;
+      background: #FAF6F0;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .face-theme-pill:hover {
+      background: #F2EBE0;
+      color: var(--ink-main);
+    }
+
+    .face-theme-pill.active {
+      background: #EEF5EC;
+      border-color: var(--focus-accent);
+      color: var(--ink-main);
+    }
+
     .note-stk-tab {
       border: none;
       background: transparent;
@@ -2151,7 +2180,16 @@
       overflow: hidden;
     }
 
-    /* Lớp dán sticker tự do bên trong từng trang Ghi Chú / Nhật Ký */
+    /* Vùng giấy viết bọc cả textarea + lớp sticker để sticker dính chặt theo chữ, không bị lệch */
+    .note-paper-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+    }
+
+    /* Lớp dán sticker tự do bên trong vùng trang viết (cuộn đồng bộ cùng văn bản) */
     .note-sticker-layer {
       position: absolute;
       inset: 0;
@@ -2160,9 +2198,21 @@
       overflow: hidden;
     }
 
+    .note-sticker-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+    }
+
     .note-sticker-layer.is-locked .free-sticker {
       pointer-events: none;
       cursor: default;
+    }
+
+    .note-sticker-layer .free-sticker.bar-below .free-sticker-bar {
+      bottom: auto;
+      top: calc(100% + 6px);
     }
 
     .note-editor-empty {
@@ -2222,9 +2272,58 @@
       color: var(--ink-main);
     }
 
+    .note-slim-meta-btn[hidden] {
+      display: none;
+    }
+
     .note-slim-meta-btn.mono {
       font-family: var(--font-mono);
       font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .note-live-clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 59, 49, 0.13);
+      background: rgba(255, 253, 249, 0.82);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .note-live-clock-pill:hover {
+      background: #FFFDF9;
+      border-color: rgba(82, 59, 49, 0.25);
+    }
+
+    .note-live-sec {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .diary-sync-now-btn {
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(82, 59, 49, 0.13);
+      background: rgba(255, 253, 249, 0.9);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .diary-sync-now-btn:hover {
+      background: #FFFDF9;
+      border-color: rgba(82, 59, 49, 0.26);
+      color: var(--ink-main);
     }
 
     .note-slim-dot {
@@ -2468,7 +2567,10 @@
     .diary-mood-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
+      max-height: 205px;
+      overflow-y: auto;
+      padding-right: 1px;
     }
 
     .diary-mood-opt {
@@ -2543,14 +2645,15 @@
       color: var(--ink-muted);
     }
 
-    /* Ô viết hỗ trợ 5 loại giấy cực dịu mắt */
+    /* Ô viết hỗ trợ 5 loại giấy cực dịu mắt (dòng kẻ cuộn đồng bộ theo chữ) */
     .note-body-field {
       width: 100%;
       flex: 1;
-      min-height: 225px;
+      min-height: 235px;
       resize: vertical;
       border: none;
       background-color: transparent;
+      background-attachment: local;
       font-family: inherit;
       font-size: 0.91rem;
       line-height: 28px;
@@ -3653,11 +3756,12 @@
 
             <div class="note-sticker-drawer" id="noteStickerDrawer" hidden>
               <div class="note-stk-tabs" role="tablist">
-                <button type="button" class="note-stk-tab active" data-note-stk-tab="bears">Gấu</button>
+                <button type="button" class="note-stk-tab active" data-note-stk-tab="bears">Mặt xinh</button>
                 <button type="button" class="note-stk-tab" data-note-stk-tab="bujo">Bujo</button>
                 <button type="button" class="note-stk-tab" data-note-stk-tab="shop">Cửa Hàng</button>
                 <button type="button" class="note-stk-tab" data-note-stk-tab="washi">Washi</button>
               </div>
+              <div class="face-theme-pills" id="noteFaceThemePills"></div>
               <div class="note-stk-grid" id="noteStkGrid"></div>
               <div class="note-stk-drawer-foot">
                 <button type="button" class="sticker-mini-action" id="btnToggleNoteStkLock" style="padding:2px 6px; font-size:0.69rem;">🔓 Kéo</button>
@@ -3679,12 +3783,13 @@
               <!-- Thanh 1 dòng siêu gọn luôn hiển thị -->
               <div class="note-head-slim">
                 <div class="note-head-summary">
-                  <button type="button" class="diary-mood-btn" id="btnPickDiaryMood" title="Chọn biểu cảm Gấu Trắng hôm nay" hidden>
+                  <button type="button" class="diary-mood-btn" id="btnPickDiaryMood" title="Chọn biểu cảm tâm trạng hôm nay" hidden>
                     <span class="diary-mood-icon" id="diaryMoodIcon"></span>
                     <span id="diaryMoodLabel">Bình yên</span>
                   </button>
-                  <button type="button" class="note-slim-meta-btn mono" id="btnDiaryStampSummary" title="Bấm để mở/thu gọn chỉnh ngày giờ &amp; công cụ" hidden>17/12 · 17:25</button>
-
+                  <button type="button" class="note-live-clock-pill" id="btnNoteLiveClock" title="Giờ thực hiện tại · Bấm để mở/thu gọn tùy chỉnh">
+                    <span id="noteLiveDateHm">--/-- · --:--</span><span class="note-live-sec" id="noteLiveSec">:--</span>
+                  </button>
                   <button type="button" class="note-slim-meta-btn" id="btnNoteStyleSummary" title="Bấm để mở/thu gọn màu giấy &amp; công cụ">
                     <span class="note-slim-dot" id="noteSlimColorDot"></span>
                     <span id="noteSlimPaperText">Giấy kẻ ngang</span>
@@ -3698,9 +3803,10 @@
                 </button>
               </div>
 
-              <!-- Popover chọn 12 biểu cảm khuôn mặt Gấu Trắng -->
+              <!-- Popover chọn biểu cảm khuôn mặt đa chủ đề -->
               <div class="diary-mood-popover" id="diaryMoodPopover" hidden>
-                <div class="diary-mood-popover-title">Tâm trạng Gấu Trắng hôm nay</div>
+                <div class="diary-mood-popover-title">Tâm trạng hôm nay</div>
+                <div class="face-theme-pills" id="diaryMoodThemePills"></div>
                 <div class="diary-mood-grid" id="diaryMoodGrid"></div>
               </div>
 
@@ -3730,6 +3836,7 @@
                   <div class="diary-meta-left">
                     <input type="date" id="diaryDateField" class="diary-dt-input" aria-label="Ngày viết nhật ký" />
                     <input type="time" id="diaryTimeField" class="diary-dt-input" aria-label="Giờ viết nhật ký" />
+                    <button type="button" class="diary-sync-now-btn" id="btnDiarySyncNow" title="Đặt ngày &amp; giờ trang này theo giờ hiện tại">↻ Hiện tại</button>
                   </div>
 
                   <div class="bujo-quick-bar" aria-label="Chèn ký hiệu Bullet Journal">
@@ -3752,11 +3859,17 @@
               placeholder="Tiêu đề ghi chú..."
             />
 
-            <textarea
-              id="noteBodyField"
-              class="note-body-field paper-lined"
-              placeholder="Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ..."
-            ></textarea>
+            <div class="note-paper-stage" id="notePaperStage">
+              <textarea
+                id="noteBodyField"
+                class="note-body-field paper-lined"
+                placeholder="Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ..."
+              ></textarea>
+              <!-- Lớp dán sticker bám chặt vào trang viết & cuộn đồng bộ theo chữ -->
+              <div class="note-sticker-layer" id="noteStickerLayer" aria-label="Sticker trên trang">
+                <div class="note-sticker-canvas" id="noteStickerCanvas"></div>
+              </div>
+            </div>
 
             <div class="note-checklist-box" id="noteChecklistBox" hidden>
               <div class="note-checklist-items" id="noteChecklistItems"></div>
@@ -3771,9 +3884,6 @@
               <span id="noteSavedStamp">Tự động lưu</span>
             </div>
           </div>
-
-          <!-- Lớp dán sticker tự do ngay trên trang Ghi Chú / Nhật Ký -->
-          <div class="note-sticker-layer" id="noteStickerLayer" aria-label="Sticker trên trang"></div>
         </div>
       </div>
     </div>
@@ -3807,6 +3917,7 @@
             <button type="button" class="sticker-sub-pill" data-sticker-cat="patch">Vải &amp; Ghim</button>
             <button type="button" class="sticker-sub-pill" data-sticker-cat="study">Học tập</button>
             <button type="button" class="sticker-sub-pill" data-sticker-cat="cute">Biển &amp; Thú</button>
+            <button type="button" class="sticker-sub-pill" data-sticker-cat="mood">Biểu cảm</button>
             <button type="button" class="sticker-sub-pill" data-sticker-cat="owned">Đã có</button>
           </div>
           <span class="shop-hint-text" id="shopMoveHint" hidden>Kéo thả tự do · Bấm để xoay &amp; chỉnh cỡ</span>
@@ -5016,7 +5127,225 @@
             <ellipse cx="55" cy="50" rx="2.5" ry="1.8" fill="#523B31"/>
             <path d="M55 57 L59.8 66.5 L70 68 L62.5 75.2 L64.3 85.5 L55 80.5 L45.7 85.5 L47.5 75.2 L40 68 L50.2 66.5 Z" fill="#F6DF98" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
           </svg>`
+        },
+        // --- 12 STICKER BIỂU CẢM KHUÔN MẶT SÁNG TẠO CHO CỬA HÀNG ---
+        {
+          id: "shop-face-cat-smug",
+          name: "Mèo Đắc Ý",
+          cat: "mood",
+          price: 0,
+          reqHours: 0,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 44 L23 20 L44 33 Z" fill="#FAF2E4" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M27 38 L27 26 L38 33 Z" fill="#F2CDD4"/>
+            <path d="M76 44 L77 20 L56 33 Z" fill="#FAF2E4" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M73 38 L73 26 L62 33 Z" fill="#F2CDD4"/>
+            <ellipse cx="50" cy="57" rx="33" ry="27" fill="#FAF2E4" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M46 31 V37 M50 30 V38 M54 31 V37" stroke="#D5B996" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M33 53 H43 M57 53 H67" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M36 53 C36 57, 40 57, 40 53 M60 53 C60 57, 64 57, 64 53" fill="#523B31"/>
+            <ellipse cx="30" cy="62" rx="5.2" ry="2.9" fill="#F0B5BF" opacity="0.7"/>
+            <ellipse cx="70" cy="62" rx="5.2" ry="2.9" fill="#F0B5BF" opacity="0.7"/>
+            <path d="M44 63 Q47 67 50 63 Q53 67 56 63" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 57 H23 M17 63 H23 M77 57 H84 M77 63 H83" stroke="#8C7765" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-ghost-boo",
+          name: "Bé Ma Kem",
+          cat: "mood",
+          price: 0,
+          reqHours: 0,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M23 51 C23 30, 35 18, 50 18 C65 18, 77 30, 77 51 V79 C77 83, 72 84, 68 80 C64 76, 60 83, 55 81 C51 79, 49 79, 45 81 C40 83, 36 76, 32 80 C28 84, 23 83, 23 79 V51 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M24 53 C16 49, 15 58, 22 61 M76 53 C84 49, 85 58, 78 61" fill="#FFFDF9" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="41" cy="47" r="3.2" fill="#4A372B"/>
+            <circle cx="59" cy="47" r="3.2" fill="#4A372B"/>
+            <ellipse cx="34" cy="53" rx="4.5" ry="2.4" fill="#F0B5BF" opacity="0.72"/>
+            <ellipse cx="66" cy="53" rx="4.5" ry="2.4" fill="#F0B5BF" opacity="0.72"/>
+            <path d="M46 53 Q50 58 54 53" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-bunny-happy",
+          name: "Thỏ Vui Tươi",
+          cat: "mood",
+          price: 120000,
+          reqHours: 8,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="36" cy="28" rx="8.5" ry="20" transform="rotate(-11 36 28)" fill="#FDF2F4" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="36.5" cy="29" rx="4" ry="12" transform="rotate(-11 36.5 29)" fill="#F3C7D0"/>
+            <ellipse cx="64" cy="28" rx="8.5" ry="20" transform="rotate(11 64 28)" fill="#FDF2F4" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="63.5" cy="29" rx="4" ry="12" transform="rotate(11 63.5 29)" fill="#F3C7D0"/>
+            <ellipse cx="50" cy="62" rx="31" ry="25" fill="#FDF2F4" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M34 59 Q38.5 53 43 59 M57 59 Q61.5 53 66 59" stroke="#523B31" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="30" cy="66" rx="5.5" ry="3" fill="#EEA7B5" opacity="0.72"/>
+            <ellipse cx="70" cy="66" rx="5.5" ry="3" fill="#EEA7B5" opacity="0.72"/>
+            <path d="M47 64 L50 66.5 L53 64" stroke="#523B31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M45 70 Q50 75 55 70" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-onigiri-proud",
+          name: "Cơm Nắm Tự Tin",
+          cat: "mood",
+          price: 150000,
+          reqHours: 10,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 18 C59 18, 84 58, 84 74 C84 82, 77 86, 68 86 H32 C23 86, 16 82, 16 74 C16 58, 41 18, 50 18 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="33" y="69" width="34" height="17" rx="4" fill="#5E4D45" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="39" cy="52" r="3.2" fill="#4A372B"/>
+            <circle cx="40.2" cy="50.8" r="1.1" fill="#FFFDF9"/>
+            <circle cx="61" cy="52" r="3.2" fill="#4A372B"/>
+            <circle cx="62.2" cy="50.8" r="1.1" fill="#FFFDF9"/>
+            <ellipse cx="32" cy="58" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.72"/>
+            <ellipse cx="68" cy="58" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.72"/>
+            <path d="M45 58 Q50 63 55 58" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-sun-cheer",
+          name: "Nắng Rạng Rỡ",
+          cat: "mood",
+          price: 180000,
+          reqHours: 12,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 13 V20 M50 80 V87 M13 50 H20 M80 50 H87 M24 24 L29 29 M71 71 L76 76 M76 24 L71 29 M29 71 L24 76" stroke="#DFB95E" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="24" fill="#F9E5A5" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M37 48 Q41 43 45 48 M55 48 Q59 43 63 48" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="34" cy="54" rx="4.2" ry="2.3" fill="#EC9FA9" opacity="0.72"/>
+            <ellipse cx="66" cy="54" rx="4.2" ry="2.3" fill="#EC9FA9" opacity="0.72"/>
+            <path d="M45 55 Q50 61 55 55" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-sprout-hope",
+          name: "Mầm Hy Vọng",
+          cat: "mood",
+          price: 210000,
+          reqHours: 14,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 46 V28" stroke="#769A70" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M50 35 C36 33, 29 22, 35 16 C44 17, 50 24, 50 35 Z" fill="#A6C8A0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M50 33 C64 30, 71 20, 65 14 C56 15, 50 23, 50 33 Z" fill="#BBD6B5" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="65" rx="28" ry="22" fill="#E8D4B8" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="40" cy="62" r="2.9" fill="#4A372B"/>
+            <circle cx="60" cy="62" r="2.9" fill="#4A372B"/>
+            <ellipse cx="34" cy="68" rx="4.2" ry="2.3" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="66" cy="68" rx="4.2" ry="2.3" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M45 68 Q50 73 55 68" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-mushroom-cozy",
+          name: "Nấm Ấm Cúng",
+          cat: "mood",
+          price: 260000,
+          reqHours: 18,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M32 54 H68 V75 C68 82, 61 86, 50 86 C39 86, 32 82, 32 75 V54 Z" fill="#FAF3E6" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M16 55 C16 30, 32 18, 50 18 C68 18, 84 30, 84 55 C84 59, 79 60, 72 58 C60 55, 40 55, 28 58 C21 60, 16 59, 16 55 Z" fill="#E2A4AE" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="34" cy="36" r="5.5" fill="#FFFDF9" opacity="0.88"/>
+            <circle cx="56" cy="29" r="6.5" fill="#FFFDF9" opacity="0.88"/>
+            <circle cx="71" cy="43" r="4.5" fill="#FFFDF9" opacity="0.88"/>
+            <path d="M40 68 Q43 65 46 68 M54 68 Q57 65 60 68" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M47 74 Q50 77 53 74" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-pudding-love",
+          name: "Flan Tan Chảy",
+          cat: "mood",
+          price: 310000,
+          reqHours: 22,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="82" rx="38" ry="8" fill="#FFFDF9" stroke="#523B31" stroke-width="2.3"/>
+            <path d="M26 37 H74 L81 79 H19 L26 37 Z" fill="#FBE8AE" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M26 37 C26 27, 74 27, 74 37 L75 46 C69 50, 63 43, 56 48 C50 53, 44 43, 37 48 C31 52, 27 45, 25 46 Z" fill="#B67C4B" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M39 65 C39 65, 33 61, 33 58 C33 56, 35 55, 36.8 55.6 C37.8 56, 38.5 56.8, 39 57.6 C39.5 56.8, 40.2 56, 41.2 55.6 C43 55, 45 56, 45 58 C45 61, 39 65, 39 65 Z" fill="#E598A5" stroke="#523B31" stroke-width="1.4"/>
+            <path d="M61 65 C61 65, 55 61, 55 58 C55 56, 57 55, 58.8 55.6 C59.8 56, 60.5 56.8, 61 57.6 C61.5 56.8, 62.2 56, 63.2 55.6 C65 55, 67 56, 67 58 C67 61, 61 65, 61 65 Z" fill="#E598A5" stroke="#523B31" stroke-width="1.4"/>
+            <path d="M46 69 Q50 73 54 69" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-cloud-dream",
+          name: "Mây Mơ Màng",
+          cat: "mood",
+          price: 360000,
+          reqHours: 26,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 73 H75 C83 73, 88 66, 87 58 C86 51, 80 46, 73 46 C71 34, 61 27, 49 28 C38 29, 31 36, 29 45 C20 46, 14 53, 14 61 C14 68, 18 73, 24 73 Z" fill="#EDF4FA" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M35 55 Q39 59 43 55 M57 55 Q61 59 65 55" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="31" cy="61" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.7"/>
+            <ellipse cx="69" cy="61" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.7"/>
+            <path d="M47 61 Q50 64 53 61" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M79 25 L81 29 L85 29.5 L82 32 L82.8 36 L79 34 L75.2 36 L76 32 L73 29.5 L77 29 Z" fill="#F6DF98" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-cactus-cool",
+          name: "Xương Rồng Ngầu",
+          cat: "mood",
+          price: 430000,
+          reqHours: 32,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M29 58 H23 C18 58, 16 54, 16 49 V41 C16 37, 23 37, 23 41 V49 H29" fill="#A6C8A0" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M71 54 H77 C82 54, 84 50, 84 45 V37 C84 33, 77 33, 77 37 V45 H71" fill="#A6C8A0" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+            <rect x="29" y="23" width="42" height="63" rx="21" fill="#B2D0AC" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="50" cy="21" r="5.5" fill="#F2BCC5" stroke="#523B31" stroke-width="1.8"/>
+            <rect x="33" y="45" width="15" height="10" rx="4" fill="#5D483C" stroke="#523B31" stroke-width="1.8"/>
+            <rect x="52" y="45" width="15" height="10" rx="4" fill="#5D483C" stroke="#523B31" stroke-width="1.8"/>
+            <line x1="48" y1="49" x2="52" y2="49" stroke="#523B31" stroke-width="2"/>
+            <path d="M46 63 Q50 67 55 62" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-shiba-wink",
+          name: "Cún Tinh Nghịch",
+          cat: "mood",
+          price: 520000,
+          reqHours: 38,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M23 44 L21 20 L42 33 Z" fill="#E6BE8A" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M77 44 L79 20 L58 33 Z" fill="#E6BE8A" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="58" rx="33" ry="27" fill="#ECC797" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M22 65 C29 55, 41 55, 50 60 C59 55, 71 55, 78 65 C75 77, 64 84, 50 84 C36 84, 25 77, 22 65 Z" fill="#FFFDF9"/>
+            <circle cx="38" cy="53" r="3.4" fill="#4A372B"/>
+            <path d="M57 53 Q62 49 67 53" stroke="#523B31" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="32" cy="45" rx="3.2" ry="2" fill="#FFFDF9"/>
+            <ellipse cx="68" cy="45" rx="3.2" ry="2" fill="#FFFDF9"/>
+            <ellipse cx="50" cy="62" rx="3.8" ry="2.6" fill="#4A372B"/>
+            <path d="M46 68 Q50 75 54 68" fill="#EB9FAA" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "shop-face-planet-space",
+          name: "Hành Tinh Mơ Mộng",
+          cat: "mood",
+          price: 650000,
+          reqHours: 48,
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="55" rx="41" ry="12" transform="rotate(-18 50 55)" stroke="#D9C382" stroke-width="5.5" fill="none"/>
+            <circle cx="50" cy="52" r="25" fill="#DFD5EE" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M13 66 C28 70, 74 54, 88 41" stroke="#D9C382" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M13 66 C28 70, 74 54, 88 41" stroke="#523B31" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <circle cx="41" cy="48" r="2.8" fill="#4A372B"/>
+            <circle cx="57" cy="46" r="2.8" fill="#4A372B"/>
+            <ellipse cx="36" cy="54" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="62" cy="52" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M47 54 Q50 56 53 53" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
         }
+      ],
+
+      // 6 chủ đề biểu cảm khuôn mặt (Gấu Trắng, Thú Mochi, Bánh & Đồ Ăn, Trời & Mây, Cây & Nấm, Góc Học)
+      FACE_THEMES: [
+        { id: "bear",  label: "Gấu" },
+        { id: "pet",   label: "Thú" },
+        { id: "food",  label: "Bánh" },
+        { id: "sky",   label: "Trời" },
+        { id: "plant", label: "Cây" },
+        { id: "life",  label: "Đồ vật" }
       ],
 
       // 12 Biểu cảm khuôn mặt con Gấu Trắng xinh (dùng cho tâm trạng Nhật Ký & dán sticker)
@@ -5228,6 +5557,609 @@
             <ellipse cx="50" cy="59" rx="3.1" ry="2.1" fill="#523B31"/>
             <path d="M44 64 Q50 74 56 64 Z" fill="#E8A2AE" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
             <path d="M16 18 V12 M13 15 H19 M84 18 V12 M81 15 H87" stroke="#D9B45C" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-cat-smug",
+          theme: "pet",
+          name: "Mèo Đắc Ý",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 44 L23 20 L44 33 Z" fill="#FAF2E4" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M27 38 L27 26 L38 33 Z" fill="#F2CDD4"/>
+            <path d="M76 44 L77 20 L56 33 Z" fill="#FAF2E4" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M73 38 L73 26 L62 33 Z" fill="#F2CDD4"/>
+            <ellipse cx="50" cy="57" rx="33" ry="27" fill="#FAF2E4" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M46 31 V37 M50 30 V38 M54 31 V37" stroke="#D5B996" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M33 53 H43 M57 53 H67" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M36 53 C36 57, 40 57, 40 53 M60 53 C60 57, 64 57, 64 53" fill="#523B31"/>
+            <ellipse cx="30" cy="62" rx="5.2" ry="2.9" fill="#F0B5BF" opacity="0.7"/>
+            <ellipse cx="70" cy="62" rx="5.2" ry="2.9" fill="#F0B5BF" opacity="0.7"/>
+            <path d="M44 63 Q47 67 50 63 Q53 67 56 63" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 57 H23 M17 63 H23 M77 57 H84 M77 63 H83" stroke="#8C7765" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-cat-shock",
+          theme: "pet",
+          name: "Mèo Bất Ngờ",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 44 L21 19 L43 33 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M76 44 L79 19 L57 33 Z" fill="#E3D2BE" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="57" rx="33" ry="27" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M55 31 C69 32, 79 41, 82 52 C70 50, 62 42, 55 31 Z" fill="#E3D2BE"/>
+            <circle cx="37" cy="54" r="5" fill="#523B31"/>
+            <circle cx="38.6" cy="52" r="1.7" fill="#FFFDF9"/>
+            <circle cx="63" cy="54" r="5" fill="#523B31"/>
+            <circle cx="64.6" cy="52" r="1.7" fill="#FFFDF9"/>
+            <ellipse cx="29" cy="62" rx="4.8" ry="2.6" fill="#F0B5BF" opacity="0.65"/>
+            <ellipse cx="71" cy="62" rx="4.8" ry="2.6" fill="#F0B5BF" opacity="0.65"/>
+            <ellipse cx="50" cy="65" rx="3.8" ry="4.6" fill="#E8A5B0" stroke="#523B31" stroke-width="2"/>
+          </svg>`
+        },
+        {
+          id: "face-bunny-happy",
+          theme: "pet",
+          name: "Thỏ Vui Tươi",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="36" cy="28" rx="8.5" ry="20" transform="rotate(-11 36 28)" fill="#FDF2F4" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="36.5" cy="29" rx="4" ry="12" transform="rotate(-11 36.5 29)" fill="#F3C7D0"/>
+            <ellipse cx="64" cy="28" rx="8.5" ry="20" transform="rotate(11 64 28)" fill="#FDF2F4" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="63.5" cy="29" rx="4" ry="12" transform="rotate(11 63.5 29)" fill="#F3C7D0"/>
+            <ellipse cx="50" cy="62" rx="31" ry="25" fill="#FDF2F4" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M34 59 Q38.5 53 43 59 M57 59 Q61.5 53 66 59" stroke="#523B31" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="30" cy="66" rx="5.5" ry="3" fill="#EEA7B5" opacity="0.72"/>
+            <ellipse cx="70" cy="66" rx="5.5" ry="3" fill="#EEA7B5" opacity="0.72"/>
+            <path d="M47 64 L50 66.5 L53 64" stroke="#523B31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M45 70 Q50 75 55 70" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-bunny-cry",
+          theme: "pet",
+          name: "Thỏ Mếu Nhẹ",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="22" cy="54" rx="8.5" ry="21" transform="rotate(16 22 54)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="78" cy="54" rx="8.5" ry="21" transform="rotate(-16 78 54)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.4"/>
+            <ellipse cx="50" cy="57" rx="30" ry="26" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="38" cy="54" r="3.6" fill="#523B31"/>
+            <circle cx="39.2" cy="52.6" r="1.3" fill="#FFFDF9"/>
+            <circle cx="62" cy="54" r="3.6" fill="#523B31"/>
+            <circle cx="63.2" cy="52.6" r="1.3" fill="#FFFDF9"/>
+            <path d="M33 61 C33 61, 29.5 66, 29.5 68.5 C29.5 70.5, 31 72, 33 72 C35 72, 36.5 70.5, 36.5 68.5 C36.5 66, 33 61, 33 61 Z" fill="#B5D0E6" stroke="#523B31" stroke-width="1.4"/>
+            <path d="M44 68 Q47 64 50 67 Q53 64 56 68" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-shiba-wink",
+          theme: "pet",
+          name: "Cún Tinh Nghịch",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M23 44 L21 20 L42 33 Z" fill="#E6BE8A" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M77 44 L79 20 L58 33 Z" fill="#E6BE8A" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="58" rx="33" ry="27" fill="#ECC797" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M22 65 C29 55, 41 55, 50 60 C59 55, 71 55, 78 65 C75 77, 64 84, 50 84 C36 84, 25 77, 22 65 Z" fill="#FFFDF9"/>
+            <circle cx="38" cy="53" r="3.4" fill="#4A372B"/>
+            <path d="M57 53 Q62 49 67 53" stroke="#523B31" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="32" cy="45" rx="3.2" ry="2" fill="#FFFDF9"/>
+            <ellipse cx="68" cy="45" rx="3.2" ry="2" fill="#FFFDF9"/>
+            <ellipse cx="50" cy="62" rx="3.8" ry="2.6" fill="#4A372B"/>
+            <path d="M46 68 Q50 75 54 68" fill="#EB9FAA" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-frog-zen",
+          theme: "pet",
+          name: "Ếch Thư Thái",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <circle cx="33" cy="36" r="13" fill="#B5D3AF" stroke="#523B31" stroke-width="2.5"/>
+            <circle cx="67" cy="36" r="13" fill="#B5D3AF" stroke="#523B31" stroke-width="2.5"/>
+            <ellipse cx="50" cy="60" rx="34" ry="25" fill="#B5D3AF" stroke="#523B31" stroke-width="2.6"/>
+            <ellipse cx="50" cy="69" rx="22" ry="12" fill="#EEF6EB"/>
+            <path d="M28 36 Q33 39 38 36 M62 36 Q67 39 72 36" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="29" cy="59" rx="5.2" ry="3" fill="#ECAEB9" opacity="0.72"/>
+            <ellipse cx="71" cy="59" rx="5.2" ry="3" fill="#ECAEB9" opacity="0.72"/>
+            <path d="M43 60 Q50 65 57 60" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M50 35 C50 26, 58 22, 62 27 C59 32, 54 34, 50 35 Z" fill="#8FB387" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: "face-chick-angry",
+          theme: "pet",
+          name: "Gà Con Hờn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M47 26 C44 17, 52 15, 53 23 C57 17, 63 21, 56 28" fill="#F8E2A0" stroke="#523B31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="57" rx="32" ry="29" fill="#F8E2A0" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M32 47 L42 51 M68 47 L58 51" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="38" cy="55" r="3" fill="#4A372B"/>
+            <circle cx="62" cy="55" r="3" fill="#4A372B"/>
+            <circle cx="29" cy="63" r="5.5" fill="#EFA8B2" opacity="0.75"/>
+            <circle cx="71" cy="63" r="5.5" fill="#EFA8B2" opacity="0.75"/>
+            <polygon points="50,57 44,64 56,64" fill="#E5A267" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: "face-seal-lazy",
+          theme: "pet",
+          name: "Hải Cẩu Lười",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="60" rx="35" ry="26" fill="#EEF2F6" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M23 72 C14 74, 14 82, 24 81 M77 72 C86 74, 86 82, 76 81" fill="#E1E8F0" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="32" y1="55" x2="42" y2="57" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="68" y1="55" x2="58" y2="57" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="50" cy="63" rx="3.6" ry="2.4" fill="#523B31"/>
+            <path d="M44 68 Q47 71 50 68 Q53 71 56 68" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35 66 H28 M35 70 H29 M65 66 H72 M65 70 H71" stroke="#8C99A8" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="77" cy="36" r="4.5" fill="#FFFDF9" stroke="#9AAEC4" stroke-width="1.8"/>
+            <circle cx="84" cy="27" r="3" fill="#FFFDF9" stroke="#9AAEC4" stroke-width="1.6"/>
+          </svg>`
+        },
+        {
+          id: "face-onigiri-proud",
+          theme: "food",
+          name: "Cơm Nắm Tự Tin",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 18 C59 18, 84 58, 84 74 C84 82, 77 86, 68 86 H32 C23 86, 16 82, 16 74 C16 58, 41 18, 50 18 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <rect x="33" y="69" width="34" height="17" rx="4" fill="#5E4D45" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="39" cy="52" r="3.2" fill="#4A372B"/>
+            <circle cx="40.2" cy="50.8" r="1.1" fill="#FFFDF9"/>
+            <circle cx="61" cy="52" r="3.2" fill="#4A372B"/>
+            <circle cx="62.2" cy="50.8" r="1.1" fill="#FFFDF9"/>
+            <ellipse cx="32" cy="58" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.72"/>
+            <ellipse cx="68" cy="58" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.72"/>
+            <path d="M45 58 Q50 63 55 58" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-toast-sleepy",
+          theme: "food",
+          name: "Bánh Mì Ngái Ngủ",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M21 40 C16 28, 28 18, 42 22 C47 20, 53 20, 58 22 C72 18, 84 28, 79 40 V78 C79 83, 75 86, 70 86 H30 C25 86, 21 83, 21 78 V40 Z" fill="#DFB889" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M27 42 C24 34, 32 26, 44 29 C48 27, 52 27, 56 29 C68 26, 76 34, 73 42 V76 C73 79, 71 80, 68 80 H32 C29 80, 27 79, 27 76 V42 Z" fill="#FBF2DE"/>
+            <path d="M35 52 Q39 55 43 52 M57 52 Q61 55 65 52" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="33" cy="59" rx="4.5" ry="2.4" fill="#EFAEB8" opacity="0.65"/>
+            <ellipse cx="67" cy="59" rx="4.5" ry="2.4" fill="#EFAEB8" opacity="0.65"/>
+            <circle cx="50" cy="64" r="4" fill="#E6A8B2" stroke="#523B31" stroke-width="1.9"/>
+          </svg>`
+        },
+        {
+          id: "face-pudding-love",
+          theme: "food",
+          name: "Flan Tan Chảy",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="82" rx="38" ry="8" fill="#FFFDF9" stroke="#523B31" stroke-width="2.3"/>
+            <path d="M26 37 H74 L81 79 H19 L26 37 Z" fill="#FBE8AE" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M26 37 C26 27, 74 27, 74 37 L75 46 C69 50, 63 43, 56 48 C50 53, 44 43, 37 48 C31 52, 27 45, 25 46 Z" fill="#B67C4B" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M39 65 C39 65, 33 61, 33 58 C33 56, 35 55, 36.8 55.6 C37.8 56, 38.5 56.8, 39 57.6 C39.5 56.8, 40.2 56, 41.2 55.6 C43 55, 45 56, 45 58 C45 61, 39 65, 39 65 Z" fill="#E598A5" stroke="#523B31" stroke-width="1.4"/>
+            <path d="M61 65 C61 65, 55 61, 55 58 C55 56, 57 55, 58.8 55.6 C59.8 56, 60.5 56.8, 61 57.6 C61.5 56.8, 62.2 56, 63.2 55.6 C65 55, 67 56, 67 58 C67 61, 61 65, 61 65 Z" fill="#E598A5" stroke="#523B31" stroke-width="1.4"/>
+            <path d="M46 69 Q50 73 54 69" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-egg-meh",
+          theme: "food",
+          name: "Trứng Ngơ Ngác",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M51 18 C67 17, 81 28, 83 45 C86 60, 82 77, 66 82 C52 86, 34 86, 23 76 C12 66, 15 47, 22 35 C29 22, 39 18, 51 18 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.5"/>
+            <circle cx="51" cy="53" r="21" fill="#F7D884" stroke="#523B31" stroke-width="2.3"/>
+            <circle cx="43" cy="51" r="2.6" fill="#4A372B"/>
+            <circle cx="59" cy="51" r="2.6" fill="#4A372B"/>
+            <line x1="47" y1="58" x2="55" y2="58" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="38" cy="57" rx="3.4" ry="1.9" fill="#E8A2AE" opacity="0.65"/>
+            <ellipse cx="64" cy="57" rx="3.4" ry="1.9" fill="#E8A2AE" opacity="0.65"/>
+          </svg>`
+        },
+        {
+          id: "face-strawberry-shy",
+          theme: "food",
+          name: "Dâu E Thẹn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 86 C31 85, 20 62, 23 44 C26 30, 38 26, 50 26 C62 26, 74 30, 77 44 C80 62, 69 85, 50 86 Z" fill="#F0B5BF" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M32 30 C37 22, 46 23, 50 29 C54 23, 63 22, 68 30 C62 34, 55 34, 50 31 C45 34, 38 34, 32 30 Z" fill="#9AC094" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M50 24 V17" stroke="#523B31" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="40" cy="54" r="2.8" fill="#4A372B"/>
+            <circle cx="60" cy="54" r="2.8" fill="#4A372B"/>
+            <ellipse cx="34" cy="60" rx="4.5" ry="2.4" fill="#DC8998" opacity="0.6"/>
+            <ellipse cx="66" cy="60" rx="4.5" ry="2.4" fill="#DC8998" opacity="0.6"/>
+            <path d="M46 62 Q48 64 50 62 Q52 64 54 62" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="32" cy="44" r="1.4" fill="#FFFDF9" opacity="0.8"/>
+            <circle cx="68" cy="44" r="1.4" fill="#FFFDF9" opacity="0.8"/>
+            <circle cx="50" cy="75" r="1.4" fill="#FFFDF9" opacity="0.8"/>
+          </svg>`
+        },
+        {
+          id: "face-bao-yum",
+          theme: "food",
+          name: "Bánh Bao Háo Ăn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M18 67 C17 44, 34 29, 50 27 C66 29, 83 44, 82 67 C82 79, 71 84, 50 84 C29 84, 18 79, 18 67 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M44 29 C46 23, 54 23, 56 29 M40 31 L46 35 M60 31 L54 35" stroke="#CBBAA3" stroke-width="2" stroke-linecap="round"/>
+            <path d="M33 56 Q38 50 43 56 M57 56 Q62 50 67 56" stroke="#523B31" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="29" cy="63" rx="5.2" ry="3" fill="#F0B5BF" opacity="0.72"/>
+            <ellipse cx="71" cy="63" rx="5.2" ry="3" fill="#F0B5BF" opacity="0.72"/>
+            <path d="M44 63 Q50 68 56 63" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M51 65 C51 71, 57 71, 56 64" fill="#EB9FAA" stroke="#523B31" stroke-width="1.6"/>
+          </svg>`
+        },
+        {
+          id: "face-matcha-focus",
+          theme: "food",
+          name: "Mochi Chăm Chỉ",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M18 66 C18 43, 33 32, 50 32 C67 32, 82 43, 82 66 C82 79, 70 84, 50 84 C30 84, 18 79, 18 66 Z" fill="#C7DEC1" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="39" cy="56" r="8" fill="#F7FBF5" stroke="#523B31" stroke-width="2.1"/>
+            <circle cx="61" cy="56" r="8" fill="#F7FBF5" stroke="#523B31" stroke-width="2.1"/>
+            <line x1="47" y1="56" x2="53" y2="56" stroke="#523B31" stroke-width="2.1"/>
+            <circle cx="39.5" cy="56" r="2.6" fill="#4A372B"/>
+            <circle cx="61.5" cy="56" r="2.6" fill="#4A372B"/>
+            <path d="M46 69 Q50 72 54 69" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 32 C54 24, 62 24, 63 30 C58 33, 53 33, 50 32 Z" fill="#8FB387" stroke="#523B31" stroke-width="1.8"/>
+          </svg>`
+        },
+        {
+          id: "face-croissant-yay",
+          theme: "food",
+          name: "Bánh Sừng Hào Hứng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M15 65 C14 48, 27 33, 50 33 C73 33, 86 48, 85 65 C84 74, 75 77, 68 71 C61 66, 39 66, 32 71 C25 77, 16 74, 15 65 Z" fill="#EAC590" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M33 37 C30 46, 31 56, 33 65 M67 37 C70 46, 69 56, 67 65" stroke="#BD8D55" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="42" cy="51" r="2.8" fill="#4A372B"/>
+            <circle cx="58" cy="51" r="2.8" fill="#4A372B"/>
+            <ellipse cx="36" cy="56" rx="3.8" ry="2.1" fill="#E89FA9" opacity="0.72"/>
+            <ellipse cx="64" cy="56" rx="3.8" ry="2.1" fill="#E89FA9" opacity="0.72"/>
+            <path d="M45 55 Q50 63 55 55 Z" fill="#E8A2AE" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M50 22 V16 M47 19 H53" stroke="#D9B45C" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-cloud-dream",
+          theme: "sky",
+          name: "Mây Mơ Màng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 73 H75 C83 73, 88 66, 87 58 C86 51, 80 46, 73 46 C71 34, 61 27, 49 28 C38 29, 31 36, 29 45 C20 46, 14 53, 14 61 C14 68, 18 73, 24 73 Z" fill="#EDF4FA" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M35 55 Q39 59 43 55 M57 55 Q61 59 65 55" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="31" cy="61" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.7"/>
+            <ellipse cx="69" cy="61" rx="4.5" ry="2.5" fill="#F0B5BF" opacity="0.7"/>
+            <path d="M47 61 Q50 64 53 61" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M79 25 L81 29 L85 29.5 L82 32 L82.8 36 L79 34 L75.2 36 L76 32 L73 29.5 L77 29 Z" fill="#F6DF98" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: "face-sun-cheer",
+          theme: "sky",
+          name: "Nắng Rạng Rỡ",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 13 V20 M50 80 V87 M13 50 H20 M80 50 H87 M24 24 L29 29 M71 71 L76 76 M76 24 L71 29 M29 71 L24 76" stroke="#DFB95E" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="24" fill="#F9E5A5" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M37 48 Q41 43 45 48 M55 48 Q59 43 63 48" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="34" cy="54" rx="4.2" ry="2.3" fill="#EC9FA9" opacity="0.72"/>
+            <ellipse cx="66" cy="54" rx="4.2" ry="2.3" fill="#EC9FA9" opacity="0.72"/>
+            <path d="M45 55 Q50 61 55 55" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-rain-blue",
+          theme: "sky",
+          name: "Mây Mưa Suy Tư",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 63 H75 C82 63, 87 57, 86 50 C85 44, 79 39, 73 39 C71 28, 61 21, 49 22 C39 23, 32 30, 30 39 C21 40, 15 46, 15 53 C15 59, 19 63, 24 63 Z" fill="#D9E4F0" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="40" cy="46" r="2.7" fill="#4A372B"/>
+            <circle cx="60" cy="46" r="2.7" fill="#4A372B"/>
+            <path d="M46 54 Q50 51 54 54" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 71 C34 71, 30.5 76, 30.5 78.5 C30.5 80.5, 32 82, 34 82 C36 82, 37.5 80.5, 37.5 78.5 C37.5 76, 34 71, 34 71 Z" fill="#9BBAD6" stroke="#523B31" stroke-width="1.5"/>
+            <path d="M51 74 C51 74, 47.5 79, 47.5 81.5 C47.5 83.5, 49 85, 51 85 C53 85, 54.5 83.5, 54.5 81.5 C54.5 79, 51 74, 51 74 Z" fill="#9BBAD6" stroke="#523B31" stroke-width="1.5"/>
+            <path d="M67 70 C67 70, 64 74.5, 64 76.8 C64 78.5, 65.3 79.8, 67 79.8 C68.7 79.8, 70 78.5, 70 76.8 C70 74.5, 67 70, 67 70 Z" fill="#9BBAD6" stroke="#523B31" stroke-width="1.5"/>
+          </svg>`
+        },
+        {
+          id: "face-moon-night",
+          theme: "sky",
+          name: "Trăng Ngủ Ngoan",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M58 17 C36 18, 20 35, 20 55 C20 75, 37 88, 59 86 C69 85, 77 80, 82 73 C69 76, 56 71, 50 60 C43 49, 46 33, 56 23 C58 21, 60 18, 58 17 Z" fill="#F8E4A4" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M31 53 Q35 57 39 53" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="30" cy="60" rx="4" ry="2.2" fill="#EFAEB8" opacity="0.7"/>
+            <path d="M36 63 Q40 66 44 63" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <text x="66" y="39" font-family="Quicksand, sans-serif" font-size="13" font-weight="700" fill="#8DA4BA">z</text>
+            <text x="75" y="29" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
+          </svg>`
+        },
+        {
+          id: "face-star-sparkle",
+          theme: "sky",
+          name: "Sao Lấp Lánh",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 15 C54 15, 60 33, 64 38 C71 40, 87 40, 88 44 C89 48, 75 58, 72 64 C74 71, 79 86, 75 88 C71 91, 57 80, 50 78 C43 80, 29 91, 25 88 C21 86, 26 71, 28 64 C25 58, 11 48, 12 44 C13 40, 29 40, 36 38 C40 33, 46 15, 50 15 Z" fill="#FAE5A2" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="41" cy="54" r="3" fill="#4A372B"/>
+            <circle cx="42" cy="53" r="1" fill="#FFFDF9"/>
+            <circle cx="59" cy="54" r="3" fill="#4A372B"/>
+            <circle cx="60" cy="53" r="1" fill="#FFFDF9"/>
+            <ellipse cx="36" cy="60" rx="4" ry="2.2" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="64" cy="60" rx="4" ry="2.2" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M46 60 Q50 65 54 60" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-rainbow-smile",
+          theme: "sky",
+          name: "Cầu Vồng Hiền",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M16 74 C16 36, 84 36, 84 74" stroke="#EAB8C1" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M26 74 C26 46, 74 46, 74 74" stroke="#F6E1A4" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M36 74 C36 56, 64 56, 64 74" stroke="#B6D3B0" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <circle cx="22" cy="75" r="10" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="78" cy="75" r="10" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="45" cy="62" r="2.2" fill="#523B31"/>
+            <circle cx="55" cy="62" r="2.2" fill="#523B31"/>
+            <path d="M47 67 Q50 70 53 67" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-drop-oops",
+          theme: "sky",
+          name: "Giọt Nước Bối Rối",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 15 C50 15, 22 47, 22 64 C22 79, 34 88, 50 88 C66 88, 78 79, 78 64 C78 47, 50 15, 50 15 Z" fill="#D5E6F5" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M35 45 C32 51, 31 58, 32 63" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+            <circle cx="40" cy="62" r="3.2" fill="#4A372B"/>
+            <circle cx="60" cy="62" r="3.2" fill="#4A372B"/>
+            <path d="M44 72 Q47 69 50 72 Q53 75 56 72" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <ellipse cx="33" cy="68" rx="4" ry="2.2" fill="#EFAEB8" opacity="0.65"/>
+            <ellipse cx="67" cy="68" rx="4" ry="2.2" fill="#EFAEB8" opacity="0.65"/>
+          </svg>`
+        },
+        {
+          id: "face-wind-phew",
+          theme: "sky",
+          name: "Gió Thở Phào",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M22 69 H66 C73 69, 78 63, 77 56 C76 50, 71 45, 65 45 C63 34, 54 27, 43 28 C33 29, 27 36, 25 45 C17 46, 12 52, 12 59 C12 65, 16 69, 22 69 Z" fill="#F5F8FB" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M31 52 Q35 55 39 52 M50 52 Q54 55 58 52" stroke="#523B31" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="59" cy="59" r="2.6" fill="#E8A5B0" stroke="#523B31" stroke-width="1.6"/>
+            <path d="M68 58 H85 C89 58, 89 52, 84 52 M71 64 H88 C92 64, 92 70, 86 70" stroke="#9BB5CE" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-sprout-hope",
+          theme: "plant",
+          name: "Mầm Hy Vọng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 46 V28" stroke="#769A70" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M50 35 C36 33, 29 22, 35 16 C44 17, 50 24, 50 35 Z" fill="#A6C8A0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M50 33 C64 30, 71 20, 65 14 C56 15, 50 23, 50 33 Z" fill="#BBD6B5" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+            <ellipse cx="50" cy="65" rx="28" ry="22" fill="#E8D4B8" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="40" cy="62" r="2.9" fill="#4A372B"/>
+            <circle cx="60" cy="62" r="2.9" fill="#4A372B"/>
+            <ellipse cx="34" cy="68" rx="4.2" ry="2.3" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="66" cy="68" rx="4.2" ry="2.3" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M45 68 Q50 73 55 68" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-mushroom-cozy",
+          theme: "plant",
+          name: "Nấm Ấm Cúng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M32 54 H68 V75 C68 82, 61 86, 50 86 C39 86, 32 82, 32 75 V54 Z" fill="#FAF3E6" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M16 55 C16 30, 32 18, 50 18 C68 18, 84 30, 84 55 C84 59, 79 60, 72 58 C60 55, 40 55, 28 58 C21 60, 16 59, 16 55 Z" fill="#E2A4AE" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="34" cy="36" r="5.5" fill="#FFFDF9" opacity="0.88"/>
+            <circle cx="56" cy="29" r="6.5" fill="#FFFDF9" opacity="0.88"/>
+            <circle cx="71" cy="43" r="4.5" fill="#FFFDF9" opacity="0.88"/>
+            <path d="M40 68 Q43 65 46 68 M54 68 Q57 65 60 68" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M47 74 Q50 77 53 74" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-cactus-cool",
+          theme: "plant",
+          name: "Xương Rồng Ngầu",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M29 58 H23 C18 58, 16 54, 16 49 V41 C16 37, 23 37, 23 41 V49 H29" fill="#A6C8A0" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M71 54 H77 C82 54, 84 50, 84 45 V37 C84 33, 77 33, 77 37 V45 H71" fill="#A6C8A0" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+            <rect x="29" y="23" width="42" height="63" rx="21" fill="#B2D0AC" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="50" cy="21" r="5.5" fill="#F2BCC5" stroke="#523B31" stroke-width="1.8"/>
+            <rect x="33" y="45" width="15" height="10" rx="4" fill="#5D483C" stroke="#523B31" stroke-width="1.8"/>
+            <rect x="52" y="45" width="15" height="10" rx="4" fill="#5D483C" stroke="#523B31" stroke-width="1.8"/>
+            <line x1="48" y1="49" x2="52" y2="49" stroke="#523B31" stroke-width="2"/>
+            <path d="M46 63 Q50 67 55 62" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-flower-bloom",
+          theme: "plant",
+          name: "Hoa Cúc Tươi",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="23" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="74" cy="36" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="74" cy="64" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="50" cy="77" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="26" cy="64" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="26" cy="36" r="13" fill="#FFFDF8" stroke="#523B31" stroke-width="2.2"/>
+            <circle cx="50" cy="50" r="21" fill="#F7DE92" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="42" cy="48" r="2.6" fill="#4A372B"/>
+            <circle cx="58" cy="48" r="2.6" fill="#4A372B"/>
+            <ellipse cx="37" cy="53" rx="3.6" ry="2" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="63" cy="53" rx="3.6" ry="2" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M46 54 Q50 58 54 54" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-leaf-calm",
+          theme: "plant",
+          name: "Lá Thu Dịu Dàng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 18 C72 22, 82 42, 78 62 C74 78, 59 84, 50 84 C41 84, 26 78, 22 62 C18 42, 28 22, 50 18 Z" fill="#F2CEB3" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M50 84 V92" stroke="#523B31" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36 52 Q40 56 44 52 M56 52 Q60 56 64 52" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="33" cy="59" rx="4.2" ry="2.3" fill="#E39CA7" opacity="0.6"/>
+            <ellipse cx="67" cy="59" rx="4.2" ry="2.3" fill="#E39CA7" opacity="0.6"/>
+            <path d="M46 61 Q50 64 54 61" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-acorn-shy",
+          theme: "plant",
+          name: "Hạt Dẻ Bẽn Lẽn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M24 44 H76 V59 C76 76, 62 86, 50 88 C38 86, 24 76, 24 59 V44 Z" fill="#ECD5B5" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M50 16 V24" stroke="#523B31" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M19 45 C19 29, 33 22, 50 22 C67 22, 81 29, 81 45 C81 49, 77 50, 72 49 H28 C23 50, 19 49, 19 45 Z" fill="#B59170" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M31 32 L39 44 M46 27 L55 44 M62 29 L69 44" stroke="#8C6B4E" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="40" cy="61" r="2.7" fill="#4A372B"/>
+            <circle cx="60" cy="61" r="2.7" fill="#4A372B"/>
+            <ellipse cx="34" cy="67" rx="4.5" ry="2.4" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="66" cy="67" rx="4.5" ry="2.4" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M47 68 Q50 71 53 68" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-tulip-love",
+          theme: "plant",
+          name: "Tulip Ngọt Ngào",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 75 V90" stroke="#7E9F78" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M24 34 C24 20, 38 20, 50 35 C62 20, 76 20, 76 34 C76 62, 65 76, 50 76 C35 76, 24 62, 24 34 Z" fill="#F6D0D7" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="40" cy="52" r="3" fill="#4A372B"/>
+            <circle cx="41" cy="51" r="1" fill="#FFFDF9"/>
+            <circle cx="60" cy="52" r="3" fill="#4A372B"/>
+            <circle cx="61" cy="51" r="1" fill="#FFFDF9"/>
+            <ellipse cx="34" cy="58" rx="4" ry="2.2" fill="#E39CA7" opacity="0.65"/>
+            <ellipse cx="66" cy="58" rx="4" ry="2.2" fill="#E39CA7" opacity="0.65"/>
+            <path d="M46 59 Q50 63 54 59" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-clover-lucky",
+          theme: "plant",
+          name: "Cỏ May Mắn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <circle cx="37" cy="37" r="18" fill="#A9CAA3" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="63" cy="37" r="18" fill="#B5D3AF" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="37" cy="63" r="18" fill="#B5D3AF" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="63" cy="63" r="18" fill="#A9CAA3" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="50" cy="50" r="17" fill="#B0CFA9"/>
+            <circle cx="42" cy="48" r="2.7" fill="#4A372B"/>
+            <path d="M55 48 Q58.5 45 62 48" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M46 55 Q50 59 54 55" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="37" cy="54" rx="3.4" ry="1.9" fill="#EFAEB8" opacity="0.7"/>
+            <ellipse cx="63" cy="54" rx="3.4" ry="1.9" fill="#EFAEB8" opacity="0.7"/>
+          </svg>`
+        },
+        {
+          id: "face-ghost-boo",
+          theme: "life",
+          name: "Bé Ma Kem",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M23 51 C23 30, 35 18, 50 18 C65 18, 77 30, 77 51 V79 C77 83, 72 84, 68 80 C64 76, 60 83, 55 81 C51 79, 49 79, 45 81 C40 83, 36 76, 32 80 C28 84, 23 83, 23 79 V51 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M24 53 C16 49, 15 58, 22 61 M76 53 C84 49, 85 58, 78 61" fill="#FFFDF9" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="41" cy="47" r="3.2" fill="#4A372B"/>
+            <circle cx="59" cy="47" r="3.2" fill="#4A372B"/>
+            <ellipse cx="34" cy="53" rx="4.5" ry="2.4" fill="#F0B5BF" opacity="0.72"/>
+            <ellipse cx="66" cy="53" rx="4.5" ry="2.4" fill="#F0B5BF" opacity="0.72"/>
+            <path d="M46 53 Q50 58 54 53" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-book-nerd",
+          theme: "life",
+          name: "Sổ Tay Chăm",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <rect x="20" y="18" width="60" height="66" rx="10" fill="#F7ECC8" stroke="#523B31" stroke-width="2.6"/>
+            <rect x="20" y="18" width="13" height="66" rx="5" fill="#DFCA88" stroke="#523B31" stroke-width="2.4"/>
+            <circle cx="48" cy="48" r="2.9" fill="#4A372B"/>
+            <circle cx="65" cy="48" r="2.9" fill="#4A372B"/>
+            <ellipse cx="43" cy="54" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.7"/>
+            <ellipse cx="70" cy="54" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.7"/>
+            <path d="M53 54 Q56.5 58 60 54" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M62 18 V32 L66.5 28 L71 32 V18 Z" fill="#9BBF95" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>`
+        },
+        {
+          id: "face-mug-warm",
+          theme: "life",
+          name: "Cốc Trà Thư Giãn",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M40 24 C38 19, 42 16, 40 12 M55 24 C53 19, 57 16, 55 12" stroke="#C5B4A3" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M72 44 C84 44, 86 63, 71 66" stroke="#523B31" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M21 36 H73 V66 C73 77, 64 84, 53 84 H41 C30 84, 21 77, 21 66 V36 Z" fill="#EBD8C5" stroke="#523B31" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M35 55 Q39 59 43 55 M51 55 Q55 59 59 55" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="31" cy="62" rx="4.2" ry="2.3" fill="#E8A2AE" opacity="0.72"/>
+            <ellipse cx="63" cy="62" rx="4.2" ry="2.3" fill="#E8A2AE" opacity="0.72"/>
+            <path d="M44 62 Q47 65 50 62" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-clock-rush",
+          theme: "life",
+          name: "Đồng Hồ Gấp Gáp",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <circle cx="29" cy="27" r="10" fill="#E8B8C1" stroke="#523B31" stroke-width="2.3"/>
+            <circle cx="71" cy="27" r="10" fill="#E8B8C1" stroke="#523B31" stroke-width="2.3"/>
+            <circle cx="50" cy="56" r="29" fill="#F5D3DA" stroke="#523B31" stroke-width="2.6"/>
+            <circle cx="50" cy="56" r="22" fill="#FFFDF9" stroke="#523B31" stroke-width="2"/>
+            <circle cx="42" cy="53" r="3" fill="#4A372B"/>
+            <circle cx="58" cy="53" r="3" fill="#4A372B"/>
+            <ellipse cx="50" cy="63" rx="3.4" ry="4.2" fill="#E8A5B0" stroke="#523B31" stroke-width="1.8"/>
+            <path d="M77 41 C77 41, 73 46.5, 73 49.5 C73 51.8, 74.8 53.5, 77 53.5 C79.2 53.5, 81 51.8, 81 49.5 C81 46.5, 77 41, 77 41 Z" fill="#B5D0E6" stroke="#523B31" stroke-width="1.5"/>
+          </svg>`
+        },
+        {
+          id: "face-pillow-zzz",
+          theme: "life",
+          name: "Gối Mềm Ngủ Say",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M22 33 C37 36, 63 36, 78 33 C82 32, 85 35, 84 39 C81 48, 81 60, 84 69 C85 73, 82 76, 78 75 C63 72, 37 72, 22 75 C18 76, 15 73, 16 69 C19 60, 19 48, 16 39 C15 35, 18 32, 22 33 Z" fill="#DCE7F3" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M35 53 Q39 57 43 53 M57 53 Q61 57 65 53" stroke="#523B31" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="32" cy="59" rx="4.2" ry="2.2" fill="#EFAEB8" opacity="0.65"/>
+            <ellipse cx="68" cy="59" rx="4.2" ry="2.2" fill="#EFAEB8" opacity="0.65"/>
+            <path d="M47 60 Q50 63 53 60" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <text x="69" y="27" font-family="Quicksand, sans-serif" font-size="13" font-weight="700" fill="#8DA4BA">z</text>
+            <text x="78" y="19" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
+          </svg>`
+        },
+        {
+          id: "face-pencil-idea",
+          theme: "life",
+          name: "Bóng Đèn Ý Tưởng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <path d="M50 10 V16 M23 22 L27 26 M77 22 L73 26 M15 47 H21 M79 47 H85" stroke="#DFB95E" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M27 46 C27 32, 37 22, 50 22 C63 22, 73 32, 73 46 C73 55, 67 61, 63 67 H37 C33 61, 27 55, 27 46 Z" fill="#FCF1BE" stroke="#523B31" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="38" y="67" width="24" height="12" rx="4" fill="#D5C8B5" stroke="#523B31" stroke-width="2.2"/>
+            <path d="M43 79 C43 84, 57 84, 57 79" fill="#B5A491" stroke="#523B31" stroke-width="2"/>
+            <circle cx="42" cy="45" r="2.8" fill="#4A372B"/>
+            <circle cx="58" cy="45" r="2.8" fill="#4A372B"/>
+            <path d="M46 52 Q50 56 54 52" stroke="#523B31" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-planet-space",
+          theme: "life",
+          name: "Hành Tinh Mơ Mộng",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <ellipse cx="50" cy="55" rx="41" ry="12" transform="rotate(-18 50 55)" stroke="#D9C382" stroke-width="5.5" fill="none"/>
+            <circle cx="50" cy="52" r="25" fill="#DFD5EE" stroke="#523B31" stroke-width="2.5"/>
+            <path d="M13 66 C28 70, 74 54, 88 41" stroke="#D9C382" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M13 66 C28 70, 74 54, 88 41" stroke="#523B31" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <circle cx="41" cy="48" r="2.8" fill="#4A372B"/>
+            <circle cx="57" cy="46" r="2.8" fill="#4A372B"/>
+            <ellipse cx="36" cy="54" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.72"/>
+            <ellipse cx="62" cy="52" rx="3.8" ry="2.1" fill="#EFAEB8" opacity="0.72"/>
+            <path d="M47 54 Q50 56 53 53" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+          </svg>`
+        },
+        {
+          id: "face-envelope-sweet",
+          theme: "life",
+          name: "Thư Yêu Thương",
+          svg: `<svg viewBox="0 0 100 100" fill="none">
+            <rect x="14" y="27" width="72" height="48" rx="9" fill="#FAF2E4" stroke="#523B31" stroke-width="2.6"/>
+            <path d="M16 30 L50 54 L84 30" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+            <circle cx="38" cy="56" r="2.7" fill="#4A372B"/>
+            <circle cx="62" cy="56" r="2.7" fill="#4A372B"/>
+            <ellipse cx="32" cy="62" rx="4" ry="2.1" fill="#EFAEB8" opacity="0.75"/>
+            <ellipse cx="68" cy="62" rx="4" ry="2.1" fill="#EFAEB8" opacity="0.75"/>
+            <path d="M46 61 Q50 65 54 61" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            <path d="M50 47 C50 47, 43 42, 43 38 C43 35.5, 45.2 34, 47.4 34.6 C48.6 35, 49.5 35.8, 50 36.8 C50.5 35.8, 51.4 35, 52.6 34.6 C54.8 34, 57 35.5, 57 38 C57 42, 50 47, 50 47 Z" fill="#E8A2AE" stroke="#523B31" stroke-width="1.5"/>
           </svg>`
         }
       ],
@@ -6321,16 +7253,21 @@
         return rawList
           .filter((p) => p && typeof p === "object" && validKinds.has(p.kind) && p.itemId)
           .map((p, i) => {
-            const minS = p.kind === "tape" ? 50 : 28;
+            const minS = p.kind === "tape" ? 50 : 24;
             const maxS = p.kind === "tape" ? 150 : 96;
-            const defS = p.kind === "tape" ? 84 : (p.kind === "bear" ? 46 : 44);
+            const defS = p.kind === "tape" ? 84 : (p.kind === "bear" ? 44 : 44);
             const sz = Number(p.size);
+            const isBodyAnchored = p.anchor === "body";
+            const rawXPx = Number(p.xPx);
+            const hasXPx = Number.isFinite(rawXPx);
             return {
               uid: String(p.uid || `pstk_${Date.now()}_${i}`),
               kind: p.kind,
               itemId: String(p.itemId),
+              anchor: isBodyAnchored ? "body" : "legacy",
+              xPx: hasXPx ? Math.max(12, Math.min(2000, Math.round(rawXPx))) : null,
               xPct: Number.isFinite(Number(p.xPct)) ? Math.max(4, Math.min(96, Number(p.xPct))) : 84,
-              yPx: Number.isFinite(Number(p.yPx)) ? Math.max(46, Math.min(900, Number(p.yPx))) : 110,
+              yPx: Number.isFinite(Number(p.yPx)) ? Math.max(8, Math.min(8000, Math.round(Number(p.yPx)))) : 44,
               size: Number.isFinite(sz) ? Math.max(minS, Math.min(maxS, Math.round(sz))) : defS,
               rot: Number.isFinite(Number(p.rot)) ? Math.round(Number(p.rot)) : 0
             };
@@ -8215,6 +9152,7 @@
 
       open() {
         document.getElementById("srsDateInput").value = TimeUtils.toDateKey();
+        this.updateLiveClock();
         this.render();
         this.backdrop.classList.add("open");
         this.backdrop.setAttribute("aria-hidden", "false");
@@ -8495,6 +9433,8 @@
       toolsOpen: false,
       stickerDrawerOpen: false,
       stickerTab: "bears",      // "bears" | "bujo" | "shop" | "washi"
+      faceTheme: "bear",        // "bear" | "pet" | "food" | "sky" | "plant" | "life"
+      moodPopoverTheme: "bear",
       stickersLocked: false,
       selectedPageStkUid: null,
 
@@ -8522,6 +9462,29 @@
       toggleToolsPanel(forceState = null) {
         this.toolsOpen = (typeof forceState === "boolean") ? forceState : !this.toolsOpen;
         this.syncToolsPanel();
+      },
+
+      updateLiveClock() {
+        const hmEl = document.getElementById("noteLiveDateHm");
+        const secEl = document.getElementById("noteLiveSec");
+        if (!hmEl || !secEl) return;
+        const now = new Date();
+        hmEl.textContent = `${TimeUtils.pad2(now.getDate())}/${TimeUtils.pad2(now.getMonth() + 1)} · ${TimeUtils.pad2(now.getHours())}:${TimeUtils.pad2(now.getMinutes())}`;
+        secEl.textContent = `:${TimeUtils.pad2(now.getSeconds())}`;
+      },
+
+      syncStickerScroll() {
+        const bodyField = document.getElementById("noteBodyField");
+        const canvas = document.getElementById("noteStickerCanvas");
+        if (!bodyField || !canvas) return;
+        const st = bodyField.scrollTop || 0;
+        canvas.style.transform = `translateY(${-st}px)`;
+        canvas.querySelectorAll(".free-sticker").forEach((el) => {
+          const yVal = Number(el.dataset.stkY);
+          if (Number.isFinite(yVal)) {
+            el.classList.toggle("bar-below", (yVal - st) < 52);
+          }
+        });
       },
 
       getBearMood(id) {
@@ -8848,11 +9811,29 @@
           btn.classList.toggle("active", btn.dataset.noteStkTab === this.stickerTab);
         });
 
+        const themePillsWrap = document.getElementById("noteFaceThemePills");
+        if (themePillsWrap) {
+          const showFaceThemes = this.stickerTab === "bears";
+          themePillsWrap.hidden = !showFaceThemes;
+          if (showFaceThemes) {
+            themePillsWrap.innerHTML = (APP_CONFIG.FACE_THEMES || []).map((t) => `
+              <button type="button" class="face-theme-pill ${t.id === this.faceTheme ? "active" : ""}" data-note-face-theme="${t.id}">${escapeHTML(t.label)}</button>
+            `).join("");
+            themePillsWrap.querySelectorAll("[data-note-face-theme]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                this.faceTheme = btn.dataset.noteFaceTheme;
+                this.renderStickerDrawer();
+              });
+            });
+          }
+        }
+
         const grid = document.getElementById("noteStkGrid");
         let html = "";
 
         if (this.stickerTab === "bears") {
-          html = (APP_CONFIG.BEAR_MOODS || []).map((b) => `
+          const filteredFaces = (APP_CONFIG.BEAR_MOODS || []).filter((b) => (b.theme || "bear") === this.faceTheme);
+          html = filteredFaces.map((b) => `
             <button type="button" class="note-stk-pick" data-add-page-stk="bear" data-stk-id="${escapeHTML(b.id)}" title="${escapeHTML(b.name)}">
               ${b.svg}
             </button>
@@ -8900,23 +9881,25 @@
 
         const existing = Array.isArray(cur.stickers) ? cur.stickers : [];
         const idx = existing.length;
-        const presets = [
-          { xPct: 86, yPx: 122 },
-          { xPct: 82, yPx: 205 },
-          { xPct: 88, yPx: 290 },
-          { xPct: 16, yPx: 270 },
-          { xPct: 50, yPx: 112 }
-        ];
-        const pos = presets[idx % presets.length];
-        const defSize = kind === "tape" ? 86 : (kind === "bear" ? 48 : 46);
+        const stage = document.getElementById("notePaperStage");
+        const bodyField = document.getElementById("noteBodyField");
+        const stageW = (stage && stage.clientWidth > 120) ? stage.clientWidth : 520;
+        const scrollTop = bodyField ? (bodyField.scrollTop || 0) : 0;
+
+        const yOffsets = [42, 108, 174, 74, 140];
+        const xRight = Math.max(90, stageW - 56 - ((idx % 2) * 34));
+        const initY = Math.round(scrollTop + yOffsets[idx % yOffsets.length] + Math.floor(idx / yOffsets.length) * 24);
+        const defSize = kind === "tape" ? 84 : (kind === "bear" ? 42 : 44);
         const entry = {
           uid: `pstk_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           kind,
           itemId,
-          xPct: Math.max(8, Math.min(92, pos.xPct - Math.floor(idx / presets.length) * 6)),
-          yPx: pos.yPx + Math.floor(idx / presets.length) * 22,
+          anchor: "body",
+          xPx: Math.round(xRight),
+          xPct: Number(((xRight / stageW) * 100).toFixed(2)),
+          yPx: initY,
           size: defSize,
-          rot: idx % 2 === 0 ? -5 : 6
+          rot: idx % 2 === 0 ? -4 : 5
         };
 
         const updated = this.updateActiveItem({ stickers: [...existing, entry] });
@@ -8925,18 +9908,22 @@
           this.selectedPageStkUid = entry.uid;
           this.renderStickerDrawer();
           this.renderPageStickers(updated);
-          showToast("Đã dán sticker lên trang · Kéo thả tùy ý!");
+          showToast("Đã dán sticker lên trang · Kéo thả tới đúng chỗ bạn muốn!");
         }
       },
 
       renderPageStickers(item) {
         const layer = document.getElementById("noteStickerLayer");
-        if (!layer) return;
+        const canvas = document.getElementById("noteStickerCanvas");
+        const bodyField = document.getElementById("noteBodyField");
+        if (!layer || !canvas) return;
         const list = (item && Array.isArray(item.stickers)) ? item.stickers : [];
         layer.classList.toggle("is-locked", this.stickersLocked);
         if (this.stickersLocked) this.selectedPageStkUid = null;
 
-        layer.innerHTML = list.map((p) => {
+        const scrollTop = bodyField ? (bodyField.scrollTop || 0) : 0;
+
+        canvas.innerHTML = list.map((p) => {
           let visualHTML = "";
           let name = "";
           let w = p.size;
@@ -8945,7 +9932,7 @@
           if (p.kind === "bear") {
             const b = this.getBearMood(p.itemId);
             visualHTML = b.svg;
-            name = `Gấu ${b.name}`;
+            name = (b.theme && b.theme !== "bear") ? b.name : `Gấu ${b.name}`;
           } else if (p.kind === "bujo") {
             const s = this.getBujoSticker(p.itemId);
             if (!s) return "";
@@ -8969,12 +9956,19 @@
             name = s.name;
           }
 
+          // Quy đổi mượt sticker cũ (anchor legacy) sang tọa độ trang viết, sticker mới giữ nguyên xPx/yPx cố định theo chữ
+          const isBody = p.anchor === "body" && Number.isFinite(p.xPx);
+          const leftCSS = isBody ? `${p.xPx}px` : `${p.xPct}%`;
+          const topPx = isBody ? p.yPx : Math.max(20, p.yPx - 100);
+          const barBelowCls = (topPx - scrollTop) < 52 ? "bar-below" : "";
           const isSel = p.uid === this.selectedPageStkUid;
+
           return `
             <div
-              class="free-sticker ${isSel ? "selected" : ""}"
+              class="free-sticker ${isSel ? "selected" : ""} ${barBelowCls}"
               data-page-stk-uid="${escapeHTML(p.uid)}"
-              style="left:${p.xPct}%; top:${p.yPx}px; width:${w}px; height:${h}px;"
+              data-stk-y="${topPx}"
+              style="left:${leftCSS}; top:${topPx}px; width:${w}px; height:${h}px;"
               title="${escapeHTML(name)} · Kéo để di chuyển, bấm để chỉnh"
             >
               <div class="free-sticker-bar" data-bar-stop="1">
@@ -8991,7 +9985,9 @@
           `;
         }).join("");
 
-        layer.querySelectorAll(".free-sticker").forEach((el) => {
+        this.syncStickerScroll();
+
+        canvas.querySelectorAll(".free-sticker").forEach((el) => {
           const uid = el.dataset.pageStkUid;
 
           el.querySelectorAll("[data-pstk-act]").forEach((btn) => {
@@ -9008,7 +10004,7 @@
               } else {
                 next = cur.stickers.map((x) => {
                   if (x.uid !== uid) return x;
-                  const step = x.kind === "tape" ? 12 : 7;
+                  const step = x.kind === "tape" ? 12 : 6;
                   if (act === "rotL") return { ...x, rot: x.rot - 10 };
                   if (act === "rotR") return { ...x, rot: x.rot + 10 };
                   if (act === "smaller") return { ...x, size: x.size - step };
@@ -9030,20 +10026,23 @@
             e.preventDefault();
             e.stopPropagation();
 
-            const pane = document.getElementById("noteEditorPane");
-            const rect = pane.getBoundingClientRect();
+            const stage = document.getElementById("notePaperStage");
+            const field = document.getElementById("noteBodyField");
+            if (!stage || !field) return;
+            const rect = stage.getBoundingClientRect();
             const cur = this.getActiveItem();
             if (!cur) return;
             const target = cur.stickers.find((x) => x.uid === uid);
             if (!target) return;
 
+            const isBody = target.anchor === "body" && Number.isFinite(target.xPx);
+            const initXPx = isBody ? target.xPx : Math.round((target.xPct / 100) * rect.width);
+            const initYPx = isBody ? target.yPx : Math.max(20, target.yPx - 100);
             const startX = e.clientX;
             const startY = e.clientY;
-            const initXPx = (target.xPct / 100) * rect.width;
-            const initYPx = target.yPx;
             let moved = false;
-            let latestXPct = target.xPct;
-            let latestYPx = target.yPx;
+            let latestXPx = initXPx;
+            let latestYPx = initYPx;
 
             el.setPointerCapture(e.pointerId);
 
@@ -9056,10 +10055,14 @@
               }
               if (!moved) return;
 
-              latestXPct = Math.max(5, Math.min(95, ((initXPx + dx) / rect.width) * 100));
-              latestYPx = Math.max(50, Math.min(rect.height - 20, Math.round(initYPx + dy)));
-              el.style.left = `${latestXPct}%`;
+              const maxX = Math.max(60, Math.round(rect.width) - 24);
+              const maxY = Math.max(Math.round(rect.height), field.scrollHeight) - 12;
+              latestXPx = Math.max(14, Math.min(maxX, Math.round(initXPx + dx)));
+              latestYPx = Math.max(14, Math.min(maxY, Math.round(initYPx + dy)));
+              el.style.left = `${latestXPx}px`;
               el.style.top = `${latestYPx}px`;
+              el.dataset.stkY = String(latestYPx);
+              el.classList.toggle("bar-below", (latestYPx - (field.scrollTop || 0)) < 52);
             };
 
             const onUp = () => {
@@ -9071,8 +10074,11 @@
               if (moved) {
                 const latestItem = this.getActiveItem();
                 if (latestItem) {
+                  const pct = Number(Math.max(4, Math.min(96, (latestXPx / Math.max(1, rect.width)) * 100)).toFixed(2));
                   const next = latestItem.stickers.map((x) =>
-                    x.uid === uid ? { ...x, xPct: Number(latestXPct.toFixed(2)), yPx: latestYPx } : x
+                    x.uid === uid
+                      ? { ...x, anchor: "body", xPx: latestXPx, xPct: pct, yPx: latestYPx }
+                      : x
                   );
                   this.updateActiveItem({ stickers: next });
                 }
@@ -9089,10 +10095,31 @@
         });
       },
 
-      renderMoodPopover(activeMoodId) {
+      renderMoodPopover(activeMoodId, syncThemeToActive = false) {
         const grid = document.getElementById("diaryMoodGrid");
+        const pillsWrap = document.getElementById("diaryMoodThemePills");
         if (!grid) return;
-        grid.innerHTML = (APP_CONFIG.BEAR_MOODS || []).map((m) => `
+
+        if (syncThemeToActive) {
+          const curMood = this.getBearMood(activeMoodId);
+          this.moodPopoverTheme = (curMood && curMood.theme) ? curMood.theme : "bear";
+        }
+
+        if (pillsWrap) {
+          pillsWrap.innerHTML = (APP_CONFIG.FACE_THEMES || []).map((t) => `
+            <button type="button" class="face-theme-pill ${t.id === this.moodPopoverTheme ? "active" : ""}" data-mood-theme="${t.id}">${escapeHTML(t.label)}</button>
+          `).join("");
+          pillsWrap.querySelectorAll("[data-mood-theme]").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              this.moodPopoverTheme = btn.dataset.moodTheme;
+              this.renderMoodPopover(activeMoodId, false);
+            });
+          });
+        }
+
+        const filtered = (APP_CONFIG.BEAR_MOODS || []).filter((m) => (m.theme || "bear") === this.moodPopoverTheme);
+        grid.innerHTML = filtered.map((m) => `
           <button type="button" class="diary-mood-opt ${m.id === activeMoodId ? "active" : ""}" data-pick-mood="${escapeHTML(m.id)}">
             ${m.svg}
             <span>${escapeHTML(m.name)}</span>
@@ -9194,17 +10221,16 @@
         pinBtn.classList.toggle("active", item.pinned);
         pinBtn.textContent = item.pinned ? "📌 Đã ghim" : "📌 Ghim";
 
-        // Cập nhật thanh tóm tắt 1 dòng siêu gọn
+        // Cập nhật thanh tóm tắt 1 dòng siêu gọn + đồng hồ giờ thực
         const moodBtn = document.getElementById("btnPickDiaryMood");
-        const diaryStampBtn = document.getElementById("btnDiaryStampSummary");
         const noteStyleBtn = document.getElementById("btnNoteStyleSummary");
         const slimDot = document.getElementById("noteSlimColorDot");
         const slimPaper = document.getElementById("noteSlimPaperText");
         const slimPin = document.getElementById("noteSlimPinIcon");
 
         moodBtn.hidden = !isDiary;
-        diaryStampBtn.hidden = !isDiary;
         noteStyleBtn.hidden = isDiary;
+        this.updateLiveClock();
 
         if (slimDot) {
           slimDot.style.setProperty("--slim-dot-bg", c.bg);
@@ -9213,7 +10239,7 @@
         if (slimPaper) slimPaper.textContent = this.PAPER_LABELS[pStyle] || "Giấy kẻ ngang";
         if (slimPin) slimPin.hidden = !item.pinned;
 
-        // Thanh Nhật Ký (Biểu cảm Gấu Trắng + Ngày/Giờ + Ký hiệu Bullet Journal)
+        // Thanh Nhật Ký (Biểu cảm + Ngày/Giờ + Ký hiệu Bullet Journal)
         const diaryStrip = document.getElementById("diaryMetaStrip");
         diaryStrip.hidden = !isDiary;
         if (isDiary) {
@@ -9222,7 +10248,6 @@
           document.getElementById("diaryMoodLabel").textContent = mood.name;
           document.getElementById("diaryDateField").value = item.date;
           document.getElementById("diaryTimeField").value = item.time;
-          diaryStampBtn.textContent = `${this.formatDateKeyShort(item.date)} · ${item.time}${item.pinned ? " · 📌" : ""}`;
           this.renderMoodPopover(item.mood);
         }
 
@@ -9800,7 +10825,7 @@
           let reqText = placedCount > 0 ? `Đang dán: ${placedCount}` : "Đã sở hữu";
           let reqCls = "met";
           if (!isOwned) {
-            reqText = `${PiggyBankUI.formatCompactVND(s.price)} · ≥ ${s.reqHours}g`;
+            reqText = (s.price === 0 && s.reqHours === 0) ? "Miễn phí" : `${PiggyBankUI.formatCompactVND(s.price)} · ≥ ${s.reqHours}g`;
             reqCls = (hoursMet && moneyMet) ? "met" : "";
           }
 
@@ -9809,7 +10834,8 @@
             const btnTxt = placedCount > 0 ? "+ Dán thêm" : "+ Dán lên trang";
             actionHTML = `<button type="button" class="sticker-action-btn ${placedCount > 0 ? "equipped-btn" : "equip-btn"}" data-sticker-place="${escapeHTML(s.id)}">${btnTxt}</button>`;
           } else if (canBuy) {
-            actionHTML = `<button type="button" class="sticker-action-btn buy-ready" data-sticker-buy="${escapeHTML(s.id)}">Mua · ${PiggyBankUI.formatCompactVND(s.price)}</button>`;
+            const buyLabel = s.price === 0 ? "Nhận miễn phí" : `Mua · ${PiggyBankUI.formatCompactVND(s.price)}`;
+            actionHTML = `<button type="button" class="sticker-action-btn buy-ready" data-sticker-buy="${escapeHTML(s.id)}">${buyLabel}</button>`;
           } else {
             const needLabel = !hoursMet
               ? `Thiếu ${Math.max(1, Math.ceil(s.reqHours - wallet.totalStudyHours))}g học`
@@ -10392,8 +11418,11 @@
       document.getElementById("btnNoteStyleSummary").addEventListener("click", () => {
         NotesModalUI.toggleToolsPanel();
       });
-      document.getElementById("btnDiaryStampSummary").addEventListener("click", () => {
+      document.getElementById("btnNoteLiveClock").addEventListener("click", () => {
         NotesModalUI.toggleToolsPanel();
+      });
+      document.getElementById("noteBodyField").addEventListener("scroll", () => {
+        NotesModalUI.syncStickerScroll();
       });
       document.getElementById("notePaperStyleSelect").addEventListener("change", (e) => {
         const updated = NotesModalUI.updateActiveItem({ paperStyle: e.target.value });
@@ -10502,14 +11531,17 @@
       document.getElementById("btnPickDiaryMood").addEventListener("click", (e) => {
         e.stopPropagation();
         const pop = document.getElementById("diaryMoodPopover");
-        pop.hidden = !pop.hidden;
+        const willOpen = pop.hidden;
+        pop.hidden = !willOpen;
+        if (willOpen) {
+          const cur = NotesModalUI.getActiveItem();
+          if (cur) NotesModalUI.renderMoodPopover(cur.mood, true);
+        }
       });
       document.getElementById("diaryDateField").addEventListener("change", (e) => {
         if (!e.target.value) return;
         const updated = NotesModalUI.updateActiveItem({ date: e.target.value });
         if (updated) {
-          const stampBtn = document.getElementById("btnDiaryStampSummary");
-          if (stampBtn) stampBtn.textContent = `${NotesModalUI.formatDateKeyShort(updated.date)} · ${updated.time}${updated.pinned ? " · 📌" : ""}`;
           NotesModalUI.renderSidebar();
           NotesModalUI.updateEditorFooter(updated);
         }
@@ -10518,10 +11550,21 @@
         if (!e.target.value) return;
         const updated = NotesModalUI.updateActiveItem({ time: e.target.value.slice(0, 5) });
         if (updated) {
-          const stampBtn = document.getElementById("btnDiaryStampSummary");
-          if (stampBtn) stampBtn.textContent = `${NotesModalUI.formatDateKeyShort(updated.date)} · ${updated.time}${updated.pinned ? " · 📌" : ""}`;
           NotesModalUI.renderSidebar();
           NotesModalUI.updateEditorFooter(updated);
+        }
+      });
+      document.getElementById("btnDiarySyncNow").addEventListener("click", () => {
+        const now = new Date();
+        const dateKey = TimeUtils.toDateKey(now);
+        const hhmm = `${TimeUtils.pad2(now.getHours())}:${TimeUtils.pad2(now.getMinutes())}`;
+        const updated = NotesModalUI.updateActiveItem({ date: dateKey, time: hhmm });
+        if (updated) {
+          document.getElementById("diaryDateField").value = dateKey;
+          document.getElementById("diaryTimeField").value = hhmm;
+          NotesModalUI.renderSidebar();
+          NotesModalUI.updateEditorFooter(updated);
+          showToast(`Đã cập nhật mốc trang sang ${hhmm}`);
         }
       });
       document.querySelectorAll("[data-bujo-insert]").forEach((btn) => {
@@ -10611,6 +11654,7 @@
       SrsModalUI.updateDueBadge();
       PiggyBankUI.update();
       NotesModalUI.updateTopPill();
+      NotesModalUI.updateLiveClock();
       StickerShopUI.refreshAll();
       bindEvents();
       window.addEventListener("pagehide", () => {
@@ -10618,7 +11662,10 @@
           TimerModule.persistState();
         }
       });
-      setInterval(() => JournalUI.tickLiveBreak(), 1000);
+      setInterval(() => {
+        JournalUI.tickLiveBreak();
+        NotesModalUI.updateLiveClock();
+      }, 1000);
     })();
   </script>
 </body>

@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sổ Tay Pomodoro — Giấy Note Tối Giản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Mali:wght@400;500;600;700&family=Nunito:wght@500;600;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
        PHẦN 1: GIAO DIỆN & BẢNG MÀU (DỄ CHỈNH SỬA)
@@ -51,8 +54,9 @@
       --radius-md: 12px;
       --radius-sm: 9px;
 
-      /* Font chữ gọn gàng, chạy tốt hoàn toàn offline */
-      --font-sans: "Quicksand", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      /* Font chữ mặc định giữ nguyên bản (và tùy chọn đổi sang các phông tiếng Việt mềm mại) */
+      --font-default: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-sans: var(--font-default);
       --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
     }
 
@@ -2645,23 +2649,148 @@
       color: var(--ink-muted);
     }
 
-    /* Ô viết hỗ trợ 5 loại giấy cực dịu mắt (dòng kẻ cuộn đồng bộ theo chữ) */
+    /* Ô viết hỗ trợ 5 loại giấy cực dịu mắt + Highlight pastel + Phông chữ mềm mại */
     .note-body-field {
       width: 100%;
       flex: 1;
       min-height: 235px;
+      max-height: 390px;
+      overflow-y: auto;
       resize: vertical;
       border: none;
       background-color: transparent;
       background-attachment: local;
-      font-family: inherit;
-      font-size: 0.91rem;
+      font-family: var(--note-font, inherit);
+      font-size: var(--note-font-size, 0.91rem);
       line-height: 28px;
       color: var(--ink-main);
       outline: none;
       padding: 2px 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
       position: relative;
       z-index: 3;
+    }
+
+    .note-body-field:empty::before {
+      content: attr(data-placeholder);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .note-body-field div,
+    .note-body-field p {
+      margin: 0;
+      padding: 0;
+      min-height: 28px;
+    }
+
+    .note-title-field {
+      font-family: var(--note-font, inherit);
+    }
+
+    /* 6 màu Highlight pastel dịu mắt (giữ nguyên độ cao dòng 28px, không chói) */
+    .note-hl {
+      color: inherit;
+      padding: 1px 3px;
+      margin: 0 -1px;
+      border-radius: 4px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+    .note-hl.hl-butter   { background: #F8E9A6; }
+    .note-hl.hl-rose     { background: #F6D3DB; }
+    .note-hl.hl-sage     { background: #D4E8CE; }
+    .note-hl.hl-sky      { background: #D2E5F6; }
+    .note-hl.hl-lavender { background: #E2D9F3; }
+    .note-hl.hl-peach    { background: #F9DDC7; }
+
+    /* Hàng Bút nhớ Highlight & Phông chữ siêu gọn trong khay Tùy chỉnh */
+    .note-format-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(82, 59, 49, 0.13);
+    }
+
+    .note-hl-group {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .note-mini-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .hl-swatch-btn {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(82, 59, 49, 0.22);
+      background: var(--hl-bg, #F8E9A6);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .hl-swatch-btn:hover {
+      transform: scale(1.14);
+      border-color: var(--outline-warm);
+    }
+
+    .hl-clear-btn {
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(82, 59, 49, 0.14);
+      background: rgba(255, 253, 249, 0.9);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .hl-clear-btn:hover {
+      background: #FFFDF9;
+      color: var(--ink-main);
+      border-color: rgba(82, 59, 49, 0.28);
+    }
+
+    /* Thanh Highlight nổi mini siêu gọn: chỉ hiện khi bôi đen chữ */
+    .note-hl-float {
+      position: absolute;
+      z-index: 25;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.97);
+      border: 1px solid #DFD4C2;
+      box-shadow: 0 5px 15px rgba(82, 59, 49, 0.16);
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+    }
+
+    .note-hl-float[hidden] {
+      display: none;
+    }
+
+    .note-hl-float .hl-swatch-btn {
+      width: 16px;
+      height: 16px;
+    }
+
+    .note-hl-float .hl-clear-btn {
+      padding: 0 5px;
+      border-radius: 999px;
+      line-height: 16px;
+      height: 17px;
     }
 
     .note-body-field.paper-lined {
@@ -3718,6 +3847,17 @@
             <input type="range" id="bellVolume" min="0" max="1" step="0.05" value="0.7" />
             <span id="bellVolumeLabel">70%</span>
           </div>
+          <div class="bell-row" style="padding-top:6px; border-top:1px dashed #E4DACB;">
+            <label for="appFontSelect" style="font-size:0.8rem; font-weight:600; color:var(--ink-sub); white-space:nowrap;">Phông chữ</label>
+            <select id="appFontSelect" class="select-input" aria-label="Chọn phông chữ toàn trang">
+              <option value="default">Mặc định</option>
+              <option value="quicksand">Quicksand (Tròn mềm)</option>
+              <option value="nunito">Nunito (Êm dịu)</option>
+              <option value="mali">Mali (Viết tay xinh)</option>
+              <option value="patrick">Patrick Hand (Sổ tay)</option>
+              <option value="lora">Lora (Cổ điển dịu)</option>
+            </select>
+          </div>
         </div>
       </section>
 
@@ -4100,6 +4240,28 @@
                   </div>
                 </div>
 
+                <!-- Hàng Bút nhớ Highlight pastel & Phông chữ mềm mại -->
+                <div class="note-format-strip">
+                  <div class="note-hl-group" aria-label="Bút nhớ highlight pastel">
+                    <span class="note-mini-label">Bút nhớ:</span>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="butter" style="--hl-bg:#F8E9A6;" title="Tô vàng kem bơ"></button>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="rose" style="--hl-bg:#F6D3DB;" title="Tô hồng phấn dịu"></button>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="sage" style="--hl-bg:#D4E8CE;" title="Tô xanh lá xô thơm"></button>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="sky" style="--hl-bg:#D2E5F6;" title="Tô xanh mây nhạt"></button>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="lavender" style="--hl-bg:#E2D9F3;" title="Tô tím oải hương"></button>
+                    <button type="button" class="hl-swatch-btn" data-hl-color="peach" style="--hl-bg:#F9DDC7;" title="Tô cam đào sữa"></button>
+                    <button type="button" class="hl-clear-btn" data-hl-color="clear" title="Bỏ màu highlight ở đoạn đang chọn">✕ Bỏ</button>
+                  </div>
+                  <select id="noteFontSelect" class="note-paper-select" title="Chọn phông chữ trang này">
+                    <option value="default">Phông: Mặc định</option>
+                    <option value="quicksand">Quicksand (Tròn mềm)</option>
+                    <option value="nunito">Nunito (Êm dịu)</option>
+                    <option value="mali">Mali (Viết tay xinh)</option>
+                    <option value="patrick">Patrick Hand (Sổ tay)</option>
+                    <option value="lora">Lora (Cổ điển dịu)</option>
+                  </select>
+                </div>
+
                 <!-- Thanh Nhật Ký Bullet Journal (hiện khi ở tab Nhật Ký) -->
                 <div class="diary-meta-strip" id="diaryMetaStrip" hidden>
                   <div class="diary-meta-left">
@@ -4129,11 +4291,25 @@
             />
 
             <div class="note-paper-stage" id="notePaperStage">
-              <textarea
+              <div
                 id="noteBodyField"
                 class="note-body-field paper-lined"
-                placeholder="Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ..."
-              ></textarea>
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                spellcheck="false"
+                data-placeholder="Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ..."
+              ></div>
+              <!-- Thanh Highlight pastel mini nổi gọn khi bôi đen chữ -->
+              <div class="note-hl-float" id="noteHlFloatBar" hidden aria-label="Tô highlight nhanh">
+                <button type="button" class="hl-swatch-btn" data-hl-color="butter" style="--hl-bg:#F8E9A6;" title="Vàng kem bơ"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="rose" style="--hl-bg:#F6D3DB;" title="Hồng phấn dịu"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="sage" style="--hl-bg:#D4E8CE;" title="Xanh lá dịu"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="sky" style="--hl-bg:#D2E5F6;" title="Xanh mây nhạt"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="lavender" style="--hl-bg:#E2D9F3;" title="Tím oải hương"></button>
+                <button type="button" class="hl-swatch-btn" data-hl-color="peach" style="--hl-bg:#F9DDC7;" title="Cam đào sữa"></button>
+                <button type="button" class="hl-clear-btn" data-hl-color="clear" title="Bỏ highlight">✕</button>
+              </div>
               <!-- Lớp dán sticker bám chặt vào trang viết & cuộn đồng bộ theo chữ -->
               <div class="note-sticker-layer" id="noteStickerLayer" aria-label="Sticker trên trang">
                 <div class="note-sticker-canvas" id="noteStickerCanvas"></div>
@@ -4221,8 +4397,19 @@
         bellEnabled: true,
         bellSound: "chime",
         bellVolume: 0.7,
+        appFont: "default",
         quickTags: null,
         subjectColors: {}
+      },
+
+      // Danh sách phông chữ tiếng Việt đầy đủ dấu, mềm mại (giữ nguyên Mặc định)
+      FONT_PRESETS: {
+        default:   { name: "Mặc định",     family: '"Segoe UI", system-ui, -apple-system, sans-serif', noteSize: "0.91rem" },
+        quicksand: { name: "Quicksand",    family: '"Quicksand", "Segoe UI", system-ui, sans-serif',   noteSize: "0.92rem" },
+        nunito:    { name: "Nunito",       family: '"Nunito", "Segoe UI", system-ui, sans-serif',      noteSize: "0.92rem" },
+        mali:      { name: "Mali",         family: '"Mali", "Segoe UI", system-ui, sans-serif',        noteSize: "0.90rem" },
+        patrick:   { name: "Patrick Hand", family: '"Patrick Hand", "Segoe UI", system-ui, sans-serif',noteSize: "1.03rem" },
+        lora:      { name: "Lora",         family: '"Lora", Georgia, serif',                           noteSize: "0.91rem" }
       },
 
       // 10 tông Pastel pha kem siêu dịu (nền thẻ rất nhẹ, vạch màu bên trái rõ ràng)
@@ -7574,6 +7761,7 @@
         const color = (raw && raw.color && colors[raw.color]) ? raw.color : "cream";
         const validPapers = new Set(["lined", "dots", "grid", "cornell", "plain"]);
         const paperStyle = (raw && validPapers.has(raw.paperStyle)) ? raw.paperStyle : "lined";
+        const font = (raw && raw.font && APP_CONFIG.FONT_PRESETS[raw.font]) ? raw.font : "default";
         const rawChecklist = Array.isArray(raw && raw.checklist) ? raw.checklist : [];
         const checklist = rawChecklist
           .filter((c) => c && typeof c === "object")
@@ -7588,8 +7776,10 @@
           id: (raw && raw.id) || `note_${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
           title: String((raw && raw.title) || ""),
           content: String((raw && raw.content) || ""),
+          richHtml: typeof (raw && raw.richHtml) === "string" ? raw.richHtml : "",
           color,
           paperStyle,
+          font,
           pinned: Boolean(raw && raw.pinned),
           checklist,
           stickers: this.normalizePageStickers(raw && raw.stickers),
@@ -7603,6 +7793,7 @@
         const color = (raw && raw.color && colors[raw.color]) ? raw.color : "cream";
         const validPapers = new Set(["lined", "dots", "grid", "cornell", "plain"]);
         const paperStyle = (raw && validPapers.has(raw.paperStyle)) ? raw.paperStyle : "dots";
+        const font = (raw && raw.font && APP_CONFIG.FONT_PRESETS[raw.font]) ? raw.font : "default";
         const validMoods = new Set((APP_CONFIG.BEAR_MOODS || []).map((m) => m.id));
         const mood = (raw && validMoods.has(raw.mood)) ? raw.mood : "bear-calm";
         const now = new Date();
@@ -7628,9 +7819,11 @@
           time,
           title: String((raw && raw.title) || ""),
           content: String((raw && raw.content) || ""),
+          richHtml: typeof (raw && raw.richHtml) === "string" ? raw.richHtml : "",
           mood,
           color,
           paperStyle,
+          font,
           pinned: Boolean(raw && raw.pinned),
           checklist,
           stickers: this.normalizePageStickers(raw && raw.stickers),
@@ -9729,6 +9922,7 @@
       mode: "notes",            // "notes" | "diary"
       activeNoteId: null,
       activeDiaryId: null,
+      loadedBodyKey: null,
       filter: "all",            // "all" | "pinned" (ở Ghi Chú) hoặc "all" | "today" (ở Nhật Ký)
       searchQuery: "",
       forceChecklistVisible: false,
@@ -9922,6 +10116,8 @@
 
       close() {
         this.selectedPageStkUid = null;
+        this.loadedBodyKey = null;
+        this.hideHighlightFloat();
         this.closeMoodPopover();
         this.backdrop.classList.remove("open");
         this.backdrop.setAttribute("aria-hidden", "true");
@@ -10439,31 +10635,334 @@
         });
       },
 
+      HL_COLORS: new Set(["butter", "rose", "sage", "sky", "lavender", "peach"]),
+
+      plainTextToHtml(text) {
+        if (!text) return "";
+        return escapeHTML(String(text)).replace(/\r?\n/g, "<br>");
+      },
+
+      sanitizeNoteHtml(rawHtml) {
+        if (!rawHtml) return "";
+        const tmp = document.createElement("div");
+        tmp.innerHTML = rawHtml;
+        const validHl = this.HL_COLORS;
+
+        const walk = (node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            return escapeHTML(node.nodeValue || "");
+          }
+          if (node.nodeType !== Node.ELEMENT_NODE) return "";
+          const tag = node.tagName.toUpperCase();
+          if (tag === "BR") return "<br>";
+          const inner = Array.from(node.childNodes).map(walk).join("");
+          if (tag === "MARK") {
+            let colorKey = "";
+            for (const c of Array.from(node.classList)) {
+              if (c.startsWith("hl-") && validHl.has(c.slice(3))) {
+                colorKey = c.slice(3);
+                break;
+              }
+            }
+            if (colorKey && inner) {
+              return `<mark class="note-hl hl-${colorKey}">${inner}</mark>`;
+            }
+            return inner;
+          }
+          if (tag === "DIV" || tag === "P") {
+            return `<div>${inner || "<br>"}</div>`;
+          }
+          return inner;
+        };
+
+        const out = Array.from(tmp.childNodes).map(walk).join("");
+        return out === "<br>" || out === "<div><br></div>" ? "" : out;
+      },
+
+      getEditorPlainText(field) {
+        if (!field) return "";
+        const raw = (field.innerText || "").replace(/\r/g, "");
+        if (raw === "\n") return "";
+        return raw.replace(/\n$/, "");
+      },
+
+      applyNoteFont(fontKey) {
+        const pane = document.getElementById("noteEditorPane");
+        if (!pane) return;
+        const preset = APP_CONFIG.FONT_PRESETS[fontKey];
+        if (!fontKey || fontKey === "default" || !preset) {
+          pane.style.removeProperty("--note-font");
+          pane.style.removeProperty("--note-font-size");
+        } else {
+          pane.style.setProperty("--note-font", preset.family);
+          pane.style.setProperty("--note-font-size", preset.noteSize || "0.92rem");
+        }
+      },
+
+      hideHighlightFloat() {
+        const bar = document.getElementById("noteHlFloatBar");
+        if (bar) bar.hidden = true;
+      },
+
+      updateHighlightFloat() {
+        const bar = document.getElementById("noteHlFloatBar");
+        const field = document.getElementById("noteBodyField");
+        const stage = document.getElementById("notePaperStage");
+        if (!bar || !field || !stage) return;
+
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+          bar.hidden = true;
+          return;
+        }
+        const range = sel.getRangeAt(0);
+        if (!field.contains(range.commonAncestorContainer) || !sel.toString().trim()) {
+          bar.hidden = true;
+          return;
+        }
+
+        const rRect = range.getBoundingClientRect();
+        const sRect = stage.getBoundingClientRect();
+        if (rRect.width === 0 && rRect.height === 0) {
+          bar.hidden = true;
+          return;
+        }
+
+        let left = (rRect.left + rRect.width / 2) - sRect.left;
+        left = Math.max(96, Math.min(sRect.width - 96, left));
+        let top = (rRect.top - sRect.top) - 8;
+        if (top < 32) {
+          top = (rRect.bottom - sRect.top) + 34;
+        }
+
+        bar.style.left = `${Math.round(left)}px`;
+        bar.style.top = `${Math.round(top)}px`;
+        bar.hidden = false;
+      },
+
+      mergeAdjacentMarks(root) {
+        const marks = Array.from(root.querySelectorAll("mark.note-hl"));
+        marks.forEach((m) => {
+          if (!m.isConnected) return;
+          if (!m.textContent) {
+            m.remove();
+            return;
+          }
+          let next = m.nextSibling;
+          while (next && next.nodeType === Node.ELEMENT_NODE && next.tagName === "MARK" && next.className === m.className) {
+            while (next.firstChild) m.appendChild(next.firstChild);
+            const toRemove = next;
+            next = next.nextSibling;
+            toRemove.remove();
+          }
+        });
+      },
+
+      splitMarkAroundNode(mark, targetNode) {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        const cls = mark.className;
+
+        const beforeNodes = [];
+        let cur = mark.firstChild;
+        while (cur && cur !== targetNode) {
+          beforeNodes.push(cur);
+          cur = cur.nextSibling;
+        }
+        const afterNodes = [];
+        cur = targetNode.nextSibling;
+        while (cur) {
+          afterNodes.push(cur);
+          cur = cur.nextSibling;
+        }
+
+        if (beforeNodes.length > 0) {
+          const bMark = document.createElement("mark");
+          bMark.className = cls;
+          beforeNodes.forEach((n) => bMark.appendChild(n));
+          parent.insertBefore(bMark, mark);
+        }
+
+        parent.insertBefore(targetNode, mark);
+
+        if (afterNodes.length > 0) {
+          const aMark = document.createElement("mark");
+          aMark.className = cls;
+          afterNodes.forEach((n) => aMark.appendChild(n));
+          parent.insertBefore(aMark, mark);
+        }
+
+        mark.remove();
+      },
+
+      applyHighlight(colorKey) {
+        const curItem = this.getActiveItem();
+        const field = document.getElementById("noteBodyField");
+        if (!curItem || !field) return;
+
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
+          showToast("Hãy bôi đen đoạn chữ cần tô highlight trước nhé!");
+          return;
+        }
+
+        const range = sel.getRangeAt(0);
+        if (!field.contains(range.commonAncestorContainer)) {
+          showToast("Hãy bôi đen đoạn chữ trong trang viết nhé!");
+          return;
+        }
+
+        const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
+        const hits = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!node.nodeValue || node.nodeValue.length === 0) continue;
+          if (!range.intersectsNode(node)) continue;
+          const startOff = (node === range.startContainer) ? range.startOffset : 0;
+          const endOff = (node === range.endContainer) ? range.endOffset : node.nodeValue.length;
+          if (endOff > startOff) {
+            hits.push({ node, startOff, endOff });
+          }
+        }
+
+        if (hits.length === 0) {
+          this.hideHighlightFloat();
+          return;
+        }
+
+        let lastTouchedNode = null;
+
+        hits.forEach(({ node: tn, startOff, endOff }) => {
+          let seg = tn;
+          if (endOff < seg.nodeValue.length) {
+            seg.splitText(endOff);
+          }
+          if (startOff > 0) {
+            seg = seg.splitText(startOff);
+          }
+
+          const existingMark = (seg.parentElement && seg.parentElement.matches("mark.note-hl"))
+            ? seg.parentElement
+            : null;
+
+          if (existingMark) {
+            this.splitMarkAroundNode(existingMark, seg);
+          }
+
+          if (colorKey !== "clear" && this.HL_COLORS.has(colorKey)) {
+            const mark = document.createElement("mark");
+            mark.className = `note-hl hl-${colorKey}`;
+            seg.parentNode.insertBefore(mark, seg);
+            mark.appendChild(seg);
+            lastTouchedNode = mark;
+          } else {
+            lastTouchedNode = seg;
+          }
+        });
+
+        this.mergeAdjacentMarks(field);
+
+        if (lastTouchedNode && lastTouchedNode.parentNode) {
+          const afterRange = document.createRange();
+          afterRange.setStartAfter(lastTouchedNode);
+          afterRange.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(afterRange);
+        }
+
+        this.hideHighlightFloat();
+        this.saveBodyFromEditor();
+      },
+
+      saveBodyFromEditor() {
+        const field = document.getElementById("noteBodyField");
+        if (!field) return;
+        const plain = this.getEditorPlainText(field);
+        const rich = this.sanitizeNoteHtml(field.innerHTML);
+        const updated = this.updateActiveItem({ content: plain, richHtml: rich });
+        if (!updated) return;
+        this.renderSidebar();
+        this.updateEditorFooter(updated);
+      },
+
+      insertPlainTextAtCaret(text) {
+        const field = document.getElementById("noteBodyField");
+        if (!field) return;
+        field.focus();
+        const sel = window.getSelection();
+        let range;
+        if (sel && sel.rangeCount > 0 && field.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+          range = sel.getRangeAt(0);
+          range.deleteContents();
+          const parentMark = range.startContainer.nodeType === Node.TEXT_NODE
+            ? range.startContainer.parentElement
+            : range.startContainer;
+          if (parentMark && parentMark.matches && parentMark.matches("mark.note-hl")) {
+            const isAtEnd = range.startContainer.nodeType === Node.TEXT_NODE
+              && range.startOffset === range.startContainer.nodeValue.length
+              && !range.startContainer.nextSibling;
+            if (isAtEnd) {
+              range.setStartAfter(parentMark);
+              range.collapse(true);
+            }
+          }
+        } else {
+          range = document.createRange();
+          range.selectNodeContents(field);
+          range.collapse(false);
+        }
+
+        const lines = String(text).replace(/\r/g, "").split("\n");
+        const frag = document.createDocumentFragment();
+        let lastNode = null;
+        lines.forEach((ln, idx) => {
+          if (idx > 0) {
+            const br = document.createElement("br");
+            frag.appendChild(br);
+            lastNode = br;
+          }
+          if (ln.length > 0) {
+            const tn = document.createTextNode(ln);
+            frag.appendChild(tn);
+            lastNode = tn;
+          }
+        });
+
+        range.insertNode(frag);
+        if (lastNode && sel) {
+          const nextRange = document.createRange();
+          nextRange.setStartAfter(lastNode);
+          nextRange.collapse(true);
+          sel.removeAllRanges();
+          sel.addRange(nextRange);
+        }
+        this.saveBodyFromEditor();
+      },
+
       insertBujoText(token) {
         const cur = this.getActiveItem();
-        if (!cur) return;
         const field = document.getElementById("noteBodyField");
+        if (!cur || !field) return;
         let insertStr = token;
         if (token === "time") {
           const now = new Date();
           insertStr = `[${TimeUtils.pad2(now.getHours())}:${TimeUtils.pad2(now.getMinutes())}] `;
         }
 
-        const start = field.selectionStart ?? field.value.length;
-        const end = field.selectionEnd ?? field.value.length;
-        const before = field.value.slice(0, start);
-        const after = field.value.slice(end);
-        const needNewline = before.length > 0 && !before.endsWith("\n") && !before.endsWith(" ");
-        const prefix = (needNewline && token !== "time") ? "\n" : (before.length > 0 && !before.endsWith("\n") && token === "time" ? "\n" : "");
-        const nextVal = before + prefix + insertStr + after;
-        field.value = nextVal;
-        const caret = before.length + prefix.length + insertStr.length;
-        field.focus();
-        field.setSelectionRange(caret, caret);
-
-        const updated = this.updateActiveItem({ content: nextVal });
-        this.renderSidebar();
-        this.updateEditorFooter(updated);
+        const plain = this.getEditorPlainText(field);
+        const sel = window.getSelection();
+        const inside = sel && sel.rangeCount > 0 && field.contains(sel.getRangeAt(0).commonAncestorContainer);
+        let prefix = "";
+        if (!inside && plain.length > 0 && !plain.endsWith("\n")) {
+          prefix = "\n";
+        } else if (inside && token === "time") {
+          const r = sel.getRangeAt(0);
+          if (r.startContainer.nodeType === Node.TEXT_NODE && r.startOffset > 0) {
+            const chBefore = r.startContainer.nodeValue.charAt(r.startOffset - 1);
+            if (chBefore && chBefore !== "\n") prefix = "\n";
+          }
+        }
+        this.insertPlainTextAtCaret(prefix + insertStr);
       },
 
       renderEditor() {
@@ -10485,6 +10984,9 @@
           document.getElementById("btnEmptyCreateNote").textContent = isDiary
             ? "+ Viết nhật ký hôm nay"
             : "+ Tạo ghi chú mới";
+          this.loadedBodyKey = null;
+          this.applyNoteFont("default");
+          this.hideHighlightFloat();
           this.renderPageStickers(null);
           return;
         }
@@ -10556,16 +11058,29 @@
 
         this.syncToolsPanel();
 
+        const fontSelect = document.getElementById("noteFontSelect");
+        const activeFont = (item.font && APP_CONFIG.FONT_PRESETS[item.font]) ? item.font : "default";
+        if (fontSelect) fontSelect.value = activeFont;
+        this.applyNoteFont(activeFont);
+
         const titleField = document.getElementById("noteTitleField");
         const bodyField = document.getElementById("noteBodyField");
         titleField.placeholder = isDiary ? "Tiêu đề ngày hôm nay (ví dụ: Một ngày dịu dàng)..." : "Tiêu đề ghi chú...";
-        bodyField.placeholder = isDiary
-          ? "Hôm nay của bạn thế nào? Viết tự do hoặc dùng các ký hiệu Bullet Journal (• ○ ★ ♡ →) ở trên..."
-          : "Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ...";
+        bodyField.dataset.placeholder = isDiary
+          ? "Hôm nay của bạn thế nào? Bôi đen chữ để tô highlight pastel hoặc dùng ký hiệu Bullet Journal..."
+          : "Viết ghi chú, từ vựng, kế hoạch... (bôi đen chữ để tô highlight pastel)";
 
         bodyField.className = `note-body-field paper-${pStyle}`;
         if (titleField.value !== item.title) titleField.value = item.title;
-        if (bodyField.value !== item.content) bodyField.value = item.content;
+
+        const bodyKey = `${this.mode}:${item.id}`;
+        if (this.loadedBodyKey !== bodyKey) {
+          this.loadedBodyKey = bodyKey;
+          const htmlToShow = item.richHtml ? this.sanitizeNoteHtml(item.richHtml) : this.plainTextToHtml(item.content);
+          bodyField.innerHTML = htmlToShow;
+          bodyField.scrollTop = 0;
+          this.hideHighlightFloat();
+        }
 
         const showChecklist = this.forceChecklistVisible || item.checklist.length > 0;
         const chkBtn = document.getElementById("btnToggleNoteChecklist");
@@ -11497,6 +12012,15 @@
       document.getElementById("bellVolume").value = s.bellVolume;
       document.getElementById("bellVolumeLabel").textContent = `${Math.round(s.bellVolume * 100)}%`;
       document.getElementById("btnToggleBell").textContent = s.bellEnabled ? "🔔 Đang bật" : "🔕 Đang tắt";
+      const appFontKey = (s.appFont && APP_CONFIG.FONT_PRESETS[s.appFont]) ? s.appFont : "default";
+      const appFontEl = document.getElementById("appFontSelect");
+      if (appFontEl) appFontEl.value = appFontKey;
+      applyAppFont(appFontKey);
+    }
+
+    function applyAppFont(fontKey) {
+      const preset = APP_CONFIG.FONT_PRESETS[fontKey] || APP_CONFIG.FONT_PRESETS.default;
+      document.documentElement.style.setProperty("--font-sans", preset.family);
     }
 
     function bindEvents() {
@@ -11812,6 +12336,7 @@
       });
       document.getElementById("noteBodyField").addEventListener("scroll", () => {
         NotesModalUI.syncStickerScroll();
+        NotesModalUI.hideHighlightFloat();
       });
       document.getElementById("notePaperStyleSelect").addEventListener("change", (e) => {
         const updated = NotesModalUI.updateActiveItem({ paperStyle: e.target.value });
@@ -11827,11 +12352,52 @@
         NotesModalUI.renderSidebar();
         NotesModalUI.updateEditorFooter(updated);
       });
-      document.getElementById("noteBodyField").addEventListener("input", (e) => {
-        const updated = NotesModalUI.updateActiveItem({ content: e.target.value });
-        if (!updated) return;
-        NotesModalUI.renderSidebar();
-        NotesModalUI.updateEditorFooter(updated);
+      const noteBodyEl = document.getElementById("noteBodyField");
+      noteBodyEl.addEventListener("input", () => {
+        if (noteBodyEl.innerHTML === "<br>" || noteBodyEl.innerHTML === "<div><br></div>") {
+          noteBodyEl.innerHTML = "";
+        }
+        NotesModalUI.saveBodyFromEditor();
+        NotesModalUI.hideHighlightFloat();
+      });
+      noteBodyEl.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+        if (text) NotesModalUI.insertPlainTextAtCaret(text);
+      });
+      noteBodyEl.addEventListener("mouseup", () => {
+        setTimeout(() => NotesModalUI.updateHighlightFloat(), 10);
+      });
+      noteBodyEl.addEventListener("keyup", () => {
+        NotesModalUI.updateHighlightFloat();
+      });
+      noteBodyEl.addEventListener("blur", () => {
+        setTimeout(() => {
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || !noteBodyEl.contains(sel.anchorNode)) {
+            NotesModalUI.hideHighlightFloat();
+          }
+        }, 120);
+      });
+      document.querySelectorAll("[data-hl-color]").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => e.preventDefault());
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          NotesModalUI.applyHighlight(btn.dataset.hlColor);
+        });
+      });
+      document.getElementById("noteFontSelect").addEventListener("change", (e) => {
+        const fontKey = e.target.value;
+        const updated = NotesModalUI.updateActiveItem({ font: fontKey });
+        if (updated) {
+          NotesModalUI.applyNoteFont(updated.font);
+        }
+      });
+      document.getElementById("appFontSelect").addEventListener("change", (e) => {
+        const fontKey = APP_CONFIG.FONT_PRESETS[e.target.value] ? e.target.value : "default";
+        StorageModule.state.settings.appFont = fontKey;
+        StorageModule.save();
+        applyAppFont(fontKey);
       });
       document.getElementById("btnToggleNotePin").addEventListener("click", () => {
         const cur = NotesModalUI.getActiveItem();
@@ -11957,6 +12523,7 @@
         }
       });
       document.querySelectorAll("[data-bujo-insert]").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => e.preventDefault());
         btn.addEventListener("click", () => NotesModalUI.insertBujoText(btn.dataset.bujoInsert));
       });
 
@@ -11992,7 +12559,9 @@
         if (NotesModalUI.backdrop.classList.contains("open")) {
           if (e.key === "Escape") {
             const pop = document.getElementById("diaryMoodPopover");
+            const hlBar = document.getElementById("noteHlFloatBar");
             if (pop && !pop.hidden) NotesModalUI.closeMoodPopover();
+            else if (hlBar && !hlBar.hidden) NotesModalUI.hideHighlightFloat();
             else if (NotesModalUI.selectedPageStkUid) NotesModalUI.deselectPageSticker();
             else NotesModalUI.close();
           }

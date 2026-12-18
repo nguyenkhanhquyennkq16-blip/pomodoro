@@ -101,14 +101,22 @@
       margin: 0 auto;
     }
 
-    /* Thanh tiêu đề sổ tay (tối giản, gọn 1 hàng) */
+    /* Thanh tiêu đề sổ tay: cột trái chứa nút, cột phải là góc riêng của Bé Mây */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .topbar-nav-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
     }
 
     .topbar-left {
@@ -4235,40 +4243,164 @@
       line-height: 1.22;
     }
 
+
+    .avatar-item-card.tier-rare {
+      border-color: #DFCEE0;
+    }
+    .avatar-item-card.tier-legend {
+      border-color: #E3CE96;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FCF6E8 100%);
+    }
+    .avatar-item-card.tier-legend.equipped {
+      background: linear-gradient(180deg, #F6FAF3 0%, #EEF6EA 100%);
+      border-color: #B8D4B2;
+    }
+    .avatar-tier-pill {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .avatar-tier-pill.rare {
+      background: #F4EFFA;
+      border: 1px solid #DCD0EC;
+      color: #6B568A;
+    }
+    .avatar-tier-pill.legend {
+      background: #FBF2D8;
+      border: 1px solid #E2C982;
+      color: #7D5E1D;
+    }
+    .avatar-anim-wing {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: avatarWingFloat 4.2s ease-in-out infinite;
+    }
+    .avatar-anim-halo {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: stkFloat 3.8s ease-in-out infinite;
+    }
+    body.stickers-static .avatar-anim-wing,
+    body.stickers-static .avatar-anim-halo {
+      animation: none !important;
+    }
+    @keyframes avatarWingFloat {
+      0%, 100% { transform: scale(1, 1); }
+      50%      { transform: scale(1.035, 0.985); }
+    }
+    .avatar-count-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F4EFE6;
+      border: 1px solid #E4D9C7;
+      color: var(--ink-sub);
+    }
+
     .avatar-item-style {
       font-size: 0.68rem;
       color: var(--ink-muted);
       line-height: 1.15;
     }
 
-    /* Bé đồng hành nhỏ gọn ở góc dưới phải màn hình chính (có thể ẩn bất cứ lúc nào) */
+    /* =========================================================================
+       GÓC BÉ MÂY PHÍA TRÊN BÊN PHẢI + THẢM TRÒN MINI & CHUYỂN ĐỘNG POMODORO
+       ========================================================================= */
     .avatar-desk-widget {
-      position: fixed;
-      right: 16px;
-      bottom: 14px;
-      width: 112px;
+      position: relative;
+      flex-shrink: 0;
+      width: 162px;
+      min-height: 132px;
+      padding: 6px 8px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      z-index: 32;
-      pointer-events: auto;
+      justify-content: flex-end;
+      border-radius: 18px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1.5px dashed rgba(166, 146, 126, 0.38);
+      box-shadow: 0 4px 14px rgba(74, 53, 37, 0.055);
       user-select: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .avatar-desk-widget[hidden] {
       display: none;
     }
 
+    .avatar-desk-widget[data-pomo-state="focus"] {
+      background: rgba(243, 247, 241, 0.9);
+      border-color: rgba(132, 169, 126, 0.52);
+    }
+
+    .avatar-desk-widget[data-pomo-state="shortBreak"] {
+      background: rgba(250, 243, 244, 0.92);
+      border-color: rgba(207, 150, 156, 0.55);
+    }
+
+    .avatar-desk-widget[data-pomo-state="longBreak"] {
+      background: rgba(242, 245, 249, 0.92);
+      border-color: rgba(141, 164, 186, 0.55);
+    }
+
+    .avatar-desk-stage {
+      position: relative;
+      width: 138px;
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Thảm tròn pastel nhỏ dưới chân Bé Mây */
+    .avatar-desk-rug {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 114px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F4E9D8;
+      border: 1.5px solid #D9C6AE;
+      box-shadow: inset 0 0 0 3px rgba(255, 253, 249, 0.68);
+      pointer-events: none;
+      transition: background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+
+    .avatar-desk-widget[data-pomo-state="focus"] .avatar-desk-rug {
+      background: #E4EFE0;
+      border-color: #B6CFAF;
+      opacity: 0.45;
+    }
+
+    .avatar-desk-widget[data-pomo-state="shortBreak"] .avatar-desk-rug {
+      background: #F8E3E7;
+      border-color: #E3B8C0;
+    }
+
+    .avatar-desk-widget[data-pomo-state="longBreak"] .avatar-desk-rug {
+      background: #E2ECF5;
+      border-color: #B4C8DC;
+    }
+
     .avatar-desk-btn {
-      width: 106px;
-      height: 136px;
+      position: relative;
+      z-index: 2;
+      width: 116px;
+      height: 116px;
       border: none;
       background: transparent;
       padding: 0;
       display: grid;
       place-items: center;
-      filter: drop-shadow(0 4px 10px rgba(82, 59, 49, 0.14));
-      transition: transform 0.16s ease;
+      filter: drop-shadow(0 3px 6px rgba(74, 53, 37, 0.12));
+      transition: transform 0.18s ease;
     }
 
     .avatar-desk-btn:hover {
@@ -4281,26 +4413,62 @@
       overflow: visible;
     }
 
+    .avatar-desk-footer {
+      position: relative;
+      z-index: 3;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      max-width: 100%;
+    }
+
     .avatar-desk-name {
-      margin-top: -4px;
       padding: 1px 8px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(255, 253, 249, 0.96);
       border: 1px solid #E5DBCB;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      color: var(--ink-sub);
-      max-width: 106px;
+      color: var(--ink-main);
+      max-width: 84px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      box-shadow: 0 2px 6px rgba(82, 59, 49, 0.06);
+      box-shadow: 0 2px 5px rgba(74, 53, 37, 0.05);
+    }
+
+    .avatar-desk-status-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: #F3EDE2;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .avatar-desk-widget[data-pomo-state="focus"] .avatar-desk-status-tag {
+      background: #E2EFE0;
+      color: #486B43;
+    }
+
+    .avatar-desk-widget[data-pomo-state="shortBreak"] .avatar-desk-status-tag {
+      background: #F7E1E5;
+      color: #965761;
+    }
+
+    .avatar-desk-widget[data-pomo-state="longBreak"] .avatar-desk-status-tag {
+      background: #E1EAF3;
+      color: #4D6782;
     }
 
     .avatar-desk-hide {
       position: absolute;
-      top: 0;
-      right: 0;
+      top: 5px;
+      right: 5px;
+      z-index: 5;
       width: 20px;
       height: 20px;
       border-radius: 50%;
@@ -4315,7 +4483,8 @@
       transition: opacity 0.15s ease;
     }
 
-    .avatar-desk-widget:hover .avatar-desk-hide {
+    .avatar-desk-widget:hover .avatar-desk-hide,
+    .avatar-desk-widget:focus-within .avatar-desk-hide {
       opacity: 1;
     }
 
@@ -4325,15 +4494,181 @@
       border-color: #E2B0B0;
     }
 
-    @media (max-width: 620px) {
-      .avatar-desk-widget {
-        right: 8px;
-        bottom: 8px;
-        width: 86px;
+    /* Chống che khuất nút bấm khi thu nhỏ màn hình */
+    @media (max-width: 720px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
       }
-      .avatar-desk-btn {
-        width: 82px;
-        height: 106px;
+      .avatar-desk-widget {
+        align-self: flex-end;
+        width: 156px;
+        min-height: 122px;
+      }
+      .avatar-desk-hide {
+        opacity: 0.85;
+      }
+    }
+
+    /* Chớp mắt tự nhiên cho Bé Mây (cả trong tủ đồ lẫn góc màn hình) */
+    .bm-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: bmBlink 4.6s ease-in-out infinite;
+    }
+
+    /* 1. Trạng thái Chờ (Idle): Đứng nhún nhẹ nhàng */
+    .avatar-desk-widget[data-pomo-state="idle"] .avatar-anim-body {
+      animation: bmIdleBob 3.4s ease-in-out infinite;
+    }
+
+    /* 2. Trạng thái Tập trung (Focus): Ngồi bàn học, đầu gật gù, tay cầm bút ghi chép */
+    .avatar-desk-widget[data-pomo-state="focus"] .avatar-anim-body {
+      animation: none;
+    }
+    .avatar-desk-widget[data-pomo-state="focus"] .bm-head-group {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: bmStudyNod 3.2s ease-in-out infinite;
+    }
+    .avatar-desk-widget[data-pomo-state="focus"] .bm-arm-left,
+    .avatar-desk-widget[data-pomo-state="focus"] .bm-arm-right {
+      opacity: 0;
+    }
+    .bm-writing-hand {
+      transform-box: fill-box;
+      transform-origin: 20% 50%;
+      animation: bmWritePen 1.05s ease-in-out infinite;
+    }
+    .bm-float-fx {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: bmFloatFx 2.8s ease-in-out infinite;
+    }
+
+    /* 3. Trạng thái Nghỉ ngắn (Short Break): Đứng dậy nhảy múa theo nhịp, vung tay */
+    .avatar-desk-widget[data-pomo-state="shortBreak"] .avatar-anim-body {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: bmBreakDance 1.12s ease-in-out infinite;
+    }
+    .bm-arm-left {
+      transform-box: fill-box;
+      transform-origin: 85% 18%;
+    }
+    .bm-arm-right {
+      transform-box: fill-box;
+      transform-origin: 15% 18%;
+    }
+    .avatar-desk-widget[data-pomo-state="shortBreak"] .bm-arm-left {
+      animation: bmWaveLeft 1.12s ease-in-out infinite;
+    }
+    .avatar-desk-widget[data-pomo-state="shortBreak"] .bm-arm-right {
+      animation: bmWaveRight 1.12s ease-in-out infinite;
+    }
+
+    /* 4. Trạng thái Nghỉ dài (Long Break): Đung đưa thư giãn, uống trà sữa & chơi gấu bông */
+    .avatar-desk-widget[data-pomo-state="longBreak"] .avatar-anim-body {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: bmLongChill 2.8s ease-in-out infinite;
+    }
+    .bm-boba-cup {
+      transform-box: fill-box;
+      transform-origin: 50% 80%;
+      animation: bmSipTea 2.8s ease-in-out infinite;
+    }
+    .bm-teddy-prop {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: bmTeddyBounce 2.2s ease-in-out infinite;
+    }
+    .bm-note-1 {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: bmNoteDrift 2.4s ease-in-out infinite;
+    }
+    .bm-note-2 {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: bmNoteDrift 2.4s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes bmIdleBob {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50%      { transform: translateY(-2.5px) scale(1.01, 0.99); }
+    }
+    @keyframes bmBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95%           { transform: scaleY(0.08); }
+    }
+    @keyframes bmStudyNod {
+      0%, 100% { transform: rotate(0deg) translateY(0px); }
+      45%      { transform: rotate(3.2deg) translateY(1.8px); }
+      72%      { transform: rotate(-1.2deg) translateY(0.4px); }
+    }
+    @keyframes bmWritePen {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      25%      { transform: translate(2.6px, -1px) rotate(-6deg); }
+      50%      { transform: translate(4.6px, 0.8px) rotate(4deg); }
+      75%      { transform: translate(1.8px, -0.8px) rotate(-4deg); }
+    }
+    @keyframes bmBreakDance {
+      0%, 100% { transform: translateY(0px) rotate(-2.6deg) scale(1.02, 0.97); }
+      25%      { transform: translateY(-6.5px) rotate(0deg) scale(0.98, 1.03); }
+      50%      { transform: translateY(0px) rotate(2.6deg) scale(1.02, 0.97); }
+      75%      { transform: translateY(-6.5px) rotate(0deg) scale(0.98, 1.03); }
+    }
+    @keyframes bmWaveLeft {
+      0%, 100% { transform: rotate(-18deg); }
+      50%      { transform: rotate(24deg); }
+    }
+    @keyframes bmWaveRight {
+      0%, 100% { transform: rotate(18deg); }
+      50%      { transform: rotate(-24deg); }
+    }
+    @keyframes bmLongChill {
+      0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
+      50%      { transform: translateY(-3px) rotate(1.8deg); }
+    }
+    @keyframes bmSipTea {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      40%      { transform: translate(-5px, -8px) rotate(-12deg); }
+      60%      { transform: translate(-5px, -8px) rotate(-12deg); }
+    }
+    @keyframes bmTeddyBounce {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50%      { transform: translateY(-3.5px) rotate(3deg); }
+    }
+    @keyframes bmFloatFx {
+      0%, 100% { opacity: 0.72; transform: translateY(1px) scale(0.94); }
+      50%      { opacity: 1;    transform: translateY(-4px) scale(1.06); }
+    }
+    @keyframes bmNoteDrift {
+      0%   { opacity: 0.25; transform: translate(0px, 4px) scale(0.85) rotate(-6deg); }
+      50%  { opacity: 1;    transform: translate(2px, -6px) scale(1.06) rotate(6deg); }
+      100% { opacity: 0.25; transform: translate(4px, -11px) scale(0.9) rotate(-4deg); }
+    }
+
+    body.stickers-static .bm-eye-blink,
+    body.stickers-static .bm-head-group,
+    body.stickers-static .bm-writing-hand,
+    body.stickers-static .bm-float-fx,
+    body.stickers-static .bm-arm-left,
+    body.stickers-static .bm-arm-right,
+    body.stickers-static .bm-boba-cup,
+    body.stickers-static .bm-teddy-prop,
+    body.stickers-static .bm-note-1,
+    body.stickers-static .bm-note-2 {
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bm-eye-blink, .bm-head-group, .bm-writing-hand, .bm-float-fx,
+      .bm-arm-left, .bm-arm-right, .bm-boba-cup, .bm-teddy-prop,
+      .bm-note-1, .bm-note-2 {
+        animation: none !important;
       }
     }
 
@@ -4368,7 +4703,8 @@
        ========================================================================= -->
   <div class="app-shell">
     <header class="topbar">
-      <div class="topbar-left">
+      <div class="topbar-nav-col">
+        <div class="topbar-left">
         <button type="button" class="brand brand-btn" id="btnOpenSrs" title="Mở Spaced Repetition">
           <div class="brand-badge" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -4438,11 +4774,25 @@
         </button>
       </div>
 
-      <div class="topbar-actions" role="toolbar" aria-label="Thao tác nhanh">
-        <button class="btn-top-mini accent" id="btnManualAdd" title="Ghi thêm phiên học thủ công">+ Phiên</button>
-        <button class="btn-top-mini" id="btnExport" title="Xuất sao lưu (.json)">↓ Lưu</button>
-        <button class="btn-top-mini" id="btnImport" title="Nhập sao lưu (.json)">↑ Nhập</button>
-        <input type="file" id="importFileInput" accept="application/json" hidden />
+        <div class="topbar-actions" role="toolbar" aria-label="Thao tác nhanh">
+          <button class="btn-top-mini accent" id="btnManualAdd" title="Ghi thêm phiên học thủ công">+ Phiên</button>
+          <button class="btn-top-mini" id="btnExport" title="Xuất sao lưu (.json)">↓ Lưu</button>
+          <button class="btn-top-mini" id="btnImport" title="Nhập sao lưu (.json)">↑ Nhập</button>
+          <input type="file" id="importFileInput" accept="application/json" hidden />
+        </div>
+      </div>
+
+      <!-- Góc Bé Mây đặt ở vùng trống phía trên bên phải -->
+      <div class="avatar-desk-widget" id="avatarDeskWidget" data-pomo-state="idle" hidden>
+        <button type="button" class="avatar-desk-hide" id="btnHideAvatarDesk" title="Ẩn bé khỏi góc màn hình">✕</button>
+        <div class="avatar-desk-stage">
+          <div class="avatar-desk-rug" aria-hidden="true"></div>
+          <button type="button" class="avatar-desk-btn" id="btnAvatarDeskOpen" title="Bấm để mở Tủ Đồ thay trang phục"></button>
+        </div>
+        <div class="avatar-desk-footer">
+          <span class="avatar-desk-name" id="avatarDeskName">Bé Mây</span>
+          <span class="avatar-desk-status-tag" id="avatarDeskStatusTag">Chờ</span>
+        </div>
       </div>
     </header>
 
@@ -5104,7 +5454,10 @@
   <div class="modal-backdrop" id="avatarModal" aria-hidden="true">
     <div class="modal-card avatar-modal-card" role="dialog" aria-modal="true" aria-labelledby="avatarModalTitle">
       <div class="sticker-header-bar">
-        <span id="avatarModalTitle" style="font-size:1rem; font-weight:700;">Tủ Đồ Nhân Vật</span>
+        <div style="display:flex; align-items:center; gap:7px;">
+          <span id="avatarModalTitle" style="font-size:1rem; font-weight:700;">Tủ Đồ Nhân Vật</span>
+          <span class="avatar-count-pill" id="avatarOwnedCountPill">10/126</span>
+        </div>
         <div class="sticker-wallet-pills">
           <span class="wallet-chip money" id="avatarMoneyPill" title="Quỹ tiết kiệm học tập khả dụng">🪙 0đ</span>
           <button type="button" class="btn btn-sm" id="btnCloseAvatarModal" aria-label="Đóng" style="padding:3px 9px;">✕</button>
@@ -5147,6 +5500,7 @@
             <button type="button" class="avatar-cat-tab active" data-avatar-cat="outfit">Trang phục</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="hair">Tóc</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="hat">Nón</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="acc">Phụ kiện</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="eyes">Mắt</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="nose">Mũi</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="mouth">Miệng</button>
@@ -5159,13 +5513,6 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Bé đồng hành nhỏ gọn ở góc màn hình chính (tắt/bật tùy ý) -->
-  <div class="avatar-desk-widget" id="avatarDeskWidget" hidden>
-    <button type="button" class="avatar-desk-hide" id="btnHideAvatarDesk" title="Ẩn bé khỏi góc màn hình">✕</button>
-    <button type="button" class="avatar-desk-btn" id="btnAvatarDeskOpen" title="Bấm để mở Tủ Đồ thay trang phục"></button>
-    <span class="avatar-desk-name" id="avatarDeskName">Bé Mây</span>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -8122,12 +8469,16 @@
       },
 
       AVATAR_HAIR_COLORS: {
-        choco: { name: "Nâu sô-cô-la", main: "#6B4E40", dark: "#533A2E", hi: "#876758" },
-        ink:   { name: "Đen khói",     main: "#494346", dark: "#363134", hi: "#686064" },
-        honey: { name: "Nâu mật ong",  main: "#A97D56", dark: "#8C6340", hi: "#C49B74" },
-        milk:  { name: "Hồng trà sữa", main: "#C998A0", dark: "#AE7D86", hi: "#DFB5BC" },
-        mist:  { name: "Xanh khói",    main: "#7E93A8", dark: "#63778C", hi: "#9DB2C7" },
-        cream: { name: "Vàng kem bơ",  main: "#DFC38A", dark: "#C3A46B", hi: "#EFE0B4" }
+        choco:    { name: "Nâu sô-cô-la", main: "#6B4E40", dark: "#533A2E", hi: "#876758" },
+        ink:      { name: "Đen khói",     main: "#494346", dark: "#363134", hi: "#686064" },
+        honey:    { name: "Nâu mật ong",  main: "#A97D56", dark: "#8C6340", hi: "#C49B74" },
+        milk:     { name: "Hồng trà sữa", main: "#C998A0", dark: "#AE7D86", hi: "#DFB5BC" },
+        mist:     { name: "Xanh khói",    main: "#7E93A8", dark: "#63778C", hi: "#9DB2C7" },
+        cream:    { name: "Vàng kem bơ",  main: "#DFC38A", dark: "#C3A46B", hi: "#EFE0B4" },
+        lavender: { name: "Tím oải hương",main: "#B3A1CA", dark: "#9581B0", hi: "#CFC1E2" },
+        rosegold: { name: "Vàng hồng",    main: "#D4A396", dark: "#B68476", hi: "#E8BFB4" },
+        matcha:   { name: "Trà xanh khói",main: "#89A58D", dark: "#6D8A71", hi: "#A9C2AD" },
+        silver:   { name: "Trăng bạc",    main: "#CED5DF", dark: "#AEB7C4", hi: "#E9EEF5" }
       },
 
       AVATAR_CATALOG: {
@@ -8139,14 +8490,21 @@
             style: "Học sinh dịu",
             price: 0,
             svg: `
-              <path d="M84 150 L74 176 L86 180 L94 156 Z" fill="#F8F0E0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M136 150 L146 176 L134 180 L126 156 Z" fill="#F8F0E0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M84 186 H136 L146 220 C134 224, 86 224, 74 220 Z" fill="#C7D7C2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M96 188 L92 221 M110 188 V222 M124 188 L128 221" stroke="#8FA889" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M84 148 C94 142, 126 142, 136 148 L138 188 H82 Z" fill="#FAF2E3" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M98 145 L110 156 L122 145" fill="#FFFDF9" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M104 156 L110 160 L116 156 L114 164 L110 161 L106 164 Z" fill="#DFABB3" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
-              <path d="M88 182 H132" stroke="#DFD2BE" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+              <g class="bm-arm-left">
+                <path d="M86 149 C75 153, 68 166, 70 179 C71 185, 78 187, 85 183 C89 180, 91 169, 94 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M71 177 C75 180, 80 180, 85 178" stroke="#DFD2BE" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M134 149 C145 153, 152 166, 150 179 C149 185, 142 187, 135 183 C131 180, 129 169, 126 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M149 177 C145 180, 140 180, 135 178" stroke="#DFD2BE" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              </g>
+              <path d="M84 186 C96 184, 124 184, 136 186 C142 198, 147 211, 146 219 C137 224, 124 224, 110 224 C96 224, 83 224, 74 219 C73 211, 78 198, 84 186 Z" fill="#C7D7C2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M96 189 C94 201, 92 212, 91 222 M110 189 C110 201, 110 212, 110 223 M124 189 C126 201, 128 212, 129 222" stroke="#8FA889" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M84 148 C94 142, 126 142, 136 148 C140 160, 141 176, 139 188 C130 192, 90 192, 81 188 C79 176, 80 160, 84 148 Z" fill="#FAF2E3" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 148 C105 156, 94 156, 92 148 C96 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M110 148 C115 156, 126 156, 128 148 C124 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M103 155 C106 153, 109 155, 110 157 C111 155, 114 153, 117 155 C118 159, 114 162, 110 159 C106 162, 102 159, 103 155 Z" fill="#E3AAB4" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M86 182 C98 185, 122 185, 134 182" stroke="#DFD2BE" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8155,18 +8513,29 @@
             style: "Mặc nhà cozy",
             price: 120000,
             svg: `
-              <path d="M83 150 L72 178 L85 182 L94 158 Z" fill="#F6E6E9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M137 150 L148 178 L135 182 L126 158 Z" fill="#F6E6E9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M85 186 H108 V232 H84 Z" fill="#F2D7DC" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M112 186 H135 L136 232 H112 Z" fill="#F2D7DC" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M82 148 C94 143, 126 143, 138 148 L140 190 H80 Z" fill="#F8E7EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M97 145 C101 153, 108 153, 110 150 C112 153, 119 153, 123 145" fill="#FFFDF9" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
-              <circle cx="110" cy="161" r="2" fill="#CFA1AA"/>
-              <circle cx="110" cy="171" r="2" fill="#CFA1AA"/>
-              <circle cx="110" cy="181" r="2" fill="#CFA1AA"/>
-              <circle cx="122" cy="171" r="5" fill="#E8C4A0" stroke="#523B31" stroke-width="1.3"/>
-              <circle cx="119" cy="166" r="1.8" fill="#E8C4A0" stroke="#523B31" stroke-width="1.1"/>
-              <circle cx="125" cy="166" r="1.8" fill="#E8C4A0" stroke="#523B31" stroke-width="1.1"/>
+              <g class="bm-arm-left">
+                <path d="M85 149 C74 154, 67 167, 69 180 C70 185, 77 187, 84 184 C89 181, 91 169, 94 158 Z" fill="#F8E6EA" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M70 177 C75 180, 80 180, 85 178" stroke="#E5C2CA" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M135 149 C146 154, 153 167, 151 180 C150 185, 143 187, 136 184 C131 181, 129 169, 126 158 Z" fill="#F8E6EA" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M150 177 C145 180, 140 180, 135 178" stroke="#E5C2CA" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </g>
+              <path d="M85 186 C82 201, 79 218, 82 229 C85 234, 94 235, 103 233 C108 232, 108 225, 108 214 C108 202, 108 193, 108 186 Z" fill="#F3D9DF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M112 186 C112 193, 112 202, 112 214 C112 225, 112 232, 117 233 C126 235, 135 234, 138 229 C141 218, 138 201, 135 186 Z" fill="#F3D9DF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84 226 C91 229, 98 229, 105 227 M115 227 C122 229, 129 229, 136 226" stroke="#E3BCC5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M83 148 C94 142, 126 142, 137 148 C142 161, 144 177, 142 189 C140 194, 126 196, 110 195 C94 196, 80 194, 78 189 C76 177, 78 161, 83 148 Z" fill="#FAE8EC" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 148 C105 157, 94 157, 92 148 C96 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M110 148 C115 157, 126 157, 128 148 C124 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="110" cy="162" r="2.2" fill="#D9A3AE"/>
+              <circle cx="110" cy="172" r="2.2" fill="#D9A3AE"/>
+              <circle cx="110" cy="182" r="2.2" fill="#D9A3AE"/>
+              <circle cx="119.5" cy="166.5" r="2.2" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
+              <circle cx="127.5" cy="166.5" r="2.2" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
+              <ellipse cx="123.5" cy="172" rx="6" ry="5.2" fill="#EBC8A4" stroke="#4A3525" stroke-width="1.35"/>
+              <circle cx="121.6" cy="171.6" r="0.85" fill="#4A3525"/>
+              <circle cx="125.4" cy="171.6" r="0.85" fill="#4A3525"/>
+              <path d="M122.4 173.8 Q123.5 174.9 124.6 173.8" stroke="#4A3525" stroke-width="1" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8295,6 +8664,238 @@
               <circle cx="122" cy="215" r="4.2" fill="#F0B5C0"/><circle cx="122" cy="215" r="1.5" fill="#FFFDF9"/>
               <circle cx="101" cy="224" r="3" fill="#F0B5C0"/>
             `
+          },
+          {
+            id: "out-french-trench",
+            name: "Măng Tô Cổ Điển Paris",
+            style: "Thanh lịch",
+            price: 540000,
+            back: `
+              <path d="M80 182 H140 L149 232 C136 236, 84 236, 71 232 Z" fill="#C9B093" stroke="#523B31" stroke-width="2"/>
+            `,
+            svg: `
+              <path d="M83 150 L71 182 L84 186 L94 157 Z" fill="#E3CEB4" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M137 150 L149 182 L136 186 L126 157 Z" fill="#E3CEB4" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M83 148 C94 143, 126 143, 137 148 L148 231 C134 236, 86 236, 72 231 Z" fill="#E8D6BE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M97 146 L110 166 L123 146" fill="#FAF2E4" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M88 148 L103 164 L96 171 L84 156 Z" fill="#DEC7AA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M132 148 L117 164 L124 171 L136 156 Z" fill="#DEC7AA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <rect x="83" y="182" width="54" height="7" rx="3" fill="#C29F7C" stroke="#523B31" stroke-width="1.7"/>
+              <rect x="105" y="180.5" width="10" height="10" rx="2" fill="#E6C98B" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M106 190 L98 205 M114 190 L122 204" stroke="#C29F7C" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="99" cy="173" r="2.2" fill="#7D5E46"/>
+              <circle cx="121" cy="173" r="2.2" fill="#7D5E46"/>
+              <circle cx="99" cy="198" r="2.2" fill="#7D5E46"/>
+              <circle cx="121" cy="198" r="2.2" fill="#7D5E46"/>
+              <path d="M97 145 C103 152, 117 152, 123 145 L121 154 C115 157, 105 157, 99 154 Z" fill="#DFABB3" stroke="#523B31" stroke-width="1.5"/>
+            `
+          },
+          {
+            id: "out-pastel-lolita",
+            name: "Váy Lolita Dâu Kem",
+            style: "Ngọt ngào ren tầng",
+            tier: "rare",
+            price: 720000,
+            back: `
+              <path d="M72 222 Q82 233 92 224 Q101 234 110 225 Q119 234 128 224 Q138 233 148 222 L144 192 H76 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2"/>
+            `,
+            svg: `
+              <circle cx="81" cy="159" r="11.5" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <circle cx="139" cy="159" r="11.5" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M74 166 Q81 171 88 166 M132 166 Q139 171 146 166" stroke="#E5A2AE" stroke-width="2" fill="none"/>
+              <path d="M87 180 H133 L154 221 C140 228, 80 228, 66 221 Z" fill="#F7CFD8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M71 217 Q81 224 91 218 Q100 224 110 218 Q120 224 129 218 Q139 224 149 217" stroke="#FFFDF9" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M90 183 H130 L141 207 C129 212, 91 212, 79 207 Z" fill="#FBE5EA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M86 148 C96 143, 124 143, 134 148 L133 182 H87 Z" fill="#F7CFD8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="98" y="150" width="24" height="31" rx="5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M101 157 L119 163 M119 157 L101 163 M101 167 L119 173 M119 167 L101 173" stroke="#E39CA7" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M99 181 L110 186 L121 181 L118 193 L110 188 L102 193 Z" fill="#E39CA7" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="88" cy="212" r="3" fill="#E48D9A"/><circle cx="110" cy="214" r="3" fill="#E48D9A"/><circle cx="132" cy="212" r="3" fill="#E48D9A"/>
+            `
+          },
+          {
+            id: "out-aodai-lotus",
+            name: "Áo Dài Lụa Hoa Sen",
+            style: "Truyền thống thanh tao",
+            tier: "rare",
+            price: 920000,
+            back: `
+              <path d="M84 185 H136 L143 242 C131 246, 89 246, 77 242 Z" fill="#F4DCE1" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+            `,
+            svg: `
+              <path d="M84 150 L72 183 L84 186 L93 157 Z" fill="#FBEAED" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M136 150 L148 183 L136 186 L127 157 Z" fill="#FBEAED" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M85 190 H108 V244 H83 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M112 190 H135 L137 244 H112 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M85 148 C96 142, 124 142, 135 148 L134 186 L140 237 C128 242, 92 242, 80 237 L86 186 Z" fill="#FBE8EC" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="100" y="139" width="20" height="8" rx="3.5" fill="#F6D5DC" stroke="#523B31" stroke-width="1.7"/>
+              <path d="M118 145 Q131 153 133 176" stroke="#E0A1AE" stroke-width="1.5" stroke-dasharray="2.2 2.4" fill="none"/>
+              <path d="M110 198 C104 205, 105 215, 110 218 C115 215, 116 205, 110 198 Z" fill="#ECA8B6" stroke="#C57D8C" stroke-width="1.1"/>
+              <path d="M110 217 C101 215, 97 208, 102 204 C106 206, 109 211, 110 217 Z" fill="#F2BCC7" stroke="#C57D8C" stroke-width="1"/>
+              <path d="M110 217 C119 215, 123 208, 118 204 C114 206, 111 211, 110 217 Z" fill="#F2BCC7" stroke="#C57D8C" stroke-width="1"/>
+              <path d="M110 218 V231 M110 225 C103 223, 99 226, 98 230 M110 227 C117 225, 121 228, 122 232" stroke="#8FB387" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="104" cy="147" r="1.6" fill="#FFFDF9"/><circle cx="110" cy="148.5" r="1.6" fill="#FFFDF9"/><circle cx="116" cy="147" r="1.6" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "out-ballet-swan",
+            name: "Váy Múa Ba-Lê Thiên Nga",
+            style: "Tutu bồng bềnh",
+            tier: "rare",
+            price: 1180000,
+            back: `
+              <ellipse cx="110" cy="200" rx="54" ry="18" fill="#F3EFF8" stroke="#523B31" stroke-width="2"/>
+            `,
+            svg: `
+              <path d="M88 153 C82 146, 75 151, 79 160 C84 162, 88 159, 88 153 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.7"/>
+              <path d="M132 153 C138 146, 145 151, 141 160 C136 162, 132 159, 132 153 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.7"/>
+              <path d="M89 150 C98 146, 122 146, 131 150 L129 183 H91 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M98 153 L122 179 M122 153 L98 179" stroke="#E5C9D1" stroke-width="1.4" opacity="0.8"/>
+              <path d="M62 198 C72 183, 148 183, 158 198 C154 214, 138 220, 110 220 C82 220, 66 214, 62 198 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M70 194 C80 205, 96 208, 110 208 C124 208, 140 205, 150 194" stroke="#E6D9EA" stroke-width="1.9" fill="none"/>
+              <path d="M67 204 Q78 214 89 208 Q100 216 110 209 Q120 216 131 208 Q142 214 153 204" stroke="#DCCEE4" stroke-width="1.7" fill="none"/>
+              <path d="M93 182 C102 186, 118 186, 127 182" stroke="#E8C988" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="110" cy="184" r="3.4" fill="#F4D78B" stroke="#523B31" stroke-width="1.3"/>
+              <path d="M97 151 Q110 156 123 151" stroke="#DFC484" stroke-width="1.6" stroke-dasharray="2 2.2" fill="none"/>
+            `
+          },
+          {
+            id: "out-witch-pastel",
+            name: "Áo Choàng Phù Thủy Nhỏ",
+            style: "Ma pháp ánh sao",
+            tier: "rare",
+            price: 1420000,
+            back: `
+              <path d="M76 148 L56 226 C74 234, 146 234, 164 226 L144 148 Z" fill="#8C7CA3" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M62 220 C82 227, 138 227, 158 220" stroke="#F4DC94" stroke-width="1.8" stroke-dasharray="4 3"/>
+            `,
+            svg: `
+              <path d="M84 184 H136 L149 224 C134 230, 86 230, 71 224 Z" fill="#A999C2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M84 148 C95 143, 125 143, 136 148 L137 185 H83 Z" fill="#C7BADB" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M77 148 C90 158, 102 161, 110 158 C118 161, 130 158, 143 148 L149 175 C137 181, 122 178, 110 172 C98 178, 83 181, 71 175 Z" fill="#9E8EB8" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="110" cy="158" r="5" fill="#F5DE98" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M111 155 C108 156, 108 160, 111 161 C109 161, 107.5 159.5, 107.5 158 C107.5 156.5, 109 155, 111 155 Z" fill="#FFFDF9"/>
+              <path d="M91 206 L93 210 L97 210.5 L94 213 L94.8 217 L91 215 L87.2 217 L88 213 L85 210.5 L89 210 Z" fill="#F7E3A0"/>
+              <path d="M128 202 L130 206 L134 206.5 L131 209 L131.8 213 L128 211 L124.2 213 L125 209 L122 206.5 L126 206 Z" fill="#F7E3A0"/>
+              <circle cx="110" cy="214" r="2.2" fill="#F7E3A0"/>
+            `
+          },
+          {
+            id: "out-hanfu-cloud",
+            name: "Cổ Trang Tiên Tử Mây Khói",
+            style: "Lụa bay thướt tha",
+            tier: "legend",
+            price: 1750000,
+            back: `
+              <path d="M74 146 C46 134, 34 164, 46 196 C55 218, 50 238, 42 252" stroke="#D2E6DC" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M74 146 C46 134, 34 164, 46 196 C55 218, 50 238, 42 252" stroke="#89AD9C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M146 146 C174 134, 186 164, 174 196 C165 218, 170 238, 178 252" stroke="#D2E6DC" stroke-width="9" stroke-linecap="round" fill="none"/>
+              <path d="M146 146 C174 134, 186 164, 174 196 C165 218, 170 238, 178 252" stroke="#89AD9C" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M76 154 L54 205 L78 214 L92 168 Z" fill="#E3F1EA" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M144 154 L166 205 L142 214 L128 168 Z" fill="#E3F1EA" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+            `,
+            svg: `
+              <path d="M85 148 C96 143, 124 143, 135 148 L136 178 L153 240 C136 247, 84 247, 67 240 L84 178 Z" fill="#EEF7F2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M71 226 C92 233, 128 233, 149 226 L153 240 C136 247, 84 247, 67 240 Z" fill="#B6D4C5" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M94 146 L116 170 M126 146 L108 164" stroke="#82A997" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="83" y="170" width="54" height="11" rx="3.5" fill="#9BC0AE" stroke="#523B31" stroke-width="1.8"/>
+              <path d="M104 181 L99 235 M116 181 L121 235" stroke="#DFB968" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="110" cy="175.5" r="4.5" fill="#E6F5EC" stroke="#523B31" stroke-width="1.5"/>
+              <circle cx="110" cy="175.5" r="1.8" fill="#DFB968"/>
+              <path d="M110 180 V198" stroke="#E5A2AE" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84 205 Q92 200 98 205 M122 212 Q130 207 136 212" stroke="#9BC0AE" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "out-mermaid-pearl",
+            name: "Đầm Nàng Tiên Cá Ngọc Trai",
+            style: "Lấp lánh sóng biển",
+            tier: "legend",
+            price: 2100000,
+            back: `
+              <path d="M74 224 C60 232, 62 246, 78 248 C92 250, 104 246, 110 242 C116 246, 128 250, 142 248 C158 246, 160 232, 146 224 Z" fill="#D4ECF2" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+            `,
+            svg: `
+              <path d="M89 156 C96 149, 105 152, 110 158 C115 152, 124 149, 131 156 L130 184 H90 Z" fill="#F5D6DF" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M90 182 H130 L139 224 C146 232, 152 238, 144 244 C132 249, 88 249, 76 244 C68 238, 74 232, 81 224 Z" fill="#BBE0EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M86 196 Q94 203 102 196 Q110 203 118 196 Q126 203 134 196" stroke="#FFFDF9" stroke-width="1.5" fill="none" opacity="0.85"/>
+              <path d="M84 210 Q93 217 102 210 Q110 217 118 210 Q127 217 136 210" stroke="#FFFDF9" stroke-width="1.5" fill="none" opacity="0.85"/>
+              <path d="M76 232 Q88 224 98 234 Q110 225 122 234 Q132 224 144 232" stroke="#E5F6FA" stroke-width="2.2" fill="none"/>
+              <path d="M91 182 Q110 191 129 182" stroke="#FFFDF9" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>
+              <circle cx="110" cy="184" r="4" fill="#FFFDF9" stroke="#8BB8C9" stroke-width="1.5"/>
+              <path d="M93 152 Q110 144 127 152" stroke="#FFFDF9" stroke-width="2.2" stroke-dasharray="1 4.5" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "out-starlight-gown",
+            name: "Đầm Dạ Hội Ngân Hà",
+            style: "Vũ hội ánh trăng",
+            tier: "legend",
+            price: 2550000,
+            back: `
+              <path d="M74 158 C56 186, 52 224, 62 244 C82 254, 138 254, 158 244 C168 224, 164 186, 146 158 Z" fill="#C7D3EB" opacity="0.72" stroke="#6B7FA6" stroke-width="1.8"/>
+            `,
+            svg: `
+              <ellipse cx="80" cy="161" rx="10" ry="12" transform="rotate(18 80 161)" fill="#D9DDF2" stroke="#523B31" stroke-width="1.9"/>
+              <ellipse cx="140" cy="161" rx="10" ry="12" transform="rotate(-18 140 161)" fill="#D9DDF2" stroke="#523B31" stroke-width="1.9"/>
+              <path d="M88 152 C98 146, 122 146, 132 152 L131 181 L156 234 C138 244, 82 244, 64 234 L89 181 Z" fill="#9BB0D4" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M73 214 C92 224, 128 224, 147 214 L156 234 C138 244, 82 244, 64 234 Z" fill="#B5C5E4" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M89 181 C100 187, 120 187, 131 181" stroke="#F6E098" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M110 175 L112.5 180 L118 180.7 L114 184.5 L115 190 L110 187.2 L105 190 L106 184.5 L102 180.7 L107.5 180 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+              <path class="stk-twinkle t1" d="M87 204 L88.5 207.5 L92 208 L89.5 210.5 L90 214 L87 212 L84 214 L84.5 210.5 L82 208 L85.5 207.5 Z" fill="#FBE8A6"/>
+              <path class="stk-twinkle t2" d="M132 200 L133.5 203.5 L137 204 L134.5 206.5 L135 210 L132 208 L129 210 L129.5 206.5 L127 204 L130.5 203.5 Z" fill="#FBE8A6"/>
+              <circle cx="101" cy="224" r="2" fill="#FFFDF9"/><circle cx="121" cy="222" r="2.2" fill="#FBE8A6"/><circle cx="110" cy="231" r="1.8" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "out-sakura-kimono",
+            name: "Furisode Hoa Anh Đào Vàng",
+            style: "Lễ phục gấm thêu",
+            tier: "legend",
+            price: 2850000,
+            back: `
+              <path d="M82 152 L55 218 L83 224 L94 166 Z" fill="#F7D5DF" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M138 152 L165 218 L137 224 L126 166 Z" fill="#F7D5DF" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M74 172 C62 162, 58 182, 74 188 M146 172 C158 162, 162 182, 146 188" fill="#F5DE9A" stroke="#523B31" stroke-width="1.9"/>
+            `,
+            svg: `
+              <path d="M84 148 C96 143, 124 143, 136 148 L142 241 C129 246, 91 246, 78 241 Z" fill="#FAE4EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M80 218 C98 224, 122 224, 140 218 L142 241 C129 246, 91 246, 78 241 Z" fill="#F2C3CF" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M94 146 L116 172 M126 146 L108 164" stroke="#DFB95E" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M95 146 L115 170 M125 146 L109 163" stroke="#523B31" stroke-width="1.4" stroke-linecap="round"/>
+              <rect x="82" y="172" width="56" height="18" rx="3.5" fill="#F5DC94" stroke="#523B31" stroke-width="2"/>
+              <line x1="83" y1="181" x2="137" y2="181" stroke="#DF9CA8" stroke-width="3"/>
+              <circle cx="110" cy="181" r="4" fill="#FFFDF9" stroke="#523B31" stroke-width="1.4"/>
+              <path d="M110 185 L106 198 M110 185 L114 198" stroke="#DFB95E" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="94" cy="206" r="4.5" fill="#F0B5C0"/><circle cx="94" cy="206" r="1.6" fill="#FBE8A6"/>
+              <circle cx="124" cy="212" r="4.8" fill="#FFFDF9"/><circle cx="124" cy="212" r="1.7" fill="#E39CA7"/>
+              <circle cx="104" cy="230" r="4.2" fill="#FFFDF9"/><circle cx="104" cy="230" r="1.5" fill="#FBE8A6"/>
+              <circle cx="127" cy="232" r="3.6" fill="#F5DE9A"/>
+            `
+          },
+          {
+            id: "out-royal-empress",
+            name: "Lễ Phục Công Chúa Hoàng Gia",
+            style: "Hoàng gia cổ tích",
+            tier: "legend",
+            price: 3200000,
+            back: `
+              <path d="M78 148 L48 238 C70 250, 150 250, 172 238 L142 148 Z" fill="#F5DFE4" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M55 232 C78 242, 142 242, 165 232" stroke="#E2C374" stroke-width="2.2" stroke-dasharray="4 3"/>
+            `,
+            svg: `
+              <circle cx="79" cy="160" r="12" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1"/>
+              <circle cx="141" cy="160" r="12" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M87 150 C97 144, 123 144, 133 150 L132 180 L160 236 C140 247, 80 247, 60 236 L88 180 Z" fill="#FCF6E8" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M88 180 L68 228 C82 224, 96 220, 110 206 C124 220, 138 224, 152 228 L132 180 Z" fill="#F6D0DA" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M64 233 Q76 241 88 234 Q99 242 110 235 Q121 242 132 234 Q144 241 156 233" stroke="#E3C476" stroke-width="2.2" fill="none"/>
+              <path d="M97 152 L110 176 L123 152" fill="#FFFDF9" stroke="#DFC070" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M92 179 C102 185, 118 185, 128 179" stroke="#E2C170" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M100 181 L110 186 L120 181 L118 193 L110 188 L102 193 Z" fill="#E6A1AE" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="110" cy="184" r="3.4" fill="#FBE8A6" stroke="#523B31" stroke-width="1.2"/>
+              <circle cx="88" cy="214" r="2.2" fill="#FFFDF9"/><circle cx="132" cy="214" r="2.2" fill="#FFFDF9"/>
+              <circle cx="110" cy="228" r="2.6" fill="#E6C674"/>
+            `
           }
         ],
 
@@ -8306,13 +8907,14 @@
             style: "Tự nhiên",
             price: 0,
             back: `
-              <path d="M64 84 C61 118, 69 138, 84 142 H136 C151 138, 159 118, 156 84 C155 46, 136 30, 110 30 C84 30, 65 46, 64 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M58 88 C54 122, 63 144, 83 147 C96 149, 124 149, 137 147 C157 144, 166 122, 162 88 C160 44, 139 26, 110 26 C81 26, 60 44, 58 88 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C148 70, 142 64, 136 62 C136 74, 128 80, 122 81 C122 72, 118 66, 112 65 C110 75, 103 80, 96 81 C95 72, 91 66, 85 63 C79 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M70 78 C66 98, 69 122, 78 134 C81 122, 81 106, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M150 78 C154 98, 151 122, 142 134 C139 122, 139 106, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M88 49 Q110 43 132 49" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+              <path d="M62 86 C62 46, 83 28, 110 28 C137 28, 158 46, 158 86 C153 74, 147 67, 139 65 C139 77, 132 84, 125 85 C124 75, 119 69, 113 67 C111 78, 104 84, 96 85 C94 75, 89 69, 82 66 C75 69, 68 76, 62 86 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M63 80 C58 104, 62 128, 74 140 C80 128, 78 109, 75 91 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M157 80 C162 104, 158 128, 146 140 C140 128, 142 109, 145 91 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M107 28 C105 22, 111 19, 114 25" stroke="#4A3525" stroke-width="2" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8321,13 +8923,13 @@
             style: "Nữ tính",
             price: 90000,
             back: `
-              <path d="M65 82 C60 128, 62 174, 72 204 C88 212, 132 212, 148 204 C158 174, 160 128, 155 82 C153 45, 136 30, 110 30 C84 30, 67 45, 65 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M59 86 C52 132, 55 178, 68 206 C86 215, 134 215, 152 206 C165 178, 168 132, 161 86 C158 44, 139 26, 110 26 C81 26, 62 44, 59 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C146 70, 138 64, 128 62 C126 73, 119 79, 112 80 C107 71, 103 65, 96 63 C93 73, 86 79, 78 80 C74 75, 71 78, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C66 106, 68 136, 76 154 C81 138, 80 112, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M151 78 C154 106, 152 136, 144 154 C139 138, 140 112, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M88 48 Q110 42 132 48" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+              <path d="M62 86 C62 46, 83 28, 110 28 C137 28, 158 46, 158 86 C151 73, 142 66, 131 64 C129 76, 121 83, 113 84 C108 74, 102 68, 95 66 C92 76, 84 83, 75 84 C70 78, 66 80, 62 86 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M63 80 C59 112, 63 144, 73 160 C79 144, 78 116, 76 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M157 80 C161 112, 157 144, 147 160 C141 144, 142 116, 144 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.72" fill="none"/>
             `
           },
           {
@@ -8420,6 +9022,153 @@
               <path d="M110 35 C120 24, 130 28, 127 36 C124 42, 116 41, 110 37 Z" fill="#F2C2CB" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
               <circle cx="110" cy="36" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.5"/>
             `
+          },
+          {
+            id: "hair-hime-cut",
+            name: "Tóc Hime Tiểu Thư",
+            style: "Cổ điển Nhật",
+            price: 340000,
+            back: `
+              <path d="M62 82 C57 132, 58 186, 68 226 C86 234, 134 234, 152 226 C162 186, 163 132, 158 82 C156 44, 137 29, 110 29 C83 29, 64 44, 62 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 80 C68 48, 86 33, 110 33 C134 33, 152 48, 152 80 L143 79 V74 H77 V79 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M68 76 H82 V126 H69 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M138 76 H152 V126 H139 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+            `
+          },
+          {
+            id: "hair-curly-twintails",
+            name: "Hai Chùm Xoăn Bồng",
+            style: "Ngọt ngào búp bê",
+            price: 480000,
+            back: `
+              <path d="M67 56 C44 64, 34 94, 42 126 C35 150, 44 178, 60 192 C70 180, 68 156, 64 134 C72 114, 72 86, 72 64 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M153 56 C176 64, 186 94, 178 126 C185 150, 176 178, 160 192 C150 180, 152 156, 156 134 C148 114, 148 86, 148 64 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 114, 142 132, 110 132 C78 132, 67 114, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 71, 136 63, 126 62 C123 73, 117 79, 110 80 C103 79, 97 73, 94 62 C84 63, 75 71, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M70 79 C66 99, 69 118, 76 128 C80 116, 80 100, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M150 79 C154 99, 151 118, 144 128 C140 116, 140 100, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M66 56 L55 49 L57 62 Z M66 56 L74 47 L73 61 Z" fill="#F4CAD2" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M154 56 L165 49 L163 62 Z M154 56 L146 47 L147 61 Z" fill="#F4CAD2" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="66" cy="56" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="154" cy="56" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+            `
+          },
+          {
+            id: "hair-crown-braid",
+            name: "Tóc Tết Vương Miện",
+            style: "Nàng thơ dịu dàng",
+            tier: "rare",
+            price: 660000,
+            back: `
+              <path d="M63 82 C55 112, 60 144, 58 176 C60 198, 70 212, 82 216 H138 C150 212, 160 198, 162 176 C160 144, 165 112, 157 82 C155 44, 136 29, 110 29 C84 29, 65 44, 63 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 70, 136 63, 125 62 C121 73, 115 79, 108 80 C103 71, 98 65, 92 63 C87 72, 81 78, 74 79 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <ellipse cx="83" cy="48" rx="8" ry="5" transform="rotate(-24 83 48)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
+              <ellipse cx="96" cy="42" rx="8.5" ry="5" transform="rotate(-10 96 42)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
+              <ellipse cx="110" cy="40" rx="8.5" ry="5" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
+              <ellipse cx="124" cy="42" rx="8.5" ry="5" transform="rotate(10 124 42)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
+              <ellipse cx="137" cy="48" rx="8" ry="5" transform="rotate(24 137 48)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
+              <circle cx="96" cy="42" r="2.2" fill="#FFFDF9"/>
+              <circle cx="124" cy="42" r="2.2" fill="#FFFDF9"/>
+              <path d="M69 78 C64 106, 68 134, 76 150 C81 136, 80 112, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M151 78 C156 106, 152 134, 144 150 C139 136, 140 112, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+            `
+          },
+          {
+            id: "hair-butterfly-updo",
+            name: "Tóc Búi Cổ Trang Dải Lụa",
+            style: "Tiên tử cổ phong",
+            tier: "rare",
+            price: 880000,
+            back: `
+              <path d="M67 48 C46 34, 42 64, 64 72" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3"/>
+              <path d="M153 48 C174 34, 178 64, 156 72" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3"/>
+              <path d="M64 84 C56 130, 58 182, 70 222 C88 230, 132 230, 150 222 C162 182, 164 130, 156 84 C154 45, 136 30, 110 30 C84 30, 66 45, 64 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M62 66 C50 96, 48 130, 54 162" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M158 66 C170 96, 172 130, 166 162" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            `,
+            front: `
+              <circle cx="82" cy="36" r="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.2"/>
+              <circle cx="138" cy="36" r="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.2"/>
+              <path d="M68 82 C68 49, 86 34, 110 34 C134 34, 152 49, 152 82 C145 70, 136 63, 125 61 C123 72, 116 78, 110 79 C104 78, 97 72, 95 61 C84 63, 75 70, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C65 106, 68 138, 76 154 C80 138, 80 112, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M151 78 C155 106, 152 138, 144 154 C140 138, 140 112, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <circle cx="82" cy="36" r="4" fill="#FBE6A0" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="138" cy="36" r="4" fill="#FBE6A0" stroke="#523B31" stroke-width="1.3"/>
+            `
+          },
+          {
+            id: "hair-mermaid-waves",
+            name: "Tóc Sóng Dài Tiên Cá",
+            style: "Bồng bềnh đính ngọc",
+            tier: "legend",
+            price: 1080000,
+            back: `
+              <path d="M62 80 C48 106, 58 130, 48 158 C40 184, 52 214, 62 238 C82 248, 138 248, 158 238 C168 214, 180 184, 172 158 C162 130, 172 106, 158 80 C156 43, 137 28, 110 28 C83 28, 64 43, 62 80 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="56" cy="148" r="3" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="164" cy="164" r="3.2" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="62" cy="204" r="2.8" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="158" cy="212" r="2.6" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+            `,
+            front: `
+              <path d="M68 83 C68 49, 86 33, 110 33 C134 33, 152 49, 152 83 C144 70, 135 62, 123 61 C120 72, 115 78, 110 79 C105 78, 100 72, 97 61 C85 62, 76 70, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C58 112, 66 144, 62 174 C72 162, 77 136, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M151 78 C162 112, 154 144, 158 174 C148 162, 143 136, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M86 46 Q110 40 134 46" stroke="__H_HI__" stroke-width="2.8" stroke-linecap="round" opacity="0.72"/>
+              <circle cx="72" cy="126" r="2.5" fill="#FFFDF9"/><circle cx="148" cy="134" r="2.5" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "hair-rapunzel-braid",
+            name: "Bím Tóc Hoa Cổ Tích",
+            style: "Tết hoa dài dịu dàng",
+            tier: "legend",
+            price: 1220000,
+            back: `
+              <path d="M65 84 C65 48, 85 30, 110 30 C135 30, 155 48, 155 84 C155 118, 142 138, 110 138 C78 138, 65 118, 65 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <ellipse cx="149" cy="136" rx="11" ry="12" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="154" cy="155" rx="11" ry="12" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="157" cy="174" rx="10.5" ry="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="158" cy="193" rx="9.5" ry="11" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="156" cy="211" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M148 220 L155 239 L163 220 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
+              <circle cx="151" cy="146" r="4.5" fill="#F8D7DE" stroke="#523B31" stroke-width="1.3"/><circle cx="151" cy="146" r="1.6" fill="#FBE8A6"/>
+              <circle cx="158" cy="176" r="4.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/><circle cx="158" cy="176" r="1.6" fill="#FBE8A6"/>
+              <circle cx="156" cy="204" r="4.2" fill="#D5E4F2" stroke="#523B31" stroke-width="1.3"/><circle cx="156" cy="204" r="1.5" fill="#FFFDF9"/>
+              <circle cx="155" cy="221" r="3.8" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+            `,
+            front: `
+              <path d="M68 82 C68 49, 86 33, 110 33 C134 33, 152 49, 152 82 C145 70, 134 62, 116 60 C112 70, 106 77, 98 79 C95 69, 91 64, 85 62 C78 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C65 104, 68 128, 76 144 C81 130, 80 108, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.68"/>
+            `
+          },
+          {
+            id: "hair-celestial-flow",
+            name: "Tóc Tiên Nữ Ngân Hà",
+            style: "Bay bổng đính sao vàng",
+            tier: "legend",
+            price: 1350000,
+            back: `
+              <path d="M60 80 C44 114, 42 158, 52 204 C56 226, 68 242, 82 246 C96 249, 124 249, 138 246 C152 242, 164 226, 168 204 C178 158, 176 114, 160 80 C156 42, 137 26, 110 26 C83 26, 64 42, 60 80 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M56 140 C62 172, 68 206, 78 238 M164 140 C158 172, 152 206, 142 238" stroke="__H_HI__" stroke-width="2.2" opacity="0.45" fill="none"/>
+              <path class="stk-twinkle t1" d="M55 170 L57 174 L61 174.5 L58 177 L58.8 181 L55 179 L51.2 181 L52 177 L49 174.5 L53 174 Z" fill="#FBE8A6"/>
+              <path class="stk-twinkle t2" d="M165 186 L167 190 L171 190.5 L168 193 L168.8 197 L165 195 L161.2 197 L162 193 L159 190.5 L163 190 Z" fill="#FBE8A6"/>
+            `,
+            front: `
+              <path d="M68 83 C68 48, 86 32, 110 32 C134 32, 152 48, 152 83 C145 70, 136 62, 125 60 C122 72, 116 79, 110 80 C104 79, 98 72, 95 60 C84 62, 75 70, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C58 114, 60 154, 68 186 C77 168, 79 136, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M151 78 C162 114, 160 154, 152 186 C143 168, 141 136, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M84 46 Q110 38 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.78"/>
+              <path d="M80 58 L82 62 L86 62.5 L83 65 L83.8 69 L80 67 L76.2 69 L77 65 L74 62.5 L78 62 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="1"/>
+              <circle cx="140" cy="64" r="2.6" fill="#FBE8A6" stroke="#523B31" stroke-width="0.9"/>
+            `
           }
         ],
 
@@ -8507,6 +9256,310 @@
               <circle cx="119" cy="42" r="6.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/><circle cx="119" cy="42" r="2.4" fill="#F4D78B"/>
               <circle cx="136" cy="46" r="6" fill="#D5E4F2" stroke="#523B31" stroke-width="1.6"/><circle cx="136" cy="46" r="2.3" fill="#FFFDF9"/>
             `
+          },
+          {
+            id: "hat-lace-bonnet",
+            name: "Mũ Ren Tiểu Thư Lolita",
+            style: "Ren bèo cổ điển",
+            price: 280000,
+            back: `
+              <path d="M62 72 C58 34, 82 18, 110 18 C138 18, 162 34, 158 72 C152 60, 142 52, 110 52 C78 52, 68 60, 62 72 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+            `,
+            svg: `
+              <path d="M66 58 C68 27, 90 19, 110 19 C130 19, 152 27, 154 58 C142 46, 78 46, 66 58 Z" fill="#F7D3DC" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M66 56 Q74 47 82 52 Q91 44 100 50 Q110 43 120 50 Q129 44 138 52 Q146 47 154 56" stroke="#FFFDF9" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M74 53 L66 78 M146 53 L154 78" stroke="#E5A2AE" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="76" cy="52" r="4.5" fill="#F2BCC7" stroke="#523B31" stroke-width="1.4"/>
+              <circle cx="144" cy="52" r="4.5" fill="#F2BCC7" stroke="#523B31" stroke-width="1.4"/>
+            `
+          },
+          {
+            id: "hat-pearl-headband",
+            name: "Bờm Ngọc Trai Ruy Băng",
+            style: "Tiểu thư sang trọng",
+            price: 390000,
+            svg: `
+              <path d="M72 56 C76 29, 144 29, 148 56" stroke="#E8D8BE" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <circle cx="77" cy="48" r="3.4" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="86" cy="41" r="3.6" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="98" cy="36.5" r="3.8" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="110" cy="35" r="4" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="122" cy="36.5" r="3.8" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="134" cy="41" r="3.6" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <circle cx="143" cy="48" r="3.4" fill="#FFFDF9" stroke="#A69588" stroke-width="1.2"/>
+              <g transform="translate(139, 44) rotate(22)">
+                <path d="M0 0 C-8 -8, -14 -3, -12 3 C-10 8, -4 7, 0 1.5 Z" fill="#F5CFD6" stroke="#523B31" stroke-width="1.5"/>
+                <path d="M0 0 C8 -8, 14 -3, 12 3 C10 8, 4 7, 0 1.5 Z" fill="#F5CFD6" stroke="#523B31" stroke-width="1.5"/>
+                <circle cx="0" cy="1" r="2.8" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+              </g>
+            `
+          },
+          {
+            id: "hat-witch-star",
+            name: "Mũ Phù Thủy Sao Vàng",
+            style: "Ma pháp ánh trăng",
+            tier: "rare",
+            price: 560000,
+            svg: `
+              <ellipse cx="110" cy="51" rx="58" ry="13.5" fill="#8C7CA3" stroke="#523B31" stroke-width="2.2"/>
+              <path d="M78 48 C84 26, 98 10, 121 5 C115 15, 118 24, 134 26 C126 30, 136 39, 142 48 C126 53, 94 53, 78 48 Z" fill="#9E8EB8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M80 43 C96 48, 124 48, 140 43" stroke="#F4DC94" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="104" y="40" width="12" height="10" rx="2.5" fill="#FBE8A6" stroke="#523B31" stroke-width="1.6"/>
+              <line x1="134" y1="26" x2="138" y2="39" stroke="#DFB95E" stroke-width="1.5"/>
+              <path class="stk-twinkle t1" d="M138 36 L140 40 L144 40.5 L141 43 L141.8 47 L138 45 L134.2 47 L135 43 L132 40.5 L136 40 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="1"/>
+            `
+          },
+          {
+            id: "hat-sakura-kanzashi",
+            name: "Trâm Hoa Anh Đào Tua Rua",
+            style: "Cổ phong tinh xảo",
+            tier: "rare",
+            price: 740000,
+            svg: `
+              <line x1="126" y1="44" x2="162" y2="25" stroke="#DFB95E" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M150 48 V78 M156 50 V84 M144 50 V72" stroke="#F0B5C0" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="150" cy="79" r="2.2" fill="#FFFDF9" stroke="#523B31" stroke-width="0.9"/>
+              <circle cx="156" cy="85" r="2.4" fill="#FBE8A6" stroke="#523B31" stroke-width="0.9"/>
+              <circle cx="144" cy="73" r="2" fill="#FFFDF9" stroke="#523B31" stroke-width="0.9"/>
+              <circle cx="144" cy="44" r="9.5" fill="#F7D1DA" stroke="#523B31" stroke-width="1.8"/>
+              <circle cx="144" cy="44" r="3.4" fill="#FBE8A6"/>
+              <circle cx="156" cy="39" r="7" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <circle cx="156" cy="39" r="2.4" fill="#E598A5"/>
+              <circle cx="133" cy="39" r="6" fill="#F2BCC7" stroke="#523B31" stroke-width="1.5"/>
+              <circle cx="133" cy="39" r="2" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "hat-crystal-tiara",
+            name: "Vương Miện Ngọc Trai Công Chúa",
+            style: "Hoàng gia lấp lánh",
+            tier: "legend",
+            price: 960000,
+            svg: `
+              <path d="M77 49 L83 31 L97 41 L110 21 L123 41 L137 31 L143 49 C126 44, 94 44, 77 49 Z" fill="#F8E2A0" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M84 46 C98 41, 122 41, 136 46" stroke="#FFFDF9" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>
+              <circle cx="110" cy="18" r="4" fill="#FFFDF9" stroke="#523B31" stroke-width="1.5"/>
+              <circle cx="83" cy="28" r="3.2" fill="#FFFDF9" stroke="#523B31" stroke-width="1.4"/>
+              <circle cx="137" cy="28" r="3.2" fill="#FFFDF9" stroke="#523B31" stroke-width="1.4"/>
+              <path d="M110 31 L114 37 L110 42 L106 37 Z" fill="#E8A2AE" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+              <circle cx="96" cy="40" r="2.4" fill="#C7DCF0" stroke="#523B31" stroke-width="1.1"/>
+              <circle cx="124" cy="40" r="2.4" fill="#C7DCF0" stroke="#523B31" stroke-width="1.1"/>
+            `
+          },
+          {
+            id: "hat-bridal-veil",
+            name: "Mạng Che Mặt Hoa Ren",
+            style: "Mộng mơ lụa mỏng",
+            tier: "legend",
+            price: 1120000,
+            back: `
+              <path d="M68 48 C46 78, 42 140, 50 198 C66 208, 154 208, 170 198 C178 140, 174 78, 152 48 Z" fill="rgba(255, 253, 249, 0.78)" stroke="#D5C8B8" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+              <path d="M52 195 Q66 205 80 197 Q95 206 110 198 Q125 206 140 197 Q154 205 168 195" stroke="#DFD2C0" stroke-width="2" fill="none"/>
+            `,
+            svg: `
+              <path d="M74 50 C92 38, 128 38, 146 50" stroke="#E4C886" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <circle cx="88" cy="43" r="6" fill="#FFFDF9" stroke="#523B31" stroke-width="1.5"/><circle cx="88" cy="43" r="2.4" fill="#F4CAD2"/>
+              <circle cx="110" cy="38" r="7.5" fill="#F8DCE2" stroke="#523B31" stroke-width="1.6"/><circle cx="110" cy="38" r="3" fill="#FFFDF9"/>
+              <circle cx="132" cy="43" r="6" fill="#FFFDF9" stroke="#523B31" stroke-width="1.5"/><circle cx="132" cy="43" r="2.4" fill="#F4CAD2"/>
+              <circle cx="99" cy="40" r="2.5" fill="#FFFDF9" stroke="#A69588" stroke-width="1"/>
+              <circle cx="121" cy="40" r="2.5" fill="#FFFDF9" stroke="#A69588" stroke-width="1"/>
+            `
+          },
+          {
+            id: "hat-celestial-halo",
+            name: "Vòng Hào Quang Trăng Sao",
+            style: "Thần tiên ánh vàng",
+            tier: "legend",
+            price: 1250000,
+            back: `
+              <g class="avatar-anim-halo">
+                <circle cx="110" cy="56" r="54" stroke="#E8CD82" stroke-width="2.4" stroke-dasharray="5 3.5" opacity="0.88" fill="none"/>
+                <circle cx="110" cy="56" r="47" stroke="#F5E4AE" stroke-width="1.4" opacity="0.72" fill="none"/>
+              </g>
+            `,
+            svg: `
+              <g class="avatar-anim-halo">
+                <ellipse cx="110" cy="20" rx="34" ry="8.5" stroke="#DFB95E" stroke-width="3" fill="none"/>
+                <ellipse cx="110" cy="20" rx="34" ry="8.5" stroke="#FFF9E2" stroke-width="1.1" stroke-dasharray="5 5" fill="none"/>
+                <path d="M110 8 L112.5 14 L119 14.8 L114.2 19 L115.5 25 L110 22 L104.5 25 L105.8 19 L101 14.8 L107.5 14 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+                <path class="stk-twinkle t1" d="M72 24 L73.5 27.5 L77 28 L74.2 30.5 L75 34 L72 32 L69 34 L69.8 30.5 L67 28 L70.5 27.5 Z" fill="#FBE8A6"/>
+                <path class="stk-twinkle t2" d="M148 24 L149.5 27.5 L153 28 L150.2 30.5 L151 34 L148 32 L145 34 L145.8 30.5 L143 28 L146.5 27.5 Z" fill="#FBE8A6"/>
+              </g>
+            `
+          }
+        ],
+
+        // --- 3B. PHỤ KIỆN & CẦM TAY (10 MÓN TỪ ĐỜI THƯỜNG ĐẾN CÁNH THIÊN THẦN) ---
+        acc: [
+          {
+            id: "acc-none",
+            name: "Không Mang Phụ Kiện",
+            style: "Tối giản",
+            price: 0,
+            back: ``,
+            front: ``
+          },
+          {
+            id: "acc-tote-bag",
+            name: "Túi Tote Vải Mộc",
+            style: "Đi học dạo phố",
+            price: 160000,
+            back: ``,
+            front: `
+              <path d="M141 180 C141 169, 155 169, 155 180" stroke="#9C846C" stroke-width="2.4" fill="none"/>
+              <rect x="134" y="180" width="28" height="30" rx="5" fill="#FAF2E3" stroke="#523B31" stroke-width="2"/>
+              <path d="M148 201 V192 M148 196 C143 194, 142 189, 146 188 M148 195 C153 193, 154 188, 150 187" stroke="#88AE81" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "acc-plush-bear",
+            name: "Ôm Gấu Bông Kem",
+            style: "Siêu đáng yêu",
+            price: 290000,
+            back: ``,
+            front: `
+              <circle cx="62" cy="176" r="5" fill="#E8C9A4" stroke="#523B31" stroke-width="1.7"/>
+              <circle cx="78" cy="176" r="5" fill="#E8C9A4" stroke="#523B31" stroke-width="1.7"/>
+              <ellipse cx="70" cy="201" rx="13" ry="14" fill="#E8C9A4" stroke="#523B31" stroke-width="1.9"/>
+              <circle cx="70" cy="185" r="11.5" fill="#EED3B2" stroke="#523B31" stroke-width="1.9"/>
+              <circle cx="66" cy="184" r="1.5" fill="#4A372B"/><circle cx="74" cy="184" r="1.5" fill="#4A372B"/>
+              <ellipse cx="70" cy="188" rx="3.4" ry="2.4" fill="#FAF0DC"/>
+              <circle cx="70" cy="187" r="1.2" fill="#523B31"/>
+              <path d="M64 196 L70 199 L76 196 L74 202 L70 199.5 L66 202 Z" fill="#E5A2AE" stroke="#523B31" stroke-width="1.1"/>
+            `
+          },
+          {
+            id: "acc-tulip-bouquet",
+            name: "Bó Hoa Tulip Pastel",
+            style: "Lãng mạn dịu dàng",
+            price: 420000,
+            back: ``,
+            front: `
+              <path d="M140 184 L166 188 L151 220 Z" fill="#EFE0C6" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M147 185 L143 172 M153 185 L154 170 M159 186 L165 174" stroke="#7E9F78" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="143" cy="170" r="6" fill="#F5CFD6" stroke="#523B31" stroke-width="1.6"/>
+              <circle cx="154" cy="167" r="6.5" fill="#FBE5A2" stroke="#523B31" stroke-width="1.6"/>
+              <circle cx="165" cy="173" r="5.8" fill="#F7D8DF" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M144 201 L152 204 L160 201" stroke="#DF9CA8" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "acc-pearl-necklace",
+            name: "Chuỗi Ngọc Trai Hoàng Gia",
+            style: "Tinh tế thanh nhã",
+            tier: "rare",
+            price: 560000,
+            back: ``,
+            front: `
+              <path d="M98 143 Q110 154 122 143" stroke="#FFFDF9" stroke-width="3.6" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>
+              <path d="M98 143 Q110 154 122 143" stroke="#B6A596" stroke-width="1" fill="none" opacity="0.5"/>
+              <path d="M110 158 C110 158, 105 154.5, 105 151.8 C105 150.2, 106.5 149.4, 108 150 C108.8 150.3, 109.5 151, 110 151.7 C110.5 151, 111.2 150.3, 112 150 C113.5 149.4, 115 150.2, 115 151.8 C115 154.5, 110 158, 110 158 Z" fill="#F5DE98" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="71" cy="109" r="3" fill="#FFFDF9" stroke="#C59D44" stroke-width="1.1"/>
+              <circle cx="149" cy="109" r="3" fill="#FFFDF9" stroke="#C59D44" stroke-width="1.1"/>
+            `
+          },
+          {
+            id: "acc-lace-parasol",
+            name: "Ô Ren Che Nắng Cổ Điển",
+            style: "Tiểu thư dạo vườn",
+            tier: "rare",
+            price: 850000,
+            back: `
+              <line x1="154" y1="62" x2="144" y2="196" stroke="#9C7A5B" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M92 66 C106 32, 182 32, 206 72 C192 64, 178 72, 166 64 C154 72, 140 64, 128 70 C116 62, 104 70, 92 66 Z" fill="#FBE8ED" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M154 42 L124 66 M154 42 L152 66 M154 42 L182 67" stroke="#E5B6C1" stroke-width="1.4"/>
+              <path d="M94 65 Q106 74 118 66 Q131 75 144 66 Q158 75 171 67 Q185 75 204 71" stroke="#FFFDF9" stroke-width="2.2" fill="none"/>
+            `,
+            front: ``
+          },
+          {
+            id: "acc-rabbit-lantern",
+            name: "Đèn Lồng Thỏ Trăng Rằm",
+            style: "Ánh sáng ấm áp",
+            tier: "rare",
+            price: 1080000,
+            back: ``,
+            front: `
+              <path d="M142 184 L172 162" stroke="#9C7A5B" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="170" y1="163" x2="170" y2="180" stroke="#DFB95E" stroke-width="1.6"/>
+              <g class="avatar-anim-expr">
+                <circle class="stk-glow" cx="170" cy="197" r="22" fill="#FCEEC2" opacity="0.62"/>
+                <ellipse cx="164" cy="180" rx="3.4" ry="8" transform="rotate(-10 164 180)" fill="#FFFDF6" stroke="#523B31" stroke-width="1.6"/>
+                <ellipse cx="176" cy="180" rx="3.4" ry="8" transform="rotate(10 176 180)" fill="#FFFDF6" stroke="#523B31" stroke-width="1.6"/>
+                <ellipse cx="170" cy="197" rx="14" ry="12" fill="#FFF7DE" stroke="#523B31" stroke-width="1.9"/>
+                <circle cx="165.5" cy="196" r="1.4" fill="#523B31"/><circle cx="174.5" cy="196" r="1.4" fill="#523B31"/>
+                <ellipse cx="162" cy="199.5" rx="2.4" ry="1.3" fill="#F0B5BF" opacity="0.8"/>
+                <ellipse cx="178" cy="199.5" rx="2.4" ry="1.3" fill="#F0B5BF" opacity="0.8"/>
+                <path d="M170 209 V223" stroke="#E39CA7" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            `
+          },
+          {
+            id: "acc-floating-sakura",
+            name: "Vũ Điệu Cánh Hoa Anh Đào",
+            style: "Hiệu ứng hoa bay",
+            tier: "legend",
+            price: 1450000,
+            back: `
+              <circle cx="110" cy="136" r="82" fill="rgba(248, 224, 232, 0.28)"/>
+            `,
+            front: `
+              <g class="avatar-anim-expr">
+                <path d="M36 96 C42 88, 52 91, 48 100 C44 104, 38 102, 36 96 Z" fill="#F7CED8" stroke="#C98A99" stroke-width="1.2"/>
+                <path d="M174 84 C180 76, 190 79, 186 88 C182 92, 176 90, 174 84 Z" fill="#F7CED8" stroke="#C98A99" stroke-width="1.2"/>
+                <path d="M44 188 C50 180, 60 183, 56 192 C52 196, 46 194, 44 188 Z" fill="#FADCE3" stroke="#C98A99" stroke-width="1.2"/>
+                <path d="M172 174 C178 166, 188 169, 184 178 C180 182, 174 180, 172 174 Z" fill="#F5C2CF" stroke="#C98A99" stroke-width="1.2"/>
+                <path d="M62 46 C67 40, 75 42, 72 49 C69 52, 64 50, 62 46 Z" fill="#FADCE3" stroke="#C98A99" stroke-width="1.1"/>
+                <path d="M164 226 C169 220, 177 222, 174 229 C171 232, 166 230, 164 226 Z" fill="#F7CED8" stroke="#C98A99" stroke-width="1.1"/>
+                <circle cx="48" cy="138" r="2.2" fill="#FBE8A6"/><circle cx="176" cy="132" r="2.4" fill="#FBE8A6"/>
+              </g>
+            `
+          },
+          {
+            id: "acc-fairy-wings",
+            name: "Cánh Tiên Bướm Pha Lê",
+            style: "Trong suốt lấp lánh",
+            tier: "legend",
+            price: 1950000,
+            back: `
+              <g class="avatar-anim-wing">
+                <path d="M96 158 C64 114, 20 116, 22 152 C24 178, 56 184, 92 172 Z" fill="rgba(214, 228, 248, 0.86)" stroke="#7F98BA" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M94 173 C60 182, 34 212, 49 230 C64 242, 86 218, 96 186 Z" fill="rgba(232, 214, 245, 0.86)" stroke="#9A83B4" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M124 158 C156 114, 200 116, 198 152 C196 178, 164 184, 128 172 Z" fill="rgba(214, 228, 248, 0.86)" stroke="#7F98BA" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M126 173 C160 182, 186 212, 171 230 C156 242, 134 218, 124 186 Z" fill="rgba(232, 214, 245, 0.86)" stroke="#9A83B4" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="48" cy="150" r="8" fill="rgba(255,253,249,0.72)"/>
+                <circle cx="172" cy="150" r="8" fill="rgba(255,253,249,0.72)"/>
+                <circle cx="62" cy="208" r="5.5" fill="rgba(251,232,166,0.72)"/>
+                <circle cx="158" cy="208" r="5.5" fill="rgba(251,232,166,0.72)"/>
+              </g>
+            `,
+            front: `
+              <path class="stk-twinkle t1" d="M36 122 L38 126 L42 126.5 L39 129 L39.8 133 L36 131 L32.2 133 L33 129 L30 126.5 L34 126 Z" fill="#FBE8A6"/>
+              <path class="stk-twinkle t2" d="M184 122 L186 126 L190 126.5 L187 129 L187.8 133 L184 131 L180.2 133 L181 129 L178 126.5 L182 126 Z" fill="#FBE8A6"/>
+            `
+          },
+          {
+            id: "acc-angel-wings",
+            name: "Cánh Thiên Thần & Ánh Sao",
+            style: "Thánh khiết lộng lẫy",
+            tier: "legend",
+            price: 2400000,
+            back: `
+              <g class="avatar-anim-wing">
+                <path d="M98 156 C68 118, 22 108, 18 136 C16 149, 32 154, 48 154 C26 160, 22 174, 34 182 C46 188, 60 182, 72 178 C46 192, 46 212, 62 216 C78 218, 92 200, 100 180 Z" fill="#FFFDF9" stroke="#CBB79C" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M94 163 C66 138, 38 132, 34 146 M92 172 C64 166, 46 174, 44 182 M94 180 C74 188, 64 200, 66 208" stroke="#EFE4D2" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M122 156 C152 118, 198 108, 202 136 C204 149, 188 154, 172 154 C194 160, 198 174, 186 182 C174 188, 160 182, 148 178 C174 192, 174 212, 158 216 C142 218, 128 200, 120 180 Z" fill="#FFFDF9" stroke="#CBB79C" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M126 163 C154 138, 182 132, 186 146 M128 172 C156 166, 174 174, 176 182 M126 180 C146 188, 156 200, 154 208" stroke="#EFE4D2" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </g>
+            `,
+            front: `
+              <g class="avatar-anim-expr">
+                <path class="stk-twinkle t1" d="M36 98 L38.5 103 L44 103.7 L40 107.2 L41 112.5 L36 109.8 L31 112.5 L32 107.2 L28 103.7 L33.5 103 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.9"/>
+                <path class="stk-twinkle t2" d="M184 94 L186.5 99 L192 99.7 L188 103.2 L189 108.5 L184 105.8 L179 108.5 L180 103.2 L176 99.7 L181.5 99 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.9"/>
+                <circle class="stk-twinkle t3" cx="46" cy="226" r="2.8" fill="#FBE8A6"/>
+                <circle class="stk-twinkle t1" cx="174" cy="222" r="2.8" fill="#FBE8A6"/>
+              </g>
+            `
           }
         ],
 
@@ -8515,16 +9568,25 @@
           {
             id: "eyes-round",
             name: "Tròn Long Lanh",
-            style: "Mặc định",
+            style: "Baby Cute",
             price: 0,
             svg: `
-              <ellipse cx="94" cy="98" rx="4.6" ry="5.4" fill="#4A372B"/>
-              <circle cx="95.7" cy="96" r="1.8" fill="#FFFDF9"/>
-              <circle cx="92.8" cy="100.2" r="0.9" fill="#FFFDF9"/>
-              <ellipse cx="126" cy="98" rx="4.6" ry="5.4" fill="#4A372B"/>
-              <circle cx="127.7" cy="96" r="1.8" fill="#FFFDF9"/>
-              <circle cx="124.8" cy="100.2" r="0.9" fill="#FFFDF9"/>
-              <path d="M88 94 Q94 90 100 94 M120 94 Q126 90 132 94" stroke="#523B31" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M82.5 89 Q89.5 86 96 89" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M124 89 Q130.5 86 137.5 89" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <ellipse cx="89.5" cy="103" rx="8.2" ry="9" fill="#4A3525"/>
+              <ellipse cx="89.5" cy="104.4" rx="6.4" ry="7" fill="#6D4B37"/>
+              <ellipse cx="89.5" cy="107.6" rx="4.2" ry="2.7" fill="#A37A5E" opacity="0.72"/>
+              <circle cx="89.5" cy="102.8" r="3.6" fill="#3B281C"/>
+              <circle cx="86.6" cy="99.2" r="3" fill="#FFFDF9"/>
+              <circle cx="93.2" cy="107" r="1.4" fill="#FFFDF9"/>
+              <path d="M80.5 99.6 C83 94.8, 94.5 93.8, 98.2 98.6" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <ellipse cx="130.5" cy="103" rx="8.2" ry="9" fill="#4A3525"/>
+              <ellipse cx="130.5" cy="104.4" rx="6.4" ry="7" fill="#6D4B37"/>
+              <ellipse cx="130.5" cy="107.6" rx="4.2" ry="2.7" fill="#A37A5E" opacity="0.72"/>
+              <circle cx="130.5" cy="102.8" r="3.6" fill="#3B281C"/>
+              <circle cx="127.6" cy="99.2" r="3" fill="#FFFDF9"/>
+              <circle cx="134.2" cy="107" r="1.4" fill="#FFFDF9"/>
+              <path d="M121.8 98.6 C125.5 93.8, 137 94.8, 139.5 99.6" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8592,6 +9654,106 @@
               <line x1="83.8" y1="97" x2="77" y2="95" stroke="#6C5242" stroke-width="1.6"/>
               <line x1="136.2" y1="97" x2="143" y2="95" stroke="#6C5242" stroke-width="1.6"/>
             `
+          },
+          {
+            id: "eyes-emerald",
+            name: "Mắt Ngọc Bích Trong Veo",
+            style: "Xanh lá ngọc",
+            price: 220000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.4" ry="6.2" fill="#4E6F52"/>
+              <ellipse cx="94" cy="100" rx="3.8" ry="3.6" fill="#9BC497"/>
+              <circle cx="94" cy="98" r="2.1" fill="#324735"/>
+              <circle cx="96" cy="95.4" r="1.9" fill="#FFFDF9"/>
+              <circle cx="92.4" cy="101" r="1" fill="#FFFDF9"/>
+              <ellipse cx="126" cy="98" rx="5.4" ry="6.2" fill="#4E6F52"/>
+              <ellipse cx="126" cy="100" rx="3.8" ry="3.6" fill="#9BC497"/>
+              <circle cx="126" cy="98" r="2.1" fill="#324735"/>
+              <circle cx="128" cy="95.4" r="1.9" fill="#FFFDF9"/>
+              <circle cx="124.4" cy="101" r="1" fill="#FFFDF9"/>
+              <path d="M87 94 Q94 89 101 94 M119 94 Q126 89 133 94" stroke="#4A372B" stroke-width="1.9" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-sakura",
+            name: "Mắt Hồng Anh Đào",
+            style: "Ngọt ngào mộng mơ",
+            price: 320000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.5" ry="6.3" fill="#8C5866"/>
+              <ellipse cx="94" cy="100.2" rx="4" ry="3.7" fill="#E8ACB8"/>
+              <circle cx="94" cy="97.8" r="2.1" fill="#5D3742"/>
+              <circle cx="96.2" cy="95.2" r="2" fill="#FFFDF9"/>
+              <circle cx="92.2" cy="101.2" r="1" fill="#FFFDF9"/>
+              <ellipse cx="126" cy="98" rx="5.5" ry="6.3" fill="#8C5866"/>
+              <ellipse cx="126" cy="100.2" rx="4" ry="3.7" fill="#E8ACB8"/>
+              <circle cx="126" cy="97.8" r="2.1" fill="#5D3742"/>
+              <circle cx="128.2" cy="95.2" r="2" fill="#FFFDF9"/>
+              <circle cx="124.2" cy="101.2" r="1" fill="#FFFDF9"/>
+              <path d="M87 93.5 Q94 88.5 101 93.5 M119 93.5 Q126 88.5 133 93.5" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+              <path d="M87 94 L84.5 92 M133 94 L135.5 92" stroke="#523B31" stroke-width="1.5" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-ocean-pearl",
+            name: "Mắt Đại Dương Ngọc Trai",
+            style: "Xanh biển long lanh",
+            tier: "rare",
+            price: 440000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.6" ry="6.5" fill="#4B688A"/>
+              <ellipse cx="94" cy="100.4" rx="4.2" ry="3.8" fill="#A6CAE6"/>
+              <circle cx="94" cy="97.8" r="2.2" fill="#2E4561"/>
+              <circle cx="96.3" cy="95" r="2.1" fill="#FFFDF9"/>
+              <circle cx="91.8" cy="99.8" r="1.1" fill="#FFFDF9"/>
+              <circle cx="95.5" cy="102" r="0.9" fill="#E5F4FF"/>
+              <ellipse cx="126" cy="98" rx="5.6" ry="6.5" fill="#4B688A"/>
+              <ellipse cx="126" cy="100.4" rx="4.2" ry="3.8" fill="#A6CAE6"/>
+              <circle cx="126" cy="97.8" r="2.2" fill="#2E4561"/>
+              <circle cx="128.3" cy="95" r="2.1" fill="#FFFDF9"/>
+              <circle cx="123.8" cy="99.8" r="1.1" fill="#FFFDF9"/>
+              <circle cx="127.5" cy="102" r="0.9" fill="#E5F4FF"/>
+              <path d="M86.5 93.5 Q94 88 101.5 93.5 M118.5 93.5 Q126 88 133.5 93.5" stroke="#4A372B" stroke-width="2" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-heart-pupil",
+            name: "Mắt Trái Tim Mộng Mơ",
+            style: "Lấp lánh tim hồng",
+            tier: "rare",
+            price: 550000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.6" ry="6.4" fill="#634550"/>
+              <ellipse cx="94" cy="100" rx="4.2" ry="3.8" fill="#D596A8"/>
+              <path d="M94 100.5 C94 100.5, 91.2 98.4, 91.2 97 C91.2 96, 92.2 95.5, 93 96 C93.5 96.3, 93.8 96.7, 94 97.1 C94.2 96.7, 94.5 96.3, 95 96 C95.8 95.5, 96.8 96, 96.8 97 C96.8 98.4, 94 100.5, 94 100.5 Z" fill="#FFFDF9"/>
+              <ellipse cx="126" cy="98" rx="5.6" ry="6.4" fill="#634550"/>
+              <ellipse cx="126" cy="100" rx="4.2" ry="3.8" fill="#D596A8"/>
+              <path d="M126 100.5 C126 100.5, 123.2 98.4, 123.2 97 C123.2 96, 124.2 95.5, 125 96 C125.5 96.3, 125.8 96.7, 126 97.1 C126.2 96.7, 126.5 96.3, 127 96 C127.8 95.5, 128.8 96, 128.8 97 C128.8 98.4, 126 100.5, 126 100.5 Z" fill="#FFFDF9"/>
+              <path d="M86.5 93.5 Q94 88 101.5 93.5 M118.5 93.5 Q126 88 133.5 93.5" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-galaxy",
+            name: "Mắt Ngân Hà Tím Sao",
+            style: "Bầu trời lấp lánh",
+            tier: "legend",
+            price: 680000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.8" ry="6.6" fill="#534973"/>
+              <ellipse cx="94" cy="100.5" rx="4.4" ry="4" fill="#B5A4DC"/>
+              <circle cx="94" cy="97.5" r="2.2" fill="#372F52"/>
+              <path d="M95.6 93.6 L96.4 95.6 L98.4 96.2 L96.4 96.8 L95.6 98.8 L94.8 96.8 L92.8 96.2 L94.8 95.6 Z" fill="#FFF7D4"/>
+              <circle cx="91.5" cy="100.6" r="1.2" fill="#FFFDF9"/>
+              <circle cx="95.4" cy="102.2" r="0.9" fill="#FBE8A6"/>
+              <ellipse cx="126" cy="98" rx="5.8" ry="6.6" fill="#534973"/>
+              <ellipse cx="126" cy="100.5" rx="4.4" ry="4" fill="#B5A4DC"/>
+              <circle cx="126" cy="97.5" r="2.2" fill="#372F52"/>
+              <path d="M127.6 93.6 L128.4 95.6 L130.4 96.2 L128.4 96.8 L127.6 98.8 L126.8 96.8 L124.8 96.2 L126.8 95.6 Z" fill="#FFF7D4"/>
+              <circle cx="123.5" cy="100.6" r="1.2" fill="#FFFDF9"/>
+              <circle cx="127.4" cy="102.2" r="0.9" fill="#FBE8A6"/>
+              <path d="M86 93.2 Q94 87.5 102 93.2 M118 93.2 Q126 87.5 134 93.2" stroke="#4A372B" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M86 93.5 L83.5 91.5 M134 93.5 L136.5 91.5" stroke="#4A372B" stroke-width="1.6" stroke-linecap="round"/>
+            `
           }
         ],
 
@@ -8627,6 +9789,30 @@
             style: "Thanh tú",
             price: 45000,
             svg: `<path d="M110.2 103.5 L109 107.6 L111.2 108.1" stroke="#A67A64" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+          },
+          {
+            id: "nose-pearl-glow",
+            name: "Mũi Bắt Sáng Ngọc Trai",
+            style: "Trong trẻo tự nhiên",
+            price: 95000,
+            svg: `
+              <ellipse cx="110" cy="106.5" rx="2.4" ry="1.5" fill="#F3B8C0" opacity="0.5"/>
+              <circle cx="110" cy="105.6" r="1.25" fill="#FFFDF9" opacity="0.92"/>
+              <circle cx="110" cy="107.8" r="0.95" fill="#B58A74"/>
+            `
+          },
+          {
+            id: "nose-bandage",
+            name: "Băng Cá Nhân Cute",
+            style: "Năng động dễ thương",
+            price: 140000,
+            svg: `
+              <rect x="101.5" y="103.5" width="17" height="6.2" rx="3.1" fill="#F8D8DE" stroke="#B6808B" stroke-width="1.2"/>
+              <rect x="107" y="103.5" width="6" height="6.2" fill="#FFFDF9" opacity="0.85"/>
+              <circle cx="104.3" cy="106.6" r="0.7" fill="#C98A99"/>
+              <circle cx="115.7" cy="106.6" r="0.7" fill="#C98A99"/>
+              <circle cx="110" cy="106.6" r="1.1" fill="#E39CA7"/>
+            `
           }
         ],
 
@@ -8635,9 +9821,9 @@
           {
             id: "mouth-smile",
             name: "Cười Mỉm Dịu",
-            style: "Mặc định",
+            style: "Baby Cute",
             price: 0,
-            svg: `<path d="M104.5 116.5 Q110 121.2 115.5 116.5" stroke="#523B31" stroke-width="2" stroke-linecap="round" fill="none"/>`
+            svg: `<path d="M105.5 117.5 Q110 122.2 114.5 117.5" stroke="#4A3525" stroke-width="2.05" stroke-linecap="round" fill="none"/>`
           },
           {
             id: "mouth-happy",
@@ -8673,6 +9859,51 @@
             style: "Hờn dỗi yêu",
             price: 65000,
             svg: `<path d="M106 118.8 Q110 115.6 114 118.8" stroke="#523B31" stroke-width="2" stroke-linecap="round" fill="none"/>`
+          },
+          {
+            id: "mouth-glossy-rose",
+            name: "Môi Son Bóng Hồng Đào",
+            style: "Mọng nước dịu",
+            price: 110000,
+            svg: `
+              <ellipse cx="110" cy="118.2" rx="6.2" ry="3.2" fill="#E89BA8" opacity="0.78"/>
+              <path d="M104.5 117.5 Q110 120.8 115.5 117.5" stroke="#8C4E5B" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <ellipse cx="112.2" cy="119.2" rx="1.6" ry="0.75" fill="#FFFDF9" opacity="0.9"/>
+            `
+          },
+          {
+            id: "mouth-sparkle-grin",
+            name: "Cười Tỏa Nắng",
+            style: "Rạng rỡ đáng yêu",
+            price: 150000,
+            svg: `
+              <path d="M102.5 115 Q110 126.5 117.5 115 Z" fill="#E69AA7" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M104.5 116.2 H115.5" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="110" cy="121.2" rx="3.4" ry="1.6" fill="#F2B8C2"/>
+            `
+          },
+          {
+            id: "mouth-lollipop",
+            name: "Ngậm Kẹo Mút Dâu",
+            style: "Tinh nghịch ngọt ngào",
+            price: 200000,
+            svg: `
+              <path d="M105 117 Q110 120.5 114.5 117.5" stroke="#523B31" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+              <line x1="114.5" y1="118.5" x2="128" y2="127" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="129" cy="128" r="6" fill="#F5CFD6" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M126 128 C126 125.5, 131.5 125.5, 131.5 128 C131.5 130, 128 130.5, 128 128.5" stroke="#E08B9B" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "mouth-petal-kiss",
+            name: "Môi Cánh Hoa Tiểu Thư",
+            style: "Trang nhã cao cấp",
+            tier: "rare",
+            price: 260000,
+            svg: `
+              <path d="M104 118 Q107 115.2 110 116.8 Q113 115.2 116 118 Q110 123 104 118 Z" fill="#DE8C9C" stroke="#8C4E5B" stroke-width="1.2" stroke-linejoin="round"/>
+              <ellipse cx="111.5" cy="119.5" rx="1.6" ry="0.7" fill="#FFFDF9" opacity="0.9"/>
+            `
           }
         ],
 
@@ -8747,6 +9978,68 @@
                 <text x="163" y="66" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
               </g>
             `
+          },
+          {
+            id: "expr-music",
+            name: "Ngân Nga ♪",
+            style: "Thư giãn nhẹ nhàng",
+            price: 150000,
+            svg: `
+              <path d="M88 86 Q94 83.5 100 86 M120 86 Q126 83.5 132 86" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <circle cx="158" cy="78" r="3.4" fill="#9EB4CC" stroke="#523B31" stroke-width="1.2"/>
+                <path d="M161 78 V64 L170 61 V73" stroke="#523B31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="167" cy="74" r="3.2" fill="#E8A9B5" stroke="#523B31" stroke-width="1.2"/>
+              </g>
+            `
+          },
+          {
+            id: "expr-flower-aura",
+            name: "Nở Hoa Hạnh Phúc ✿",
+            style: "Hoa nở quanh mặt",
+            tier: "rare",
+            price: 240000,
+            svg: `
+              <path d="M88 85.5 Q94 82.5 100 85.5 M120 85.5 Q126 82.5 132 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <circle cx="56" cy="82" r="6" fill="#F8D5DE" stroke="#523B31" stroke-width="1.3"/><circle cx="56" cy="82" r="2.2" fill="#FBE8A6"/>
+                <circle cx="164" cy="76" r="6.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/><circle cx="164" cy="76" r="2.5" fill="#F4D78B"/>
+                <circle cx="169" cy="92" r="4.2" fill="#D5E4F2" stroke="#523B31" stroke-width="1.2"/><circle cx="169" cy="92" r="1.5" fill="#FFFDF9"/>
+              </g>
+            `
+          },
+          {
+            id: "expr-butterfly",
+            name: "Bướm Đậu Bên Vai",
+            style: "Thơ mộng diệu kỳ",
+            tier: "rare",
+            price: 350000,
+            svg: `
+              <path d="M88 86 Q94 83.5 100 86 M120 86 Q126 83.5 132 86" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <g transform="translate(164, 72) rotate(-14)">
+                  <path d="M0 0 C-9 -10, -16 -5, -13 3 C-10 8, -3 6, 0 2 Z" fill="#CFE0F5" stroke="#523B31" stroke-width="1.3"/>
+                  <path d="M0 0 C9 -10, 16 -5, 13 3 C10 8, 3 6, 0 2 Z" fill="#E6D5F2" stroke="#523B31" stroke-width="1.3"/>
+                  <line x1="0" y1="-4" x2="0" y2="6" stroke="#523B31" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+              </g>
+            `
+          },
+          {
+            id: "expr-aurora-stars",
+            name: "Hào Quang Sao Băng ✧",
+            style: "Tỏa sáng lộng lẫy",
+            tier: "legend",
+            price: 480000,
+            svg: `
+              <path d="M88 85.5 Q94 82.5 100 85.5 M120 85.5 Q126 82.5 132 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <path class="stk-twinkle t1" d="M54 72 L56.2 77.5 L62 78.5 L57.2 81.8 L58.4 87.5 L54 84.5 L49.6 87.5 L50.8 81.8 L46 78.5 L51.8 77.5 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
+                <path class="stk-twinkle t2" d="M166 68 L168.5 74 L175 75 L169.8 78.5 L171 84.5 L166 81.2 L161 84.5 L162.2 78.5 L157 75 L163.5 74 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
+                <path class="stk-twinkle t3" d="M158 95 V103 M154 99 H162" stroke="#E5A2AE" stroke-width="2" stroke-linecap="round"/>
+                <path class="stk-twinkle t1" d="M60 100 V106 M57 103 H63" stroke="#A6C2E0" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            `
           }
         ],
 
@@ -8755,11 +10048,13 @@
           {
             id: "mk-natural",
             name: "Tự Nhiên",
-            style: "Má hồng nhẹ",
+            style: "Má hồng bánh bao",
             price: 0,
             svg: `
-              <ellipse cx="86" cy="107" rx="6" ry="3.2" fill="#F2B4BE" opacity="0.52"/>
-              <ellipse cx="134" cy="107" rx="6" ry="3.2" fill="#F2B4BE" opacity="0.52"/>
+              <ellipse cx="78.5" cy="114.5" rx="7.6" ry="5.1" fill="#F7B2C0" opacity="0.76"/>
+              <ellipse cx="141.5" cy="114.5" rx="7.6" ry="5.1" fill="#F7B2C0" opacity="0.76"/>
+              <circle cx="76.5" cy="113.2" r="1.35" fill="#FFE8EE" opacity="0.72"/>
+              <circle cx="139.5" cy="113.2" r="1.35" fill="#FFE8EE" opacity="0.72"/>
             `
           },
           {
@@ -8822,6 +10117,73 @@
               <path d="M85 103.5 L86 105.6 L88.2 106 L86.5 107.4 L87 109.5 L85 108.4 L83 109.5 L83.5 107.4 L81.8 106 L84 105.6 Z" fill="#FBE59E" stroke="#C59D44" stroke-width="0.6"/>
               <circle cx="135" cy="105" r="1.5" fill="#FFFDF9"/>
               <circle cx="132" cy="108.5" r="1.1" fill="#FBE59E"/>
+            `
+          },
+          {
+            id: "mk-sakura-petal",
+            name: "Phấn Hoa Anh Đào",
+            style: "Cánh hoa dưới mắt",
+            price: 190000,
+            svg: `
+              <ellipse cx="94" cy="94.5" rx="8" ry="3.4" fill="#F2BCC7" opacity="0.62"/>
+              <ellipse cx="126" cy="94.5" rx="8" ry="3.4" fill="#F2BCC7" opacity="0.62"/>
+              <ellipse cx="86" cy="107" rx="8" ry="4" fill="#F4B8C4" opacity="0.68"/>
+              <ellipse cx="134" cy="107" rx="8" ry="4" fill="#F4B8C4" opacity="0.68"/>
+              <path d="M134 104 C136 101.5, 140 102.5, 138.5 105.5 C137 107, 134.5 106, 134 104 Z" fill="#F7D5DE" stroke="#D18898" stroke-width="0.7"/>
+              <ellipse cx="110" cy="118.4" rx="5.4" ry="2.4" fill="#E393A2" opacity="0.58"/>
+            `
+          },
+          {
+            id: "mk-pearl-tears",
+            name: "Đính Ngọc Trai Dưới Mắt",
+            style: "Idol tinh tế",
+            tier: "rare",
+            price: 290000,
+            svg: `
+              <ellipse cx="94" cy="94.5" rx="8" ry="3.3" fill="#E6C2CC" opacity="0.62"/>
+              <ellipse cx="126" cy="94.5" rx="8" ry="3.3" fill="#E6C2CC" opacity="0.62"/>
+              <ellipse cx="86" cy="107" rx="7.6" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
+              <ellipse cx="134" cy="107" rx="7.6" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
+              <circle cx="94" cy="105.5" r="1.5" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.6"/>
+              <circle cx="89.5" cy="104.8" r="1.05" fill="#FFFDF9"/>
+              <circle cx="126" cy="105.5" r="1.5" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.6"/>
+              <circle cx="130.5" cy="104.8" r="1.05" fill="#FFFDF9"/>
+              <ellipse cx="110" cy="118.4" rx="5.4" ry="2.4" fill="#E08B98" opacity="0.55"/>
+            `
+          },
+          {
+            id: "mk-gold-butterfly",
+            name: "Họa Tiết Bướm Vàng",
+            style: "Lễ hội lung linh",
+            tier: "rare",
+            price: 390000,
+            svg: `
+              <ellipse cx="94" cy="94.5" rx="8.2" ry="3.4" fill="#F4CBB6" opacity="0.65"/>
+              <ellipse cx="126" cy="94.5" rx="8.2" ry="3.4" fill="#F4CBB6" opacity="0.65"/>
+              <ellipse cx="86" cy="107" rx="7.8" ry="4" fill="#F3B5AC" opacity="0.68"/>
+              <ellipse cx="134" cy="107" rx="7.8" ry="4" fill="#F3B5AC" opacity="0.68"/>
+              <path d="M135 106 C132 103, 130 105.5, 132.5 107.5 C133.8 108.3, 135 107.2, 135 106 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.6"/>
+              <path d="M135 106 C138 103, 140 105.5, 137.5 107.5 C136.2 108.3, 135 107.2, 135 106 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.6"/>
+              <circle cx="84" cy="106" r="1.2" fill="#FBE8A6"/>
+              <ellipse cx="110" cy="118.4" rx="5.5" ry="2.5" fill="#E3909A" opacity="0.6"/>
+            `
+          },
+          {
+            id: "mk-celestial-glow",
+            name: "Trang Điểm Tiên Nữ Ánh Sao",
+            style: "Huyền ảo cao cấp",
+            tier: "legend",
+            price: 520000,
+            svg: `
+              <ellipse cx="94" cy="94" rx="8.8" ry="3.8" fill="#D5C8EE" opacity="0.68"/>
+              <ellipse cx="126" cy="94" rx="8.8" ry="3.8" fill="#D5C8EE" opacity="0.68"/>
+              <ellipse cx="86" cy="107" rx="8.4" ry="4.2" fill="#F2B4C6" opacity="0.72"/>
+              <ellipse cx="134" cy="107" rx="8.4" ry="4.2" fill="#F2B4C6" opacity="0.72"/>
+              <path d="M110 74 C107.5 75.5, 107.5 79.5, 110 81 C108 81, 106.5 79.2, 106.5 77.5 C106.5 75.8, 108 74, 110 74 Z" fill="#F7DC88" stroke="#B68B3C" stroke-width="0.6"/>
+              <path d="M84.5 103.5 L85.5 105.6 L87.7 106 L86 107.4 L86.5 109.5 L84.5 108.4 L82.5 109.5 L83 107.4 L81.3 106 L83.5 105.6 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.5"/>
+              <path d="M135.5 103.5 L136.5 105.6 L138.7 106 L137 107.4 L137.5 109.5 L135.5 108.4 L133.5 109.5 L134 107.4 L132.3 106 L134.5 105.6 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.5"/>
+              <circle cx="94" cy="105.6" r="1.3" fill="#FFFDF9"/><circle cx="126" cy="105.6" r="1.3" fill="#FFFDF9"/>
+              <ellipse cx="110" cy="118.4" rx="5.8" ry="2.6" fill="#DE889B" opacity="0.66"/>
             `
           }
         ],
@@ -8921,6 +10283,101 @@
               <path d="M90 238 H98 M90 243 H98" stroke="#F6E5CA" stroke-width="1.6" stroke-linecap="round"/>
               <path d="M118 232 H133 C135 232, 137 233, 137 236 V252 C136 257, 118 256, 118 251 V232 Z" fill="#B68B6B" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
               <path d="M122 238 H130 M122 243 H130" stroke="#F6E5CA" stroke-width="1.6" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "shoe-ribbon-ballet",
+            name: "Giày Ba-Lê Ruy Băng Hồng",
+            style: "Mềm mại duyên dáng",
+            price: 280000,
+            svg: `
+              <path d="M89 233 L100 241 M100 233 L89 241 M89 241 L100 247 M100 241 L89 247" stroke="#DF9CA8" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M120 233 L131 241 M131 233 L120 241 M120 241 L131 247 M131 241 L120 247" stroke="#DF9CA8" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="94" cy="252.5" rx="11.2" ry="6.2" fill="#F6CFD7" stroke="#523B31" stroke-width="2"/>
+              <ellipse cx="126" cy="252.5" rx="11.2" ry="6.2" fill="#F6CFD7" stroke="#523B31" stroke-width="2"/>
+              <circle cx="94" cy="247" r="2.2" fill="#E39CA7"/><circle cx="126" cy="247" r="2.2" fill="#E39CA7"/>
+            `
+          },
+          {
+            id: "shoe-bunny-boots",
+            name: "Ủng Lông Tai Thỏ Kem",
+            style: "Ấm áp siêu cưng",
+            price: 390000,
+            svg: `
+              <path d="M86 232 H103 V251 C103 256, 83 257, 82 252 V236 C82 233, 84 232, 86 232 Z" fill="#FAF0DE" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="84" y="229" width="21" height="7" rx="3.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <ellipse cx="89" cy="225" rx="2.5" ry="5" transform="rotate(-12 89 225)" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/>
+              <ellipse cx="99" cy="225" rx="2.5" ry="5" transform="rotate(12 99 225)" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/>
+              <path d="M117 232 H134 C136 232, 138 233, 138 236 V252 C137 257, 117 256, 117 251 V232 Z" fill="#FAF0DE" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="115" y="229" width="21" height="7" rx="3.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <ellipse cx="121" cy="225" rx="2.5" ry="5" transform="rotate(-12 121 225)" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/>
+              <ellipse cx="131" cy="225" rx="2.5" ry="5" transform="rotate(12 131 225)" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/>
+            `
+          },
+          {
+            id: "shoe-lolita-lace",
+            name: "Giày Lolita Ren Nơ Đôi",
+            style: "Tiểu thư ngọt ngào",
+            tier: "rare",
+            price: 520000,
+            svg: `
+              <rect x="88" y="224" width="13" height="24" rx="2.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M87 224 Q91 221 94.5 224 Q98 221 102 224" stroke="#E5A2AE" stroke-width="1.8" fill="none"/>
+              <rect x="119" y="224" width="13" height="24" rx="2.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M118 224 Q122 221 125.5 224 Q129 221 133 224" stroke="#E5A2AE" stroke-width="1.8" fill="none"/>
+              <ellipse cx="94" cy="252.5" rx="11.5" ry="6.6" fill="#E39CA7" stroke="#523B31" stroke-width="2"/>
+              <ellipse cx="126" cy="252.5" rx="11.5" ry="6.6" fill="#E39CA7" stroke="#523B31" stroke-width="2"/>
+              <path d="M89 247 L94 249.5 L99 247 L98 252 L94 250 L90 252 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.2"/>
+              <path d="M121 247 L126 249.5 L131 247 L130 252 L126 250 L122 252 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.2"/>
+            `
+          },
+          {
+            id: "shoe-geta-sakura",
+            name: "Guốc Gỗ Geta & Tất Tabi",
+            style: "Cổ điển Nhật Bản",
+            tier: "rare",
+            price: 640000,
+            svg: `
+              <rect x="88" y="230" width="13" height="19" rx="3" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <rect x="119" y="230" width="13" height="19" rx="3" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <rect x="83" y="250" width="22" height="5.5" rx="2" fill="#DFC39B" stroke="#523B31" stroke-width="1.8"/>
+              <rect x="86" y="255.5" width="4.5" height="3.5" fill="#B59168" stroke="#523B31" stroke-width="1.2"/>
+              <rect x="97.5" y="255.5" width="4.5" height="3.5" fill="#B59168" stroke="#523B31" stroke-width="1.2"/>
+              <path d="M86 250 L94 245 L102 250" stroke="#E08B9B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <rect x="115" y="250" width="22" height="5.5" rx="2" fill="#DFC39B" stroke="#523B31" stroke-width="1.8"/>
+              <rect x="118" y="255.5" width="4.5" height="3.5" fill="#B59168" stroke="#523B31" stroke-width="1.2"/>
+              <rect x="129.5" y="255.5" width="4.5" height="3.5" fill="#B59168" stroke="#523B31" stroke-width="1.2"/>
+              <path d="M118 250 L126 245 L134 250" stroke="#E08B9B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "shoe-star-heels",
+            name: "Giày Dạ Hội Dải Sao",
+            style: "Vũ hội ánh trăng",
+            tier: "legend",
+            price: 790000,
+            svg: `
+              <path d="M89 241 H100 M120 241 H131" stroke="#E2C170" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="94" cy="252.5" rx="11.5" ry="6.4" fill="#9BB0D4" stroke="#523B31" stroke-width="2"/>
+              <ellipse cx="126" cy="252.5" rx="11.5" ry="6.4" fill="#9BB0D4" stroke="#523B31" stroke-width="2"/>
+              <path d="M94 246 L95.3 248.8 L98.4 249.2 L96.2 251.2 L96.8 254.2 L94 252.6 L91.2 254.2 L91.8 251.2 L89.6 249.2 L92.7 248.8 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="0.9"/>
+              <path d="M126 246 L127.3 248.8 L130.4 249.2 L128.2 251.2 L128.8 254.2 L126 252.6 L123.2 254.2 L123.8 251.2 L121.6 249.2 L124.7 248.8 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="0.9"/>
+            `
+          },
+          {
+            id: "shoe-crystal-slipper",
+            name: "Hài Pha Lê Công Chúa",
+            style: "Trong suốt lấp lánh",
+            tier: "legend",
+            price: 950000,
+            svg: `
+              <ellipse cx="94" cy="252.5" rx="11.8" ry="6.5" fill="rgba(218, 238, 252, 0.92)" stroke="#7E9FBF" stroke-width="2"/>
+              <ellipse cx="126" cy="252.5" rx="11.8" ry="6.5" fill="rgba(218, 238, 252, 0.92)" stroke="#7E9FBF" stroke-width="2"/>
+              <path d="M88 252 Q94 249 100 252 M120 252 Q126 249 132 252" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="94" cy="247.5" r="2.8" fill="#FBE8A6" stroke="#B68B3C" stroke-width="1"/>
+              <circle cx="126" cy="247.5" r="2.8" fill="#FBE8A6" stroke="#B68B3C" stroke-width="1"/>
+              <path class="stk-twinkle t1" d="M82 246 V251 M79.5 248.5 H84.5" stroke="#FBE8A6" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="stk-twinkle t2" d="M138 246 V251 M135.5 248.5 H140.5" stroke="#FBE8A6" stroke-width="1.6" stroke-linecap="round"/>
             `
           }
         ]
@@ -9205,6 +10662,7 @@
             outfit: ["out-knit-cream"],
             hair: ["hair-bob"],
             hat: ["hat-none"],
+            acc: ["acc-none"],
             eyes: ["eyes-round"],
             nose: ["nose-dot"],
             mouth: ["mouth-smile"],
@@ -9216,6 +10674,7 @@
             outfit: "out-knit-cream",
             hair: "hair-bob",
             hat: "hat-none",
+            acc: "acc-none",
             eyes: "eyes-round",
             nose: "nose-dot",
             mouth: "mouth-smile",
@@ -9231,6 +10690,7 @@
           outfit: "out-knit-cream",
           hair: "hair-bob",
           hat: "hat-none",
+          acc: "acc-none",
           eyes: "eyes-round",
           nose: "nose-dot",
           mouth: "mouth-smile",
@@ -10767,6 +12227,10 @@
         document.querySelectorAll(".mode-tab").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.mode === this.mode);
         });
+
+        if (typeof AvatarUI !== "undefined" && typeof AvatarUI.syncDeskWithPomodoro === "function") {
+          AvatarUI.syncDeskWithPomodoro(false);
+        }
       }
     };
 
@@ -13258,10 +14722,128 @@
       backdrop: document.getElementById("avatarModal"),
       activeCat: "outfit",
       previewOverride: null,
+      lastDeskPomoState: null,
+      lastDeskSig: "",
 
       getCatalogItem(cat, id) {
         const list = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
         return list.find((x) => x.id === id) || list[0] || null;
+      },
+
+      softenInk(svgStr) {
+        return String(svgStr || "")
+          .replace(/#523B31/gi, "#4A3525")
+          .replace(/#4A372B/gi, "#4A3525");
+      },
+
+      getPomodoroState() {
+        if (typeof TimerModule === "undefined") return "idle";
+        if (!TimerModule.isRunning) return "idle";
+        if (TimerModule.mode === "shortBreak") return "shortBreak";
+        if (TimerModule.mode === "longBreak") return "longBreak";
+        return "focus";
+      },
+
+      renderPomoBackLayer(pomoState) {
+        if (pomoState !== "focus") return "";
+        return `
+          <g class="bm-study-chair">
+            <rect x="64" y="136" width="92" height="58" rx="18" fill="#EBD8BE" stroke="#4A3525" stroke-width="2.2"/>
+            <rect x="73" y="144" width="74" height="42" rx="12" fill="#F8EFE0" stroke="#D1BA9A" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+          </g>
+        `;
+      },
+
+      renderPomoFrontLayer(pomoState, skinFill) {
+        if (pomoState === "focus") {
+          return `
+            <g class="bm-study-scene">
+              <path d="M28 192 H192 V237 C192 242, 188 245, 183 245 H37 C32 245, 28 242, 28 237 Z" fill="#DFC39D" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="48" y="203" width="124" height="27" rx="6" fill="#ECD6B6" stroke="#4A3525" stroke-width="1.8"/>
+              <circle cx="110" cy="216.5" r="3.6" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.5"/>
+              <rect x="16" y="177" width="188" height="19" rx="9" fill="#F4E3C7" stroke="#4A3525" stroke-width="2.3"/>
+              <path d="M26 183 H194" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+              <rect x="26" y="160" width="18" height="19" rx="5" fill="#DCE9D7" stroke="#4A3525" stroke-width="1.9"/>
+              <path d="M44 164 C50 164, 50 174, 44 174" stroke="#4A3525" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path class="stk-steam s1" d="M33 156 C31 152, 35 149, 33 145" stroke="#B7A38E" stroke-width="1.6" stroke-linecap="round"/>
+              <path class="stk-steam s2" d="M38 155 C36 151, 40 148, 38 144" stroke="#B7A38E" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M62 176 C79 172, 98 173, 110 178 C122 173, 141 172, 158 176 L162 190 C144 186, 123 187, 110 191 C97 187, 76 186, 58 190 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="110" y1="178" x2="110" y2="191" stroke="#C7B69F" stroke-width="1.5"/>
+              <path d="M70 180 H99 M68 185 H96 M119 180 H149 M121 185 H146" stroke="#C9B9A3" stroke-width="1.4" stroke-linecap="round"/>
+              <ellipse cx="74" cy="180" rx="8.5" ry="6.2" fill="${skinFill}" stroke="#4A3525" stroke-width="2"/>
+              <g class="bm-writing-hand">
+                <path d="M144 160 L128 181 L132 184 L148 163 Z" fill="#F2C8CE" stroke="#4A3525" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M128 181 L125 186 L132 184 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
+                <circle cx="125.4" cy="185.6" r="1.1" fill="#4A3525"/>
+                <ellipse cx="138" cy="177" rx="8.5" ry="6.2" fill="${skinFill}" stroke="#4A3525" stroke-width="2"/>
+              </g>
+              <g class="bm-float-fx">
+                <circle cx="164" cy="56" r="3.4" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.6"/>
+                <circle cx="172" cy="46" r="4.8" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.6"/>
+                <path d="M171 31 C167 23, 176 15, 184 17 C190 12, 201 16, 202 24 C208 27, 207 37, 200 39 C195 44, 183 43, 178 39 C171 39, 168 35, 171 31 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M189 21 L191 25.8 L196 26.3 L192.2 29.6 L193.2 34.5 L189 32 L184.8 34.5 L185.8 29.6 L182 26.3 L187 25.8 Z" fill="#F6DE92" stroke="#4A3525" stroke-width="1.2" stroke-linejoin="round"/>
+              </g>
+            </g>
+          `;
+        }
+
+        if (pomoState === "shortBreak") {
+          return `
+            <g class="bm-short-break-fx">
+              <g class="bm-note-1">
+                <path d="M32 66 V43 L46 39 V60" stroke="#CF969C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <ellipse cx="28.5" cy="67" rx="4.8" ry="3.4" transform="rotate(-18 28.5 67)" fill="#CF969C" stroke="#4A3525" stroke-width="1.4"/>
+                <ellipse cx="42.5" cy="61" rx="4.8" ry="3.4" transform="rotate(-18 42.5 61)" fill="#CF969C" stroke="#4A3525" stroke-width="1.4"/>
+              </g>
+              <g class="bm-note-2">
+                <path d="M185 56 V35 L196 39" stroke="#84A97E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <ellipse cx="181.5" cy="57" rx="4.8" ry="3.4" transform="rotate(-18 181.5 57)" fill="#84A97E" stroke="#4A3525" stroke-width="1.4"/>
+              </g>
+              <g class="bm-float-fx">
+                <path d="M178 96 C178 96, 169 90, 169 84.5 C169 81.5, 171.5 79.5, 174.3 80.3 C176 80.8, 177.2 82.2, 178 83.6 C178.8 82.2, 180 80.8, 181.7 80.3 C184.5 79.5, 187 81.5, 187 84.5 C187 90, 178 96, 178 96 Z" fill="#F2B8C2" stroke="#4A3525" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M34 104 L36 109 L41 109.6 L37.2 113 L38.2 118 L34 115.4 L29.8 118 L30.8 113 L27 109.6 L32 109 Z" fill="#F6DE92" stroke="#4A3525" stroke-width="1.3" stroke-linejoin="round"/>
+              </g>
+            </g>
+          `;
+        }
+
+        if (pomoState === "longBreak") {
+          return `
+            <g class="bm-long-break-fx">
+              <g class="bm-boba-cup">
+                <line x1="166" y1="138" x2="161" y2="156" stroke="#8DA4BA" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M147 156 H176 L172 188 C171.5 191, 169 193, 166 193 H157 C154 193, 151.5 191, 151 188 Z" fill="#F3D9BA" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M146 156 C146 151, 177 151, 177 156 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8"/>
+                <circle cx="156" cy="186" r="2.3" fill="#4A3525"/>
+                <circle cx="162" cy="188" r="2.3" fill="#4A3525"/>
+                <circle cx="167.5" cy="185.5" r="2.3" fill="#4A3525"/>
+                <circle cx="160" cy="182" r="2.1" fill="#4A3525"/>
+              </g>
+              <g class="bm-teddy-prop">
+                <circle cx="34" cy="200" r="6" fill="#DFB892" stroke="#4A3525" stroke-width="1.8"/>
+                <circle cx="54" cy="200" r="6" fill="#DFB892" stroke="#4A3525" stroke-width="1.8"/>
+                <ellipse cx="44" cy="228" rx="14" ry="13" fill="#DFB892" stroke="#4A3525" stroke-width="1.9"/>
+                <ellipse cx="44" cy="230" rx="8" ry="7" fill="#F5E3CD"/>
+                <circle cx="44" cy="211" r="13" fill="#E6C29E" stroke="#4A3525" stroke-width="1.9"/>
+                <ellipse cx="44" cy="214.5" rx="5.5" ry="4" fill="#F7E8D5"/>
+                <circle cx="39.5" cy="209.5" r="1.5" fill="#4A3525"/>
+                <circle cx="48.5" cy="209.5" r="1.5" fill="#4A3525"/>
+                <ellipse cx="44" cy="213.2" rx="1.9" ry="1.3" fill="#4A3525"/>
+                <circle cx="33" cy="236" r="5" fill="#E6C29E" stroke="#4A3525" stroke-width="1.7"/>
+                <circle cx="55" cy="236" r="5" fill="#E6C29E" stroke="#4A3525" stroke-width="1.7"/>
+              </g>
+              <g class="bm-note-1">
+                <path d="M178 72 C178 72, 170 66.5, 170 61.5 C170 58.8, 172.3 57, 174.8 57.8 C176.3 58.3, 177.3 59.5, 178 60.8 C178.7 59.5, 179.7 58.3, 181.2 57.8 C183.7 57, 186 58.8, 186 61.5 C186 66.5, 178 72, 178 72 Z" fill="#B6CDE0" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-note-2">
+                <path d="M32 72 V54 L43 57" stroke="#8DA4BA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <ellipse cx="28.8" cy="73" rx="4.4" ry="3.1" transform="rotate(-18 28.8 73)" fill="#8DA4BA" stroke="#4A3525" stroke-width="1.4"/>
+              </g>
+            </g>
+          `;
+        }
+
+        return "";
       },
 
       buildFigureSVG(override = null, opts = {}) {
@@ -13274,7 +14856,7 @@
         const skin = APP_CONFIG.AVATAR_SKIN_TONES[av.skin] || APP_CONFIG.AVATAR_SKIN_TONES.milk;
         const hairCol = APP_CONFIG.AVATAR_HAIR_COLORS[av.hairColor] || APP_CONFIG.AVATAR_HAIR_COLORS.choco;
 
-        const paintHair = (s) => String(s || "")
+        const paintHair = (s) => this.softenInk(s)
           .replace(/__H_MAIN__/g, hairCol.main)
           .replace(/__H_DARK__/g, hairCol.dark)
           .replace(/__H_HI__/g, hairCol.hi);
@@ -13282,6 +14864,7 @@
         const hairItem   = this.getCatalogItem("hair", eq.hair);
         const outfitItem = this.getCatalogItem("outfit", eq.outfit);
         const hatItem    = this.getCatalogItem("hat", eq.hat);
+        const accItem    = this.getCatalogItem("acc", eq.acc);
         const eyesItem   = this.getCatalogItem("eyes", eq.eyes);
         const noseItem   = this.getCatalogItem("nose", eq.nose);
         const mouthItem  = this.getCatalogItem("mouth", eq.mouth);
@@ -13289,44 +14872,82 @@
         const makeupItem = this.getCatalogItem("makeup", eq.makeup);
         const shoesItem  = this.getCatalogItem("shoes", eq.shoes);
 
-        const vb = opts.viewBox || "0 0 220 278";
+        const vb = opts.viewBox || "0 0 220 264";
         const animate = opts.animate !== false;
         const showShadow = opts.showShadow !== false;
+        const isDeskWidget = Boolean(opts.isDeskWidget);
+        const pomoState = isDeskWidget ? (opts.pomoState || this.getPomodoroState()) : "idle";
         const animCls = animate ? "avatar-anim-body" : "";
 
-        return `<svg viewBox="${vb}" fill="none" aria-label="Nhân vật nữ chibi">
-          ${showShadow ? `<ellipse cx="110" cy="260" rx="42" ry="7" fill="rgba(166, 146, 126, 0.24)"/>` : ""}
+        // Hạ nhẹ các kiểu mắt/mũi/miệng/má hồng khác xuống nửa dưới khuôn mặt bánh bao
+        const eyesShift   = eyesItem && eyesItem.id !== "eyes-round" ? ' transform="translate(0, 4.5)"' : "";
+        const makeupShift = makeupItem && makeupItem.id !== "mk-natural" ? ' transform="translate(0, 5.5)"' : "";
+        const noseShift   = ' transform="translate(0, 4.5)"';
+        const mouthShift  = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 2.5)"' : "";
+
+        return `<svg viewBox="${vb}" fill="none" aria-label="Nhân vật Bé Mây Baby Cute Chibi">
+          ${showShadow && pomoState !== "focus" ? `<ellipse cx="110" cy="242" rx="38" ry="7" fill="rgba(74, 53, 37, 0.14)"/>` : ""}
+          ${this.renderPomoBackLayer(pomoState)}
           <g class="${animCls}">
-            ${hairItem ? paintHair(hairItem.back) : ""}
-            <rect x="88" y="208" width="13" height="43" rx="6" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
-            <rect x="119" y="208" width="13" height="43" rx="6" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
-            <path d="M84 152 L73 190 C71.5 194.5, 76 198, 80.5 196 C83.5 194.5, 85 191, 86 187 L93 158 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M136 152 L147 190 C148.5 194.5, 144 198, 139.5 196 C136.5 194.5, 135 191, 134 187 L127 158 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="103" y="131" width="14" height="19" rx="6" fill="${skin.shade}" stroke="#523B31" stroke-width="2"/>
-            <path d="M87 148 C96 144, 124 144, 133 148 L135 196 H85 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="1.8"/>
-            ${shoesItem ? shoesItem.svg : ""}
-            ${outfitItem ? outfitItem.svg : ""}
-            <circle cx="71" cy="100" r="6.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
-            <circle cx="149" cy="100" r="6.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
-            <ellipse cx="110" cy="95" rx="39" ry="37.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2.4"/>
-            ${makeupItem ? makeupItem.svg : ""}
-            ${eyesItem ? eyesItem.svg : ""}
-            ${noseItem ? noseItem.svg : ""}
-            ${mouthItem ? mouthItem.svg : ""}
-            ${hairItem ? paintHair(hairItem.front) : ""}
-            ${exprItem ? exprItem.svg : ""}
-            ${hatItem ? hatItem.svg : ""}
+            <!-- Lớp phía sau: phụ kiện sau, nón sau, tóc sau, trang phục sau -->
+            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+              ${accItem && accItem.back ? this.softenInk(accItem.back) : ""}
+            </g>
+            <g class="bm-head-group" transform="translate(110, 92) scale(1.06) translate(-110, -92)">
+              ${hatItem && hatItem.back ? this.softenInk(hatItem.back) : ""}
+              ${hairItem ? paintHair(hairItem.back) : ""}
+            </g>
+            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+              ${outfitItem && outfitItem.back ? this.softenInk(outfitItem.back) : ""}
+            </g>
+
+            <!-- Thân Chibi nhỏ gọn (đầu to thân nhỏ, tương thích toàn bộ tủ đồ) -->
+            <g class="bm-body-group" transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+              <rect x="88" y="208" width="13.5" height="43" rx="6.5" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <rect x="118.5" y="208" width="13.5" height="43" rx="6.5" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <g class="bm-arm-left">
+                <path d="M84 152 C77 163, 72 178, 73 189 C73.5 194.5, 79 197.5, 83.5 195 C86.5 193, 88 188, 89 182 L94 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M136 152 C143 163, 148 178, 147 189 C146.5 194.5, 141 197.5, 136.5 195 C133.5 193, 132 188, 131 182 L126 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <rect x="103" y="131" width="14" height="19" rx="6" fill="${skin.shade}" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M87 148 C96 143, 124 143, 133 148 C135 164, 136 180, 135 196 H85 C84 180, 85 164, 87 148 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="1.9" stroke-linejoin="round"/>
+              ${shoesItem ? this.softenInk(shoesItem.svg) : ""}
+              ${outfitItem ? this.softenInk(outfitItem.svg) : ""}
+            </g>
+
+            <!-- Đầu bánh bao Baby Cute (to tròn, mắt hạ thấp, má hồng tròn mềm) -->
+            <g class="bm-head-group" transform="translate(110, 92) scale(1.06) translate(-110, -92)">
+              <ellipse cx="67.5" cy="102" rx="6.6" ry="8.2" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="152.5" cy="102" rx="6.6" ry="8.2" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M68 88 C67 51, 84 38, 110 38 C136 38, 153 51, 152 88 C154 114, 145 137, 110 138 C75 137, 66 114, 68 88 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+              <g${makeupShift}>${makeupItem ? this.softenInk(makeupItem.svg) : ""}</g>
+              <g class="bm-eye-blink"${eyesShift}>${eyesItem ? this.softenInk(eyesItem.svg) : ""}</g>
+              <g${noseShift}>${noseItem ? this.softenInk(noseItem.svg) : ""}</g>
+              <g${mouthShift}>${mouthItem ? this.softenInk(mouthItem.svg) : ""}</g>
+              ${hairItem ? paintHair(hairItem.front) : ""}
+              <g class="avatar-anim-expr">${exprItem ? this.softenInk(exprItem.svg) : ""}</g>
+              <g transform="translate(0, -2)">${hatItem ? this.softenInk(hatItem.svg) : ""}</g>
+            </g>
+
+            <!-- Phụ kiện phía trước -->
+            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+              ${accItem && accItem.front ? this.softenInk(accItem.front) : ""}
+            </g>
           </g>
+          ${this.renderPomoFrontLayer(pomoState, skin.fill)}
         </svg>`;
       },
 
       getThumbViewBox(cat) {
-        if (cat === "outfit") return "52 132 116 112";
-        if (cat === "hair")   return "42 14 136 136";
-        if (cat === "hat")    return "42 4 136 106";
-        if (cat === "shoes")  return "66 218 88 48";
-        if (cat === "expr")   return "46 56 134 86";
-        return "66 68 88 68";
+        if (cat === "outfit") return "46 132 128 112";
+        if (cat === "hair")   return "32 10 156 156";
+        if (cat === "hat")    return "32 0 156 116";
+        if (cat === "acc")    return "16 44 188 188";
+        if (cat === "shoes")  return "68 208 84 44";
+        if (cat === "expr")   return "40 52 146 92";
+        return "62 72 96 72";
       },
 
       open() {
@@ -13342,28 +14963,67 @@
         this.backdrop.setAttribute("aria-hidden", "true");
       },
 
+      syncDeskWithPomodoro(force = false) {
+        const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
+        const deskWrap = document.getElementById("avatarDeskWidget");
+        const deskBtn = document.getElementById("btnAvatarDeskOpen");
+        const deskName = document.getElementById("avatarDeskName");
+        const statusTag = document.getElementById("avatarDeskStatusTag");
+        if (!deskWrap || !deskBtn) return;
+
+        deskWrap.hidden = !av.showOnDesk;
+        if (deskName) deskName.textContent = av.name || "Bé Mây";
+        if (!av.showOnDesk) return;
+
+        const pomoState = this.getPomodoroState();
+        deskWrap.setAttribute("data-pomo-state", pomoState);
+
+        if (statusTag) {
+          const isPaused =
+            pomoState === "idle" &&
+            typeof TimerModule !== "undefined" &&
+            TimerModule.getElapsedSeconds() > 0;
+          const labels = {
+            idle: isPaused ? "Tạm dừng" : "Chờ",
+            focus: "Đang học",
+            shortBreak: "Nhảy múa",
+            longBreak: "Thư giãn"
+          };
+          statusTag.textContent = labels[pomoState] || "Chờ";
+        }
+
+        const sig = JSON.stringify({
+          skin: av.skin,
+          hairColor: av.hairColor,
+          equipped: av.equipped
+        });
+
+        if (force || pomoState !== this.lastDeskPomoState || sig !== this.lastDeskSig || !deskBtn.innerHTML) {
+          this.lastDeskPomoState = pomoState;
+          this.lastDeskSig = sig;
+          deskBtn.innerHTML = this.buildFigureSVG(null, {
+            viewBox: "8 12 204 242",
+            animate: true,
+            showShadow: true,
+            isDeskWidget: true,
+            pomoState
+          });
+        }
+      },
+
       refreshAll() {
         const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
 
         const topBadge = document.getElementById("avatarTopBadge");
         if (topBadge) {
           topBadge.innerHTML = this.buildFigureSVG(null, {
-            viewBox: "56 16 108 118",
+            viewBox: "50 18 120 124",
             animate: false,
             showShadow: false
           });
         }
 
-        const deskWrap = document.getElementById("avatarDeskWidget");
-        const deskBtn = document.getElementById("btnAvatarDeskOpen");
-        const deskName = document.getElementById("avatarDeskName");
-        if (deskWrap && deskBtn) {
-          deskWrap.hidden = !av.showOnDesk;
-          if (av.showOnDesk) {
-            deskBtn.innerHTML = this.buildFigureSVG(null, { animate: true, showShadow: true });
-          }
-        }
-        if (deskName) deskName.textContent = av.name || "Bé Mây";
+        this.syncDeskWithPomodoro(true);
 
         if (this.backdrop && this.backdrop.classList.contains("open")) {
           this.renderModal();
@@ -13376,6 +15036,16 @@
 
         const moneyPill = document.getElementById("avatarMoneyPill");
         if (moneyPill) moneyPill.textContent = `🪙 ${PiggyBankUI.formatVND(wallet.available)}`;
+
+        const countPill = document.getElementById("avatarOwnedCountPill");
+        if (countPill) {
+          let totalItems = 0, totalOwned = 0;
+          Object.keys(APP_CONFIG.AVATAR_CATALOG || {}).forEach((k) => {
+            totalItems += (APP_CONFIG.AVATAR_CATALOG[k] || []).length;
+            totalOwned += ((av.owned && av.owned[k]) || []).length;
+          });
+          countPill.textContent = `${totalOwned}/${totalItems}`;
+        }
 
         const stage = document.getElementById("avatarStageFigure");
         if (stage) {
@@ -13460,7 +15130,12 @@
           const isTrying = Boolean(this.previewOverride && this.previewOverride.cat === cat && this.previewOverride.itemId === item.id);
           const canBuy = !isOwned && wallet.available >= item.price;
 
-          const cardCls = isEquipped ? "owned equipped" : (isTrying ? "trying" : (isOwned ? "owned" : "locked"));
+          const tierCls = item.tier ? ` tier-${item.tier}` : "";
+          const tierPill = item.tier === "legend"
+            ? `<span class="avatar-tier-pill legend">✧ Tuyệt phẩm</span>`
+            : (item.tier === "rare" ? `<span class="avatar-tier-pill rare">✦ Cao cấp</span>` : "");
+
+          const cardCls = (isEquipped ? "owned equipped" : (isTrying ? "trying" : (isOwned ? "owned" : "locked"))) + tierCls;
           const priceTxt = isOwned ? (isEquipped ? "Đang dùng" : "Đã có") : (item.price === 0 ? "Miễn phí" : PiggyBankUI.formatCompactVND(item.price));
           const reqCls = (isOwned || canBuy) ? "met" : "";
 
@@ -13487,6 +15162,7 @@
                 ${thumbSVG}
               </button>
               <div class="avatar-item-name">${escapeHTML(item.name)}</div>
+              ${tierPill}
               <div class="avatar-item-style">${escapeHTML(item.style || "")}</div>
               <div class="sticker-req ${reqCls}">${priceTxt}</div>
               ${actionHTML}

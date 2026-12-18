@@ -4328,6 +4328,72 @@
       box-shadow: 0 1px 4px rgba(82, 59, 49, 0.08);
     }
 
+    /* Thanh chọn 10 màu tóc pastel & tự nhiên ngay trong tab Tóc */
+    .avatar-hair-palette-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px 10px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: #FAF6F0;
+      border: 1.25px solid #E6DDD0;
+      flex-shrink: 0;
+    }
+
+    .avatar-hair-palette-bar[hidden] {
+      display: none;
+    }
+
+    .avatar-hair-palette-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .avatar-hair-palette-name {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #FFFDF9;
+      border: 1px solid #E2D7C6;
+      color: var(--ink-main);
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .avatar-hair-palette-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-hair-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(74, 53, 37, 0.28);
+      background: radial-gradient(circle at 32% 28%, var(--sw-hi, #fff) 0%, var(--sw-bg) 52%, var(--sw-dark, var(--sw-bg)) 100%);
+      padding: 0;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .avatar-hair-chip:hover {
+      transform: scale(1.14);
+      border-color: var(--outline-warm);
+    }
+
+    .avatar-hair-chip.active {
+      box-shadow: 0 0 0 2px #FFFDF9, 0 0 0 3.6px var(--outline-warm);
+      transform: scale(1.06);
+    }
+
     .avatar-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4379,12 +4445,12 @@
     }
 
     .avatar-thumb-btn {
-      width: 72px;
-      height: 72px;
-      border: none;
-      border-radius: 11px;
+      width: 82px;
+      height: 82px;
+      border: 1px solid rgba(166, 146, 126, 0.2);
+      border-radius: 12px;
       background: #FAF6F0;
-      padding: 3px;
+      padding: 2px;
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -5687,6 +5753,14 @@
             <button type="button" class="avatar-cat-tab" data-avatar-cat="expr">Biểu cảm</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="makeup">Trang điểm</button>
             <button type="button" class="avatar-cat-tab" data-avatar-cat="shoes">Giày dép</button>
+          </div>
+
+          <div class="avatar-hair-palette-bar" id="avatarHairPaletteBar" hidden>
+            <div class="avatar-hair-palette-head">
+              <span>🎨 Màu tóc:</span>
+              <span class="avatar-hair-palette-name" id="avatarHairPaletteActiveName">Nâu hạt dẻ</span>
+            </div>
+            <div class="avatar-hair-palette-swatches" id="avatarHairPaletteSwatches"></div>
           </div>
 
           <div class="avatar-grid" id="avatarGrid"></div>
@@ -8649,16 +8723,16 @@
       },
 
       AVATAR_HAIR_COLORS: {
-        choco:    { name: "Nâu sô-cô-la", main: "#6B4E40", dark: "#533A2E", hi: "#876758" },
-        ink:      { name: "Đen khói",     main: "#494346", dark: "#363134", hi: "#686064" },
-        honey:    { name: "Nâu mật ong",  main: "#A97D56", dark: "#8C6340", hi: "#C49B74" },
-        milk:     { name: "Hồng trà sữa", main: "#C998A0", dark: "#AE7D86", hi: "#DFB5BC" },
-        mist:     { name: "Xanh khói",    main: "#7E93A8", dark: "#63778C", hi: "#9DB2C7" },
-        cream:    { name: "Vàng kem bơ",  main: "#DFC38A", dark: "#C3A46B", hi: "#EFE0B4" },
-        lavender: { name: "Tím oải hương",main: "#B3A1CA", dark: "#9581B0", hi: "#CFC1E2" },
-        rosegold: { name: "Vàng hồng",    main: "#D4A396", dark: "#B68476", hi: "#E8BFB4" },
-        matcha:   { name: "Trà xanh khói",main: "#89A58D", dark: "#6D8A71", hi: "#A9C2AD" },
-        silver:   { name: "Trăng bạc",    main: "#CED5DF", dark: "#AEB7C4", hi: "#E9EEF5" }
+        choco:    { name: "Nâu hạt dẻ",    main: "#7A5440", dark: "#5C3D2D", hi: "#A47A63" },
+        ink:      { name: "Đen than",      main: "#423D43", dark: "#2F2B30", hi: "#6A636D" },
+        honey:    { name: "Vàng mật ong",  main: "#C99658", dark: "#A4743B", hi: "#E9C38C" },
+        rosegold: { name: "Nâu trà sữa",   main: "#B6947B", dark: "#92725A", hi: "#D8BCAA" },
+        milk:     { name: "Hồng phấn",     main: "#E2ACB9", dark: "#C38A98", hi: "#F9D6DF" },
+        mist:     { name: "Xanh pastel",   main: "#93B5D0", dark: "#7296B3", hi: "#C1DCF2" },
+        lavender: { name: "Tím oải hương", main: "#B8A5D6", dark: "#9682B8", hi: "#DAD0F2" },
+        silver:   { name: "Trắng bạch kim",main: "#E5E8EE", dark: "#C6CCD7", hi: "#FFFFFF" },
+        cream:    { name: "Vàng kem bơ",   main: "#E5CC8F", dark: "#C5A868", hi: "#F9E9C2" },
+        matcha:   { name: "Xanh matcha",   main: "#93B397", dark: "#739478", hi: "#BCE0BF" }
       },
 
       AVATAR_CATALOG: {
@@ -9138,14 +9212,24 @@
             style: "Tự nhiên",
             price: 0,
             back: `
-              <path d="M55 90 C50 124, 60 147, 82 150 C96 152, 124 152, 138 150 C160 147, 170 124, 165 90 C162 43, 141 24, 110 24 C79 24, 58 43, 55 90 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M54 90 C49 124, 59 148, 82 151 C96 153, 124 153, 138 151 C161 148, 171 124, 166 90 C163 42, 141 22, 110 22 C79 22, 57 42, 54 90 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M63 112 C62 128, 68 140, 79 146 M157 112 C158 128, 152 140, 141 146" stroke="__H_MAIN__" stroke-width="2.4" stroke-linecap="round" opacity="0.65" fill="none"/>
+              <path d="M68 122 C70 134, 76 142, 84 147 M152 122 C150 134, 144 142, 136 147" stroke="__H_HI__" stroke-width="1.4" stroke-linecap="round" opacity="0.4" fill="none"/>
             `,
             front: `
-              <path d="M59 88 C59 44, 82 26, 110 26 C138 26, 161 44, 161 88 C156 75, 149 67, 141 64 C140 77, 133 85, 126 86 C124 76, 119 69, 113 67 C111 79, 103 85, 95 86 C93 76, 88 69, 81 66 C73 69, 66 76, 59 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M60 80 C54 106, 59 131, 73 143 C79 131, 76 111, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M160 80 C166 106, 161 131, 147 143 C141 131, 144 111, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M82 45 C96 38, 124 38, 138 45" stroke="__H_HI__" stroke-width="3.2" stroke-linecap="round" opacity="0.72" fill="none"/>
-              <path d="M107 26 C104 19, 112 16, 115 23" stroke="#4A3525" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Mái tỉa thưa nhẹ nhàng + phồng đỉnh đầu -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 75, 149 67, 142 64 C140 76, 134 83, 128 84 C126 73, 122 65, 117 63 C114 75, 111 82, 108 83 C106 73, 102 65, 97 63 C93 74, 88 82, 82 83 C80 73, 76 66, 71 64 C66 70, 62 78, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Nét tỉa lọn mảnh bên trong tóc mái -->
+              <path d="M90 48 C87 60, 85 71, 83 80 M104 45 C106 58, 107 70, 108 80 M122 47 C125 59, 127 70, 128 81" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <!-- Vệt sáng bồng bềnh trên đỉnh tóc -->
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M92 49 C104 45, 116 45, 128 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <!-- Hai lọn tóc mai ôm tự nhiên vào má bánh bao -->
+              <path d="M59 79 C54 105, 59 130, 72 142 C77 132, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C166 105, 161 130, 148 142 C143 132, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 98 C62 114, 65 127, 70 136 M156 98 C158 114, 155 127, 150 136" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <path d="M107 24 C104 17, 112 14, 115 21" stroke="#4A3525" stroke-width="1.9" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -9154,14 +9238,19 @@
             style: "Nữ tính",
             price: 90000,
             back: `
-              <path d="M56 88 C49 134, 52 180, 66 208 C85 217, 135 217, 154 208 C168 180, 171 134, 164 88 C161 43, 141 24, 110 24 C79 24, 59 43, 56 88 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M55 88 C47 132, 50 176, 62 204 C72 211, 86 213, 98 211 C104 215, 116 215, 122 211 C134 213, 148 211, 158 204 C170 176, 173 132, 165 88 C162 42, 141 22, 110 22 C79 22, 58 42, 55 88 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M62 126 C57 156, 60 184, 69 204 M158 126 C163 156, 160 184, 151 204" stroke="__H_MAIN__" stroke-width="3" stroke-linecap="round" opacity="0.7" fill="none"/>
+              <path d="M72 138 C69 166, 72 190, 79 207 M148 138 C151 166, 148 190, 141 207" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.42" fill="none"/>
+              <path d="M67 166 C66 184, 70 198, 76 208 M153 166 C154 184, 150 198, 144 208" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
             `,
             front: `
-              <path d="M59 88 C59 44, 82 26, 110 26 C138 26, 161 44, 161 88 C154 74, 144 66, 133 64 C130 77, 122 84, 114 85 C109 75, 103 68, 95 66 C91 77, 83 84, 74 85 C68 78, 64 81, 59 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M60 80 C55 113, 60 146, 72 162 C78 146, 76 117, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M160 80 C165 113, 160 146, 148 162 C142 146, 144 117, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M82 45 C96 38, 124 38, 138 45" stroke="__H_HI__" stroke-width="3.2" stroke-linecap="round" opacity="0.72" fill="none"/>
-            `
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C155 74, 145 66, 134 62 C131 75, 124 83, 116 84 C113 73, 108 65, 101 62 C97 75, 90 83, 82 84 C78 74, 73 68, 67 68 C63 74, 60 80, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 47 C85 59, 83 70, 82 81 M109 45 C112 57, 114 70, 116 81 M129 48 C132 58, 135 67, 137 74" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M59 79 C55 106, 59 132, 71 144 C76 133, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C165 106, 161 132, 149 144 C144 133, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C63 116, 65 128, 70 137 M156 100 C157 116, 155 128, 150 137" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+`
           },
           {
             id: "hair-double-buns",
@@ -9169,18 +9258,27 @@
             style: "Đáng yêu",
             price: 130000,
             back: `
-              <circle cx="67" cy="48" r="18" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
-              <circle cx="153" cy="48" r="18" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
-              <circle cx="67" cy="48" r="11" fill="none" stroke="__H_HI__" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.6"/>
-              <circle cx="153" cy="48" r="11" fill="none" stroke="__H_HI__" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.6"/>
-              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 112, 142 132, 110 132 C78 132, 67 112, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <circle cx="62" cy="44" r="20" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
+              <circle cx="158" cy="44" r="20" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
+              <path d="M51 39 C56 30, 69 30, 73 41 M53 49 C59 54, 68 53, 72 47" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.58" fill="none"/>
+              <path d="M147 41 C151 30, 164 30, 169 39 M148 47 C152 53, 161 54, 167 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.58" fill="none"/>
+              <path d="M60 86 C60 44, 82 24, 110 24 C138 24, 160 44, 160 86 C160 116, 147 136, 110 136 C73 136, 60 116, 60 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 71, 138 65, 131 63 C129 74, 123 79, 117 80 C115 71, 111 66, 106 65 C104 74, 98 80, 91 80 C89 71, 84 65, 78 64 C74 69, 71 75, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M70 79 C67 98, 70 116, 77 125 C81 114, 80 100, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M150 79 C153 98, 150 116, 143 125 C139 114, 140 100, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="77" cy="59" r="3.4" fill="#F2C2CB" stroke="#523B31" stroke-width="1.3"/>
-              <circle cx="143" cy="59" r="3.4" fill="#F2C2CB" stroke="#523B31" stroke-width="1.3"/>
+              <!-- Mái tỉa thưa nhẹ nhàng + phồng đỉnh đầu -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 75, 149 67, 142 64 C140 76, 134 83, 128 84 C126 73, 122 65, 117 63 C114 75, 111 82, 108 83 C106 73, 102 65, 97 63 C93 74, 88 82, 82 83 C80 73, 76 66, 71 64 C66 70, 62 78, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Nét tỉa lọn mảnh bên trong tóc mái -->
+              <path d="M90 48 C87 60, 85 71, 83 80 M104 45 C106 58, 107 70, 108 80 M122 47 C125 59, 127 70, 128 81" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <!-- Vệt sáng bồng bềnh trên đỉnh tóc -->
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M92 49 C104 45, 116 45, 128 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <!-- Hai lọn tóc mai ôm tự nhiên vào má bánh bao -->
+              <path d="M59 79 C54 105, 59 130, 72 142 C77 132, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C166 105, 161 130, 148 142 C143 132, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 98 C62 114, 65 127, 70 136 M156 98 C158 114, 155 127, 150 136" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <path d="M68 54 C71 49, 78 51, 79 57 C74 59, 69 58, 68 54 Z" fill="#F4C7D0" stroke="#4A3525" stroke-width="1.4"/>
+              <path d="M152 54 C149 49, 142 51, 141 57 C146 59, 151 58, 152 54 Z" fill="#F4C7D0" stroke="#4A3525" stroke-width="1.4"/>
             `
           },
           {
@@ -9189,22 +9287,28 @@
             style: "Đồng quê dịu",
             price: 160000,
             back: `
-              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 116, 144 134, 110 134 C76 134, 67 116, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
-              <ellipse cx="74" cy="144" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="72" cy="160" rx="8" ry="9.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="71" cy="175" rx="7" ry="8.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M66 184 L71 196 L76 184 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
-              <circle cx="71" cy="183" r="3.2" fill="#F5DE9E" stroke="#523B31" stroke-width="1.3"/>
-              <ellipse cx="146" cy="144" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="148" cy="160" rx="8" ry="9.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="149" cy="175" rx="7" ry="8.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M144 184 L149 196 L154 184 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
-              <circle cx="149" cy="183" r="3.2" fill="#F5DE9E" stroke="#523B31" stroke-width="1.3"/>
+              <path d="M59 86 C59 44, 82 24, 110 24 C138 24, 161 44, 161 86 C161 118, 148 138, 110 138 C72 138, 59 118, 59 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
+              <ellipse cx="72" cy="145" rx="9.5" ry="10.5" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="69" cy="161" rx="8.8" ry="10" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="68" cy="176" rx="7.6" ry="9" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M63 185 C65 192, 68 197, 68 199 C70 196, 73 191, 74 185 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M69 141 C72 146, 70 152, 68 158 M67 166 C70 171, 69 176, 68 181" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.55" fill="none"/>
+              <circle cx="68.5" cy="184" r="3.4" fill="#F5DE9E" stroke="#4A3525" stroke-width="1.3"/>
+              <ellipse cx="148" cy="145" rx="9.5" ry="10.5" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="151" cy="161" rx="8.8" ry="10" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="152" cy="176" rx="7.6" ry="9" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M146 185 C147 191, 150 196, 152 199 C152 197, 155 192, 157 185 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M151 141 C148 146, 150 152, 152 158 M153 166 C150 171, 151 176, 152 181" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.55" fill="none"/>
+              <circle cx="151.5" cy="184" r="3.4" fill="#F5DE9E" stroke="#4A3525" stroke-width="1.3"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 70, 134 62, 112 60 C110 68, 106 75, 98 78 C95 68, 92 64, 86 62 C78 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M88 49 Q110 43 132 49" stroke="__H_HI__" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
-            `
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C155 74, 145 66, 134 62 C131 75, 124 83, 116 84 C113 73, 108 65, 101 62 C97 75, 90 83, 82 84 C78 74, 73 68, 67 68 C63 74, 60 80, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 47 C85 59, 83 70, 82 81 M109 45 C112 57, 114 70, 116 81 M129 48 C132 58, 135 67, 137 74" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M59 79 C55 106, 59 132, 71 144 C76 133, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C165 106, 161 132, 149 144 C144 133, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C63 116, 65 128, 70 137 M156 100 C157 116, 155 128, 150 137" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+`
           },
           {
             id: "hair-ponytail",
@@ -9212,14 +9316,25 @@
             style: "Trẻ trung",
             price: 180000,
             back: `
-              <path d="M134 48 C158 46, 174 74, 168 118 C164 140, 152 152, 144 150 C149 132, 150 104, 136 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 114, 142 130, 110 130 C78 130, 67 114, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <path d="M138 44 C166 42, 184 74, 176 122 C172 146, 158 160, 148 156 C154 136, 154 106, 138 80 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M154 62 C166 84, 168 112, 158 142 M162 76 C172 96, 172 120, 163 144" stroke="__H_MAIN__" stroke-width="2.6" stroke-linecap="round" opacity="0.68" fill="none"/>
+              <path d="M159 68 C168 88, 168 112, 161 134" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.5" fill="none"/>
+              <path d="M60 86 C60 44, 82 24, 110 24 C138 24, 160 44, 160 86 C160 116, 147 134, 110 134 C73 134, 60 116, 60 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C146 72, 140 65, 133 63 C129 73, 122 79, 115 80 C112 71, 108 65, 101 64 C98 73, 91 79, 83 80 C78 72, 73 74, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M70 80 C68 96, 70 112, 76 121 C80 111, 79 98, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M150 80 C152 96, 150 112, 144 121 C140 111, 141 98, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <ellipse cx="142" cy="52" rx="6" ry="4" transform="rotate(-24 142 52)" fill="#E39CA7" stroke="#523B31" stroke-width="1.6"/>
+              <!-- Mái tỉa thưa nhẹ nhàng + phồng đỉnh đầu -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 75, 149 67, 142 64 C140 76, 134 83, 128 84 C126 73, 122 65, 117 63 C114 75, 111 82, 108 83 C106 73, 102 65, 97 63 C93 74, 88 82, 82 83 C80 73, 76 66, 71 64 C66 70, 62 78, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Nét tỉa lọn mảnh bên trong tóc mái -->
+              <path d="M90 48 C87 60, 85 71, 83 80 M104 45 C106 58, 107 70, 108 80 M122 47 C125 59, 127 70, 128 81" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <!-- Vệt sáng bồng bềnh trên đỉnh tóc -->
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M92 49 C104 45, 116 45, 128 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <!-- Hai lọn tóc mai ôm tự nhiên vào má bánh bao -->
+              <path d="M59 79 C54 105, 59 130, 72 142 C77 132, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C166 105, 161 130, 148 142 C143 132, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 98 C62 114, 65 127, 70 136 M156 98 C158 114, 155 127, 150 136" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <ellipse cx="145" cy="49" rx="6.5" ry="4.5" transform="rotate(-24 145 49)" fill="#E6A1AE" stroke="#4A3525" stroke-width="1.6"/>
             `
           },
           {
@@ -9228,14 +9343,23 @@
             style: "Mềm mại bồng bềnh",
             price: 220000,
             back: `
-              <path d="M64 82 C54 102, 62 122, 56 144 C52 162, 62 184, 70 202 C86 210, 134 210, 150 202 C158 184, 168 162, 164 144 C158 122, 166 102, 156 82 C154 45, 136 30, 110 30 C84 30, 66 45, 64 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Tóc sau uốn sóng bồng bềnh mềm mại, tỉa lọn rõ nét (khắc phục mảng đặc) -->
+              <path d="M56 84 C44 106, 54 128, 46 152 C40 172, 50 195, 62 208 C74 214, 88 214, 98 209 C105 215, 115 215, 122 209 C132 214, 146 214, 158 208 C170 195, 180 172, 174 152 C166 128, 176 106, 164 84 C160 41, 140 22, 110 22 C80 22, 60 41, 56 84 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Các dải lọn sóng bồng bềnh bên trong -->
+              <path d="M62 114 C52 134, 62 154, 54 178 C51 189, 58 200, 68 206" stroke="__H_MAIN__" stroke-width="4.2" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M158 114 C168 134, 158 154, 166 178 C169 189, 162 200, 152 206" stroke="__H_MAIN__" stroke-width="4.2" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M72 130 C64 150, 74 170, 68 194 M148 130 C156 150, 146 170, 152 194" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.48" fill="none"/>
+              <path d="M60 144 C56 160, 64 176, 60 194 M160 144 C164 160, 156 176, 160 194" stroke="#4A3525" stroke-width="1.25" stroke-linecap="round" opacity="0.3" fill="none"/>
             `,
             front: `
-              <path d="M68 83 C68 50, 86 34, 110 34 C134 34, 152 50, 152 83 C145 71, 136 63, 126 61 C124 72, 117 79, 110 80 C103 79, 96 72, 94 61 C84 63, 75 71, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C62 104, 68 128, 66 152 C74 144, 78 124, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M151 78 C158 104, 152 128, 154 152 C146 144, 142 124, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
-            `
+              <!-- Mái bay nhẹ kiểu công chúa chia ngôi giữa mềm mại -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 76, 150 68, 143 64 C139 76, 132 82, 125 83 C122 72, 117 65, 110 62 C103 65, 98 72, 95 83 C88 82, 81 76, 77 64 C70 68, 64 76, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 28 C110 40, 110 51, 110 62 M98 46 C95 58, 94 70, 94 80 M122 46 C125 58, 126 70, 126 80" stroke="#4A3525" stroke-width="1.25" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M80 43 C95 36, 125 36, 140 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M59 79 C53 108, 59 135, 69 152 C76 140, 77 118, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C167 108, 161 135, 151 152 C144 140, 143 118, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C61 118, 64 134, 69 144 M156 100 C159 118, 156 134, 151 144" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.48" fill="none"/>
+`
           },
           {
             id: "hair-halfup-bow",
@@ -9243,15 +9367,26 @@
             style: "Tiểu thư",
             price: 250000,
             back: `
-              <path d="M64 82 C58 124, 62 164, 74 196 C90 203, 130 203, 146 196 C158 164, 162 124, 156 82 C154 45, 136 30, 110 30 C84 30, 66 45, 64 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M56 84 C48 124, 53 166, 66 198 C82 206, 138 206, 154 198 C167 166, 172 124, 164 84 C160 41, 140 22, 110 22 C80 22, 60 41, 56 84 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 122 C58 152, 63 178, 74 198 M156 122 C162 152, 157 178, 146 198" stroke="__H_MAIN__" stroke-width="3.4" stroke-linecap="round" opacity="0.7" fill="none"/>
+              <path d="M73 142 C70 166, 74 184, 82 198 M147 142 C150 166, 146 184, 138 198" stroke="__H_HI__" stroke-width="1.6" stroke-linecap="round" opacity="0.45" fill="none"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C147 71, 140 65, 132 63 C129 73, 121 79, 114 80 C110 70, 105 64, 98 63 C95 73, 88 79, 80 80 C75 73, 71 75, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 79 C65 104, 68 128, 76 144 C81 130, 80 108, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M151 79 C155 104, 152 128, 144 144 C139 130, 140 108, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M110 35 C100 24, 90 28, 93 36 C96 42, 104 41, 110 37 Z" fill="#F2C2CB" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M110 35 C120 24, 130 28, 127 36 C124 42, 116 41, 110 37 Z" fill="#F2C2CB" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
-              <circle cx="110" cy="36" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.5"/>
+              <!-- Mái tỉa thưa nhẹ nhàng + phồng đỉnh đầu -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 75, 149 67, 142 64 C140 76, 134 83, 128 84 C126 73, 122 65, 117 63 C114 75, 111 82, 108 83 C106 73, 102 65, 97 63 C93 74, 88 82, 82 83 C80 73, 76 66, 71 64 C66 70, 62 78, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Nét tỉa lọn mảnh bên trong tóc mái -->
+              <path d="M90 48 C87 60, 85 71, 83 80 M104 45 C106 58, 107 70, 108 80 M122 47 C125 59, 127 70, 128 81" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <!-- Vệt sáng bồng bềnh trên đỉnh tóc -->
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M92 49 C104 45, 116 45, 128 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <!-- Hai lọn tóc mai ôm tự nhiên vào má bánh bao -->
+              <path d="M59 79 C54 105, 59 130, 72 142 C77 132, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C166 105, 161 130, 148 142 C143 132, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 98 C62 114, 65 127, 70 136 M156 98 C158 114, 155 127, 150 136" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <path d="M110 26 C99 15, 88 19, 91 27 C94 33, 103 32, 110 28 Z" fill="#F4C7D0" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M110 26 C121 15, 132 19, 129 27 C126 33, 117 32, 110 28 Z" fill="#F4C7D0" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="110" cy="27" r="3.6" fill="#E39CA7" stroke="#4A3525" stroke-width="1.5"/>
             `
           },
           {
@@ -9260,13 +9395,16 @@
             style: "Cổ điển Nhật",
             price: 340000,
             back: `
-              <path d="M62 82 C57 132, 58 186, 68 226 C86 234, 134 234, 152 226 C162 186, 163 132, 158 82 C156 44, 137 29, 110 29 C83 29, 64 44, 62 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M54 84 C48 134, 50 186, 62 224 C82 233, 138 233, 158 224 C170 186, 172 134, 166 84 C162 41, 140 22, 110 22 C80 22, 58 41, 54 84 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M62 128 C58 164, 60 198, 68 222 M158 128 C162 164, 160 198, 152 222" stroke="__H_MAIN__" stroke-width="3.2" stroke-linecap="round" opacity="0.68" fill="none"/>
+              <path d="M72 146 C70 176, 72 204, 78 224 M148 146 C150 176, 148 204, 142 224" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.42" fill="none"/>
             `,
             front: `
-              <path d="M62 82 C62 46, 83 28, 110 28 C137 28, 158 46, 158 82 C152 78, 146 76, 141 76 C125 78, 95 78, 79 76 C74 76, 68 78, 62 82 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M63 76 C60 96, 61 114, 65 129 C70 131, 76 130, 80 127 C80 112, 80 94, 79 76 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M157 76 C160 96, 159 114, 155 129 C150 131, 144 130, 140 127 C140 112, 140 94, 141 76 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.7" fill="none"/>
+              <path d="M58 84 C58 43, 81 24, 110 24 C139 24, 162 43, 162 84 C155 79, 148 77, 142 77 C134 80, 126 80, 120 77 C115 80, 105 80, 100 77 C94 80, 86 80, 78 77 C72 77, 65 79, 58 84 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 48 C89 60, 88 70, 88 78 M110 46 V78 M130 48 C131 60, 132 70, 132 78" stroke="#4A3525" stroke-width="1.15" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M59 77 C56 97, 57 116, 62 131 C68 133, 74 132, 78 128 C78 113, 78 95, 77 77 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 77 C164 97, 163 116, 158 131 C152 133, 146 132, 142 128 C142 113, 142 95, 143 77 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.5" stroke-linecap="round" opacity="0.72" fill="none"/>
             `
           },
           {
@@ -9275,18 +9413,29 @@
             style: "Ngọt ngào búp bê",
             price: 480000,
             back: `
-              <path d="M67 56 C44 64, 34 94, 42 126 C35 150, 44 178, 60 192 C70 180, 68 156, 64 134 C72 114, 72 86, 72 64 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M153 56 C176 64, 186 94, 178 126 C185 150, 176 178, 160 192 C150 180, 152 156, 156 134 C148 114, 148 86, 148 64 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 114, 142 132, 110 132 C78 132, 67 114, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <path d="M62 54 C38 62, 26 94, 35 126 C28 152, 38 182, 56 196 C68 184, 66 158, 62 134 C71 114, 71 86, 70 64 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M158 54 C182 62, 194 94, 185 126 C192 152, 182 182, 164 196 C152 184, 154 158, 158 134 C149 114, 149 86, 150 64 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M47 82 C38 106, 48 132, 41 160 C39 172, 45 184, 54 190 M173 82 C182 106, 172 132, 179 160 C181 172, 175 184, 166 190" stroke="__H_MAIN__" stroke-width="3.8" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M52 94 C44 116, 54 140, 48 168 M168 94 C176 116, 166 140, 172 168" stroke="__H_HI__" stroke-width="1.6" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <path d="M60 86 C60 44, 82 24, 110 24 C138 24, 160 44, 160 86 C160 116, 147 136, 110 136 C73 136, 60 116, 60 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 71, 136 63, 126 62 C123 73, 117 79, 110 80 C103 79, 97 73, 94 62 C84 63, 75 71, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M70 79 C66 99, 69 118, 76 128 C80 116, 80 100, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M150 79 C154 99, 151 118, 144 128 C140 116, 140 100, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M66 56 L55 49 L57 62 Z M66 56 L74 47 L73 61 Z" fill="#F4CAD2" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
-              <path d="M154 56 L165 49 L163 62 Z M154 56 L146 47 L147 61 Z" fill="#F4CAD2" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
-              <circle cx="66" cy="56" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
-              <circle cx="154" cy="56" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+              <!-- Mái tỉa thưa nhẹ nhàng + phồng đỉnh đầu -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 75, 149 67, 142 64 C140 76, 134 83, 128 84 C126 73, 122 65, 117 63 C114 75, 111 82, 108 83 C106 73, 102 65, 97 63 C93 74, 88 82, 82 83 C80 73, 76 66, 71 64 C66 70, 62 78, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Nét tỉa lọn mảnh bên trong tóc mái -->
+              <path d="M90 48 C87 60, 85 71, 83 80 M104 45 C106 58, 107 70, 108 80 M122 47 C125 59, 127 70, 128 81" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <!-- Vệt sáng bồng bềnh trên đỉnh tóc -->
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M92 49 C104 45, 116 45, 128 49" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <!-- Hai lọn tóc mai ôm tự nhiên vào má bánh bao -->
+              <path d="M59 79 C54 105, 59 130, 72 142 C77 132, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C166 105, 161 130, 148 142 C143 132, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 98 C62 114, 65 127, 70 136 M156 98 C158 114, 155 127, 150 136" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <path d="M61 54 L49 47 L51 60 Z M61 54 L69 45 L68 59 Z" fill="#F4CAD2" stroke="#4A3525" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M159 54 L171 47 L169 60 Z M159 54 L151 45 L152 59 Z" fill="#F4CAD2" stroke="#4A3525" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="61" cy="54" r="3.4" fill="#E39CA7" stroke="#4A3525" stroke-width="1.3"/>
+              <circle cx="159" cy="54" r="3.4" fill="#E39CA7" stroke="#4A3525" stroke-width="1.3"/>
             `
           },
           {
@@ -9296,19 +9445,26 @@
             tier: "rare",
             price: 660000,
             back: `
-              <path d="M63 82 C55 112, 60 144, 58 176 C60 198, 70 212, 82 216 H138 C150 212, 160 198, 162 176 C160 144, 165 112, 157 82 C155 44, 136 29, 110 29 C84 29, 65 44, 63 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M55 84 C46 114, 52 146, 50 178 C53 200, 65 214, 80 218 C95 221, 125 221, 140 218 C155 214, 167 200, 170 178 C168 146, 174 114, 165 84 C161 41, 140 22, 110 22 C80 22, 59 41, 55 84 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M62 122 C54 150, 62 178, 60 202 M158 122 C166 150, 158 178, 160 202" stroke="__H_MAIN__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M72 138 C66 164, 72 188, 76 210 M148 138 C154 164, 148 188, 144 210" stroke="__H_HI__" stroke-width="1.6" stroke-linecap="round" opacity="0.46" fill="none"/>
             `,
             front: `
-              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 70, 136 63, 125 62 C121 73, 115 79, 108 80 C103 71, 98 65, 92 63 C87 72, 81 78, 74 79 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <ellipse cx="83" cy="48" rx="8" ry="5" transform="rotate(-24 83 48)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
-              <ellipse cx="96" cy="42" rx="8.5" ry="5" transform="rotate(-10 96 42)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
-              <ellipse cx="110" cy="40" rx="8.5" ry="5" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
-              <ellipse cx="124" cy="42" rx="8.5" ry="5" transform="rotate(10 124 42)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
-              <ellipse cx="137" cy="48" rx="8" ry="5" transform="rotate(24 137 48)" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8"/>
-              <circle cx="96" cy="42" r="2.2" fill="#FFFDF9"/>
-              <circle cx="124" cy="42" r="2.2" fill="#FFFDF9"/>
-              <path d="M69 78 C64 106, 68 134, 76 150 C81 136, 80 112, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M151 78 C156 106, 152 134, 144 150 C139 136, 140 112, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C155 74, 145 66, 134 62 C131 75, 124 83, 116 84 C113 73, 108 65, 101 62 C97 75, 90 83, 82 84 C78 74, 73 68, 67 68 C63 74, 60 80, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 47 C85 59, 83 70, 82 81 M109 45 C112 57, 114 70, 116 81 M129 48 C132 58, 135 67, 137 74" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M59 79 C55 106, 59 132, 71 144 C76 133, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C165 106, 161 132, 149 144 C144 133, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C63 116, 65 128, 70 137 M156 100 C157 116, 155 128, 150 137" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+
+              <ellipse cx="81" cy="43" rx="8.5" ry="5.2" transform="rotate(-24 81 43)" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8"/>
+              <ellipse cx="95" cy="37" rx="9" ry="5.2" transform="rotate(-10 95 37)" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8"/>
+              <ellipse cx="110" cy="35" rx="9" ry="5.2" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8"/>
+              <ellipse cx="125" cy="37" rx="9" ry="5.2" transform="rotate(10 125 37)" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8"/>
+              <ellipse cx="139" cy="43" rx="8.5" ry="5.2" transform="rotate(24 139 43)" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.8"/>
+              <circle cx="95" cy="37" r="2.3" fill="#FFFDF9"/>
+              <circle cx="110" cy="35" r="2.4" fill="#FBE8A6"/>
+              <circle cx="125" cy="37" r="2.3" fill="#FFFDF9"/>
             `
           },
           {
@@ -9318,20 +9474,28 @@
             tier: "rare",
             price: 880000,
             back: `
-              <path d="M67 48 C46 34, 42 64, 64 72" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3"/>
-              <path d="M153 48 C174 34, 178 64, 156 72" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3"/>
-              <path d="M64 84 C56 130, 58 182, 70 222 C88 230, 132 230, 150 222 C162 182, 164 130, 156 84 C154 45, 136 30, 110 30 C84 30, 66 45, 64 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M62 66 C50 96, 48 130, 54 162" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-              <path d="M158 66 C170 96, 172 130, 166 162" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M63 44 C41 30, 36 62, 60 70" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2"/>
+              <path d="M157 44 C179 30, 184 62, 160 70" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2"/>
+              <path d="M56 86 C48 132, 50 184, 64 222 C84 231, 136 231, 156 222 C170 184, 172 132, 164 86 C160 42, 140 23, 110 23 C80 23, 60 42, 56 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 130 C58 164, 62 196, 72 220 M156 130 C162 164, 158 196, 148 220" stroke="__H_MAIN__" stroke-width="3.4" stroke-linecap="round" opacity="0.7" fill="none"/>
+              <path d="M74 146 C70 176, 74 202, 82 222 M146 146 C150 176, 146 202, 138 222" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.44" fill="none"/>
+              <path d="M58 64 C46 96, 44 132, 50 166" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M162 64 C174 96, 176 132, 170 166" stroke="#F4CAD2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
             `,
             front: `
-              <circle cx="82" cy="36" r="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.2"/>
-              <circle cx="138" cy="36" r="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.2"/>
-              <path d="M68 82 C68 49, 86 34, 110 34 C134 34, 152 49, 152 82 C145 70, 136 63, 125 61 C123 72, 116 78, 110 79 C104 78, 97 72, 95 61 C84 63, 75 70, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C65 106, 68 138, 76 154 C80 138, 80 112, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M151 78 C155 106, 152 138, 144 154 C140 138, 140 112, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <circle cx="82" cy="36" r="4" fill="#FBE6A0" stroke="#523B31" stroke-width="1.3"/>
-              <circle cx="138" cy="36" r="4" fill="#FBE6A0" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="80" cy="30" r="12" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2"/>
+              <circle cx="140" cy="30" r="12" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2"/>
+              
+              <!-- Mái bay nhẹ kiểu công chúa chia ngôi giữa mềm mại -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 76, 150 68, 143 64 C139 76, 132 82, 125 83 C122 72, 117 65, 110 62 C103 65, 98 72, 95 83 C88 82, 81 76, 77 64 C70 68, 64 76, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 28 C110 40, 110 51, 110 62 M98 46 C95 58, 94 70, 94 80 M122 46 C125 58, 126 70, 126 80" stroke="#4A3525" stroke-width="1.25" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M80 43 C95 36, 125 36, 140 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M59 79 C53 108, 59 135, 69 152 C76 140, 77 118, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C167 108, 161 135, 151 152 C144 140, 143 118, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C61 118, 64 134, 69 144 M156 100 C159 118, 156 134, 151 144" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.48" fill="none"/>
+
+              <circle cx="80" cy="30" r="4.2" fill="#FBE6A0" stroke="#4A3525" stroke-width="1.3"/>
+              <circle cx="140" cy="30" r="4.2" fill="#FBE6A0" stroke="#4A3525" stroke-width="1.3"/>
             `
           },
           {
@@ -9341,18 +9505,24 @@
             tier: "legend",
             price: 1080000,
             back: `
-              <path d="M62 80 C48 106, 58 130, 48 158 C40 184, 52 214, 62 238 C82 248, 138 248, 158 238 C168 214, 180 184, 172 158 C162 130, 172 106, 158 80 C156 43, 137 28, 110 28 C83 28, 64 43, 62 80 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
-              <circle cx="56" cy="148" r="3" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
-              <circle cx="164" cy="164" r="3.2" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
-              <circle cx="62" cy="204" r="2.8" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
-              <circle cx="158" cy="212" r="2.6" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <path d="M55 82 C40 108, 52 132, 42 160 C34 186, 46 216, 58 238 C78 248, 142 248, 162 238 C174 216, 186 186, 178 160 C168 132, 180 108, 165 82 C161 40, 140 21, 110 21 C80 21, 59 40, 55 82 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 112 C48 136, 60 160, 50 188 C46 206, 54 224, 66 236 M160 112 C172 136, 160 160, 170 188 C174 206, 166 224, 154 236" stroke="__H_MAIN__" stroke-width="4.4" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M70 128 C60 156, 72 184, 64 218 M150 128 C160 156, 148 184, 156 218" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <circle cx="52" cy="148" r="3.2" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="168" cy="164" r="3.2" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="58" cy="204" r="2.8" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
+              <circle cx="162" cy="212" r="2.8" fill="#FFFDF9" stroke="#8EB8C9" stroke-width="1"/>
             `,
             front: `
-              <path d="M68 83 C68 49, 86 33, 110 33 C134 33, 152 49, 152 83 C144 70, 135 62, 123 61 C120 72, 115 78, 110 79 C105 78, 100 72, 97 61 C85 62, 76 70, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C58 112, 66 144, 62 174 C72 162, 77 136, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M151 78 C162 112, 154 144, 158 174 C148 162, 143 136, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M86 46 Q110 40 134 46" stroke="__H_HI__" stroke-width="2.8" stroke-linecap="round" opacity="0.72"/>
-              <circle cx="72" cy="126" r="2.5" fill="#FFFDF9"/><circle cx="148" cy="134" r="2.5" fill="#FFFDF9"/>
+              <!-- Mái bay nhẹ kiểu công chúa chia ngôi giữa mềm mại -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 76, 150 68, 143 64 C139 76, 132 82, 125 83 C122 72, 117 65, 110 62 C103 65, 98 72, 95 83 C88 82, 81 76, 77 64 C70 68, 64 76, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 28 C110 40, 110 51, 110 62 M98 46 C95 58, 94 70, 94 80 M122 46 C125 58, 126 70, 126 80" stroke="#4A3525" stroke-width="1.25" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M80 43 C95 36, 125 36, 140 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M59 79 C53 108, 59 135, 69 152 C76 140, 77 118, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C167 108, 161 135, 151 152 C144 140, 143 118, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C61 118, 64 134, 69 144 M156 100 C159 118, 156 134, 151 144" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.48" fill="none"/>
+
+              <circle cx="67" cy="126" r="2.6" fill="#FFFDF9"/><circle cx="153" cy="134" r="2.6" fill="#FFFDF9"/>
             `
           },
           {
@@ -9362,23 +9532,27 @@
             tier: "legend",
             price: 1220000,
             back: `
-              <path d="M65 84 C65 48, 85 30, 110 30 C135 30, 155 48, 155 84 C155 118, 142 138, 110 138 C78 138, 65 118, 65 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
-              <ellipse cx="149" cy="136" rx="11" ry="12" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="154" cy="155" rx="11" ry="12" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="157" cy="174" rx="10.5" ry="11.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="158" cy="193" rx="9.5" ry="11" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="156" cy="211" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M148 220 L155 239 L163 220 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
-              <circle cx="151" cy="146" r="4.5" fill="#F8D7DE" stroke="#523B31" stroke-width="1.3"/><circle cx="151" cy="146" r="1.6" fill="#FBE8A6"/>
-              <circle cx="158" cy="176" r="4.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/><circle cx="158" cy="176" r="1.6" fill="#FBE8A6"/>
-              <circle cx="156" cy="204" r="4.2" fill="#D5E4F2" stroke="#523B31" stroke-width="1.3"/><circle cx="156" cy="204" r="1.5" fill="#FFFDF9"/>
-              <circle cx="155" cy="221" r="3.8" fill="#E39CA7" stroke="#523B31" stroke-width="1.3"/>
+              <path d="M58 86 C58 43, 81 23, 110 23 C139 23, 162 43, 162 86 C162 120, 147 140, 110 140 C73 140, 58 120, 58 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3"/>
+              <ellipse cx="151" cy="136" rx="11.5" ry="12.5" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="156" cy="155" rx="11.5" ry="12.5" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="159" cy="174" rx="10.8" ry="11.8" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="160" cy="193" rx="9.8" ry="11" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="158" cy="211" rx="8.8" ry="10" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M150 220 C152 229, 155 237, 157 240 C160 236, 163 228, 165 220 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M150 132 C156 146, 160 166, 158 206" stroke="__H_HI__" stroke-width="1.8" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <circle cx="153" cy="146" r="4.6" fill="#F8D7DE" stroke="#4A3525" stroke-width="1.3"/><circle cx="153" cy="146" r="1.6" fill="#FBE8A6"/>
+              <circle cx="160" cy="176" r="4.6" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.3"/><circle cx="160" cy="176" r="1.6" fill="#FBE8A6"/>
+              <circle cx="158" cy="204" r="4.4" fill="#D5E4F2" stroke="#4A3525" stroke-width="1.3"/><circle cx="158" cy="204" r="1.5" fill="#FFFDF9"/>
+              <circle cx="157" cy="221" r="3.8" fill="#E39CA7" stroke="#4A3525" stroke-width="1.3"/>
             `,
             front: `
-              <path d="M68 82 C68 49, 86 33, 110 33 C134 33, 152 49, 152 82 C145 70, 134 62, 116 60 C112 70, 106 77, 98 79 C95 69, 91 64, 85 62 C78 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C65 104, 68 128, 76 144 C81 130, 80 108, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
-              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.68"/>
-            `
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C155 74, 145 66, 134 62 C131 75, 124 83, 116 84 C113 73, 108 65, 101 62 C97 75, 90 83, 82 84 C78 74, 73 68, 67 68 C63 74, 60 80, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 47 C85 59, 83 70, 82 81 M109 45 C112 57, 114 70, 116 81 M129 48 C132 58, 135 67, 137 74" stroke="#4A3525" stroke-width="1.2" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M81 43 C96 36, 124 36, 139 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M59 79 C55 106, 59 132, 71 144 C76 133, 76 113, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C165 106, 161 132, 149 144 C144 133, 144 113, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C63 116, 65 128, 70 137 M156 100 C157 116, 155 128, 150 137" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+`
           },
           {
             id: "hair-celestial-flow",
@@ -9387,18 +9561,23 @@
             tier: "legend",
             price: 1350000,
             back: `
-              <path d="M60 80 C44 114, 42 158, 52 204 C56 226, 68 242, 82 246 C96 249, 124 249, 138 246 C152 242, 164 226, 168 204 C178 158, 176 114, 160 80 C156 42, 137 26, 110 26 C83 26, 64 42, 60 80 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M56 140 C62 172, 68 206, 78 238 M164 140 C158 172, 152 206, 142 238" stroke="__H_HI__" stroke-width="2.2" opacity="0.45" fill="none"/>
-              <path class="stk-twinkle t1" d="M55 170 L57 174 L61 174.5 L58 177 L58.8 181 L55 179 L51.2 181 L52 177 L49 174.5 L53 174 Z" fill="#FBE8A6"/>
-              <path class="stk-twinkle t2" d="M165 186 L167 190 L171 190.5 L168 193 L168.8 197 L165 195 L161.2 197 L162 193 L159 190.5 L163 190 Z" fill="#FBE8A6"/>
+              <path d="M54 82 C38 116, 36 160, 48 206 C53 228, 66 244, 82 248 C96 251, 124 251, 138 248 C154 244, 167 228, 172 206 C184 160, 182 116, 166 82 C161 40, 140 21, 110 21 C80 21, 59 40, 54 82 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M56 120 C48 156, 54 196, 68 238 M164 120 C172 156, 166 196, 152 238" stroke="__H_MAIN__" stroke-width="4.4" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M68 134 C62 170, 68 206, 80 242 M152 134 C158 170, 152 206, 140 242" stroke="__H_HI__" stroke-width="2" stroke-linecap="round" opacity="0.52" fill="none"/>
+              <path class="stk-twinkle t1" d="M51 170 L53 174 L57 174.5 L54 177 L54.8 181 L51 179 L47.2 181 L48 177 L45 174.5 L49 174 Z" fill="#FBE8A6"/>
+              <path class="stk-twinkle t2" d="M169 186 L171 190 L175 190.5 L172 193 L172.8 197 L169 195 L165.2 197 L166 193 L163 190.5 L167 190 Z" fill="#FBE8A6"/>
             `,
             front: `
-              <path d="M68 83 C68 48, 86 32, 110 32 C134 32, 152 48, 152 83 C145 70, 136 62, 125 60 C122 72, 116 79, 110 80 C104 79, 98 72, 95 60 C84 62, 75 70, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M69 78 C58 114, 60 154, 68 186 C77 168, 79 136, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M151 78 C162 114, 160 154, 152 186 C143 168, 141 136, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
-              <path d="M84 46 Q110 38 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.78"/>
-              <path d="M80 58 L82 62 L86 62.5 L83 65 L83.8 69 L80 67 L76.2 69 L77 65 L74 62.5 L78 62 Z" fill="#FBE8A6" stroke="#523B31" stroke-width="1"/>
-              <circle cx="140" cy="64" r="2.6" fill="#FBE8A6" stroke="#523B31" stroke-width="0.9"/>
+              <!-- Mái bay nhẹ kiểu công chúa chia ngôi giữa mềm mại -->
+              <path d="M58 88 C58 43, 81 24, 110 24 C139 24, 162 43, 162 88 C156 76, 150 68, 143 64 C139 76, 132 82, 125 83 C122 72, 117 65, 110 62 C103 65, 98 72, 95 83 C88 82, 81 76, 77 64 C70 68, 64 76, 58 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 28 C110 40, 110 51, 110 62 M98 46 C95 58, 94 70, 94 80 M122 46 C125 58, 126 70, 126 80" stroke="#4A3525" stroke-width="1.25" stroke-linecap="round" opacity="0.28" fill="none"/>
+              <path d="M80 43 C95 36, 125 36, 140 43" stroke="__H_HI__" stroke-width="3.6" stroke-linecap="round" opacity="0.74" fill="none"/>
+              <path d="M59 79 C53 108, 59 135, 69 152 C76 140, 77 118, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M161 79 C167 108, 161 135, 151 152 C144 140, 143 118, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M64 100 C61 118, 64 134, 69 144 M156 100 C159 118, 156 134, 151 144" stroke="__H_HI__" stroke-width="1.5" stroke-linecap="round" opacity="0.48" fill="none"/>
+
+              <path d="M77 56 L79 60 L83 60.5 L80 63 L80.8 67 L77 65 L73.2 67 L74 63 L71 60.5 L75 60 Z" fill="#FBE8A6" stroke="#4A3525" stroke-width="1"/>
+              <circle cx="143" cy="61" r="2.7" fill="#FBE8A6" stroke="#4A3525" stroke-width="0.9"/>
             `
           }
         ],
@@ -9802,24 +9981,28 @@
             style: "Baby Cute",
             price: 0,
             svg: `
-              <path d="M81.5 90.5 Q88.5 87.5 95.5 90.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <path d="M124.5 90.5 Q131.5 87.5 138.5 90.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <!-- Mắt trái Baby Cute to tròn long lanh 2 đốm sáng trắng -->
-              <ellipse cx="88.5" cy="105" rx="8.6" ry="9.6" fill="#4A3525"/>
-              <ellipse cx="88.5" cy="106.5" rx="6.8" ry="7.4" fill="#6F4A34"/>
-              <ellipse cx="88.5" cy="109.8" rx="4.8" ry="3.1" fill="#BA8E6A" opacity="0.82"/>
-              <circle cx="88.5" cy="104.6" r="3.8" fill="#382419"/>
-              <ellipse cx="85.2" cy="100.8" rx="3.2" ry="3.4" fill="#FFFDF9"/>
-              <circle cx="92.4" cy="109.2" r="1.55" fill="#FFFDF9"/>
-              <path d="M78.5 101.2 C81.5 95.5, 93.5 94.8, 97.5 99.8" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <!-- Mắt phải Baby Cute to tròn long lanh 2 đốm sáng trắng -->
-              <ellipse cx="131.5" cy="105" rx="8.6" ry="9.6" fill="#4A3525"/>
-              <ellipse cx="131.5" cy="106.5" rx="6.8" ry="7.4" fill="#6F4A34"/>
-              <ellipse cx="131.5" cy="109.8" rx="4.8" ry="3.1" fill="#BA8E6A" opacity="0.82"/>
-              <circle cx="131.5" cy="104.6" r="3.8" fill="#382419"/>
-              <ellipse cx="128.2" cy="100.8" rx="3.2" ry="3.4" fill="#FFFDF9"/>
-              <circle cx="135.4" cy="109.2" r="1.55" fill="#FFFDF9"/>
-              <path d="M122.5 99.8 C126.5 94.8, 138.5 95.5, 141.5 101.2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#724C35"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#D6A87E" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#372318"/>
+              
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#724C35"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#D6A87E" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#372318"/>
+              
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9828,9 +10011,10 @@
             style: "Vui tươi",
             price: 60000,
             svg: `
-              <path d="M87 99 Q94 92 101 99" stroke="#4A372B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              <path d="M119 99 Q126 92 133 99" stroke="#4A372B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-              <path d="M87 98 L84 96 M133 98 L136 96" stroke="#523B31" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M75.5 107.5 C79.5 96.5, 93.5 96.5, 97.5 107.5" stroke="#4A3525" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path d="M76.5 105.5 L72.8 102.8" stroke="#4A3525" stroke-width="1.9" stroke-linecap="round"/>
+              <path d="M122.5 107.5 C126.5 96.5, 140.5 96.5, 144.5 107.5" stroke="#4A3525" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path d="M143.5 105.5 L147.2 102.8" stroke="#4A3525" stroke-width="1.9" stroke-linecap="round"/>
             `
           },
           {
@@ -9839,10 +10023,28 @@
             style: "Hào hứng",
             price: 90000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.2" ry="5.8" fill="#4A372B"/>
-              <path d="M94 93.8 L95.2 96.8 L98.2 98 L95.2 99.2 L94 102.2 L92.8 99.2 L89.8 98 L92.8 96.8 Z" fill="#FBE5A2"/>
-              <ellipse cx="126" cy="98" rx="5.2" ry="5.8" fill="#4A372B"/>
-              <path d="M126 93.8 L127.2 96.8 L130.2 98 L127.2 99.2 L126 102.2 L124.8 99.2 L121.8 98 L124.8 96.8 Z" fill="#FBE5A2"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#7A5236"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#EBC78A" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#382419"/>
+              <path d="M86.5 101.0 L87.9 104.5 L91.4 105.8 L87.9 107.1 L86.5 110.6 L85.1 107.1 L81.6 105.8 L85.1 104.5 Z" fill="#FFF3C0"/>
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#7A5236"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#EBC78A" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#382419"/>
+              <path d="M133.5 101.0 L134.9 104.5 L138.4 105.8 L134.9 107.1 L133.5 110.6 L132.1 107.1 L128.6 105.8 L132.1 104.5 Z" fill="#FFF3C0"/>
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9851,10 +10053,19 @@
             style: "Lém lỉnh",
             price: 90000,
             svg: `
-              <ellipse cx="94" cy="98" rx="4.7" ry="5.4" fill="#4A372B"/>
-              <circle cx="95.7" cy="96" r="1.8" fill="#FFFDF9"/>
-              <path d="M119 98 Q126 93 133 98" stroke="#4A372B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              <path d="M132 97 L136 95" stroke="#4A372B" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#724C35"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#D6A87E" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#372318"/>
+              
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <path d="M122.5 106.5 C127 98.5, 140 98.5, 144.5 106.5" stroke="#4A3525" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path d="M143.5 104.5 L147.5 101.5" stroke="#4A3525" stroke-width="1.9" stroke-linecap="round"/>
             `
           },
           {
@@ -9863,12 +10074,23 @@
             style: "Nhẹ nhàng",
             price: 110000,
             svg: `
-              <path d="M88 96 H100" stroke="#4A372B" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M90 96 C90 103, 98 103, 98 96 Z" fill="#4A372B"/>
-              <circle cx="95.4" cy="98.2" r="1.2" fill="#FFFDF9"/>
-              <path d="M120 96 H132" stroke="#4A372B" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M122 96 C122 103, 130 103, 130 96 Z" fill="#4A372B"/>
-              <circle cx="127.4" cy="98.2" r="1.2" fill="#FFFDF9"/>
+              <path d="M76.5 102.5 C76.5 115.5, 96.5 115.5, 96.5 102.5 Z" fill="#FFFDF9"/>
+              <path d="M77.5 102.5 C77.5 114.5, 95.5 114.5, 95.5 102.5 Z" fill="#5A3D2E"/>
+              <ellipse cx="86.5" cy="109.5" rx="6.4" ry="3.8" fill="#CFA17D" opacity="0.88"/>
+              <circle cx="86.5" cy="105.8" r="3.4" fill="#372318"/>
+              <circle cx="83.4" cy="104.8" r="2.3" fill="#FFFDF9"/>
+              <circle cx="90.6" cy="110.2" r="1.35" fill="#FFFDF9"/>
+              <path d="M74.5 102.5 Q86.5 100.5 97.8 102.5" stroke="#4A3525" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+              <path d="M75.5 101.5 L72.5 99.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round"/>
+
+              <path d="M123.5 102.5 C123.5 115.5, 143.5 115.5, 143.5 102.5 Z" fill="#FFFDF9"/>
+              <path d="M124.5 102.5 C124.5 114.5, 142.5 114.5, 142.5 102.5 Z" fill="#5A3D2E"/>
+              <ellipse cx="133.5" cy="109.5" rx="6.4" ry="3.8" fill="#CFA17D" opacity="0.88"/>
+              <circle cx="133.5" cy="105.8" r="3.4" fill="#372318"/>
+              <circle cx="130.4" cy="104.8" r="2.3" fill="#FFFDF9"/>
+              <circle cx="137.6" cy="110.2" r="1.35" fill="#FFFDF9"/>
+              <path d="M122.2 102.5 Q133.5 100.5 145.5 102.5" stroke="#4A3525" stroke-width="3.1" stroke-linecap="round" fill="none"/>
+              <path d="M144.5 101.5 L147.5 99.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round"/>
             `
           },
           {
@@ -9877,15 +10099,33 @@
             style: "Chăm học",
             price: 130000,
             svg: `
-              <ellipse cx="94" cy="98" rx="4.2" ry="4.8" fill="#4A372B"/>
-              <circle cx="95.5" cy="96.3" r="1.5" fill="#FFFDF9"/>
-              <ellipse cx="126" cy="98" rx="4.2" ry="4.8" fill="#4A372B"/>
-              <circle cx="127.5" cy="96.3" r="1.5" fill="#FFFDF9"/>
-              <circle cx="94" cy="98" r="10.2" fill="rgba(255,253,249,0.22)" stroke="#6C5242" stroke-width="2"/>
-              <circle cx="126" cy="98" r="10.2" fill="rgba(255,253,249,0.22)" stroke="#6C5242" stroke-width="2"/>
-              <line x1="104.2" y1="98" x2="115.8" y2="98" stroke="#6C5242" stroke-width="2"/>
-              <line x1="83.8" y1="97" x2="77" y2="95" stroke="#6C5242" stroke-width="1.6"/>
-              <line x1="136.2" y1="97" x2="143" y2="95" stroke="#6C5242" stroke-width="1.6"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#724C35"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#D6A87E" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#372318"/>
+              
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#4A3525"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#724C35"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#D6A87E" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#372318"/>
+              
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <circle cx="86.5" cy="105.5" r="14.2" fill="rgba(255,253,249,0.16)" stroke="#6A4D3B" stroke-width="2.1"/>
+              <circle cx="133.5" cy="105.5" r="14.2" fill="rgba(255,253,249,0.16)" stroke="#6A4D3B" stroke-width="2.1"/>
+              <path d="M100.7 104.5 Q110 102.2 119.3 104.5" stroke="#6A4D3B" stroke-width="2.1" fill="none"/>
+              <line x1="72.3" y1="103.5" x2="66.2" y2="101.2" stroke="#6A4D3B" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="147.7" y1="103.5" x2="153.8" y2="101.2" stroke="#6A4D3B" stroke-width="1.8" stroke-linecap="round"/>
             `
           },
           {
@@ -9894,17 +10134,28 @@
             style: "Xanh lá ngọc",
             price: 220000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.4" ry="6.2" fill="#4E6F52"/>
-              <ellipse cx="94" cy="100" rx="3.8" ry="3.6" fill="#9BC497"/>
-              <circle cx="94" cy="98" r="2.1" fill="#324735"/>
-              <circle cx="96" cy="95.4" r="1.9" fill="#FFFDF9"/>
-              <circle cx="92.4" cy="101" r="1" fill="#FFFDF9"/>
-              <ellipse cx="126" cy="98" rx="5.4" ry="6.2" fill="#4E6F52"/>
-              <ellipse cx="126" cy="100" rx="3.8" ry="3.6" fill="#9BC497"/>
-              <circle cx="126" cy="98" r="2.1" fill="#324735"/>
-              <circle cx="128" cy="95.4" r="1.9" fill="#FFFDF9"/>
-              <circle cx="124.4" cy="101" r="1" fill="#FFFDF9"/>
-              <path d="M87 94 Q94 89 101 94 M119 94 Q126 89 133 94" stroke="#4A372B" stroke-width="1.9" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#36573C"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#5E9364"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#B8E4B0" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#223A27"/>
+              
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#36573C"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#5E9364"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#B8E4B0" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#223A27"/>
+              
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9913,18 +10164,28 @@
             style: "Ngọt ngào mộng mơ",
             price: 320000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.5" ry="6.3" fill="#8C5866"/>
-              <ellipse cx="94" cy="100.2" rx="4" ry="3.7" fill="#E8ACB8"/>
-              <circle cx="94" cy="97.8" r="2.1" fill="#5D3742"/>
-              <circle cx="96.2" cy="95.2" r="2" fill="#FFFDF9"/>
-              <circle cx="92.2" cy="101.2" r="1" fill="#FFFDF9"/>
-              <ellipse cx="126" cy="98" rx="5.5" ry="6.3" fill="#8C5866"/>
-              <ellipse cx="126" cy="100.2" rx="4" ry="3.7" fill="#E8ACB8"/>
-              <circle cx="126" cy="97.8" r="2.1" fill="#5D3742"/>
-              <circle cx="128.2" cy="95.2" r="2" fill="#FFFDF9"/>
-              <circle cx="124.2" cy="101.2" r="1" fill="#FFFDF9"/>
-              <path d="M87 93.5 Q94 88.5 101 93.5 M119 93.5 Q126 88.5 133 93.5" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
-              <path d="M87 94 L84.5 92 M133 94 L135.5 92" stroke="#523B31" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#7B4457"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#C2758C"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#FAD0DC" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#512636"/>
+              
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#7B4457"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#C2758C"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#FAD0DC" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#512636"/>
+              
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9934,19 +10195,28 @@
             tier: "rare",
             price: 440000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.6" ry="6.5" fill="#4B688A"/>
-              <ellipse cx="94" cy="100.4" rx="4.2" ry="3.8" fill="#A6CAE6"/>
-              <circle cx="94" cy="97.8" r="2.2" fill="#2E4561"/>
-              <circle cx="96.3" cy="95" r="2.1" fill="#FFFDF9"/>
-              <circle cx="91.8" cy="99.8" r="1.1" fill="#FFFDF9"/>
-              <circle cx="95.5" cy="102" r="0.9" fill="#E5F4FF"/>
-              <ellipse cx="126" cy="98" rx="5.6" ry="6.5" fill="#4B688A"/>
-              <ellipse cx="126" cy="100.4" rx="4.2" ry="3.8" fill="#A6CAE6"/>
-              <circle cx="126" cy="97.8" r="2.2" fill="#2E4561"/>
-              <circle cx="128.3" cy="95" r="2.1" fill="#FFFDF9"/>
-              <circle cx="123.8" cy="99.8" r="1.1" fill="#FFFDF9"/>
-              <circle cx="127.5" cy="102" r="0.9" fill="#E5F4FF"/>
-              <path d="M86.5 93.5 Q94 88 101.5 93.5 M118.5 93.5 Q126 88 133.5 93.5" stroke="#4A372B" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#36547B"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#5E93C6"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#BEE6FA" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#223A5A"/>
+              <circle cx="84.5" cy="113.0" r="1.15" fill="#E8F8FF"/>
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#36547B"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#5E93C6"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#BEE6FA" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#223A5A"/>
+              <circle cx="131.5" cy="113.0" r="1.15" fill="#E8F8FF"/>
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9956,13 +10226,28 @@
             tier: "rare",
             price: 550000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.6" ry="6.4" fill="#634550"/>
-              <ellipse cx="94" cy="100" rx="4.2" ry="3.8" fill="#D596A8"/>
-              <path d="M94 100.5 C94 100.5, 91.2 98.4, 91.2 97 C91.2 96, 92.2 95.5, 93 96 C93.5 96.3, 93.8 96.7, 94 97.1 C94.2 96.7, 94.5 96.3, 95 96 C95.8 95.5, 96.8 96, 96.8 97 C96.8 98.4, 94 100.5, 94 100.5 Z" fill="#FFFDF9"/>
-              <ellipse cx="126" cy="98" rx="5.6" ry="6.4" fill="#634550"/>
-              <ellipse cx="126" cy="100" rx="4.2" ry="3.8" fill="#D596A8"/>
-              <path d="M126 100.5 C126 100.5, 123.2 98.4, 123.2 97 C123.2 96, 124.2 95.5, 125 96 C125.5 96.3, 125.8 96.7, 126 97.1 C126.2 96.7, 126.5 96.3, 127 96 C127.8 95.5, 128.8 96, 128.8 97 C128.8 98.4, 126 100.5, 126 100.5 Z" fill="#FFFDF9"/>
-              <path d="M86.5 93.5 Q94 88 101.5 93.5 M118.5 93.5 Q126 88 133.5 93.5" stroke="#523B31" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#5B3B48"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#A8667D"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#F4BFD0" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#422430"/>
+              <path d="M86.5 110.0 C86.5 110.0, 82.6 107.1, 82.6 105.1 C82.6 103.6, 83.9 102.9, 85.1 103.6 C85.8 104.0, 86.2 104.6, 86.5 105.2 C86.8 104.6, 87.2 104.0, 87.9 103.6 C89.1 102.9, 90.4 103.6, 90.4 105.1 C90.4 107.1, 86.5 110.0, 86.5 110.0 Z" fill="#FFE6EE"/>
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#5B3B48"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#A8667D"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#F4BFD0" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#422430"/>
+              <path d="M133.5 110.0 C133.5 110.0, 129.6 107.1, 129.6 105.1 C129.6 103.6, 130.9 102.9, 132.1 103.6 C132.8 104.0, 133.2 104.6, 133.5 105.2 C133.8 104.6, 134.2 104.0, 134.9 103.6 C136.1 102.9, 137.4 103.6, 137.4 105.1 C137.4 107.1, 133.5 110.0, 133.5 110.0 Z" fill="#FFE6EE"/>
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           },
           {
@@ -9972,20 +10257,28 @@
             tier: "legend",
             price: 680000,
             svg: `
-              <ellipse cx="94" cy="98" rx="5.8" ry="6.6" fill="#534973"/>
-              <ellipse cx="94" cy="100.5" rx="4.4" ry="4" fill="#B5A4DC"/>
-              <circle cx="94" cy="97.5" r="2.2" fill="#372F52"/>
-              <path d="M95.6 93.6 L96.4 95.6 L98.4 96.2 L96.4 96.8 L95.6 98.8 L94.8 96.8 L92.8 96.2 L94.8 95.6 Z" fill="#FFF7D4"/>
-              <circle cx="91.5" cy="100.6" r="1.2" fill="#FFFDF9"/>
-              <circle cx="95.4" cy="102.2" r="0.9" fill="#FBE8A6"/>
-              <ellipse cx="126" cy="98" rx="5.8" ry="6.6" fill="#534973"/>
-              <ellipse cx="126" cy="100.5" rx="4.4" ry="4" fill="#B5A4DC"/>
-              <circle cx="126" cy="97.5" r="2.2" fill="#372F52"/>
-              <path d="M127.6 93.6 L128.4 95.6 L130.4 96.2 L128.4 96.8 L127.6 98.8 L126.8 96.8 L124.8 96.2 L126.8 95.6 Z" fill="#FFF7D4"/>
-              <circle cx="123.5" cy="100.6" r="1.2" fill="#FFFDF9"/>
-              <circle cx="127.4" cy="102.2" r="0.9" fill="#FBE8A6"/>
-              <path d="M86 93.2 Q94 87.5 102 93.2 M118 93.2 Q126 87.5 134 93.2" stroke="#4A372B" stroke-width="2.1" stroke-linecap="round"/>
-              <path d="M86 93.5 L83.5 91.5 M134 93.5 L136.5 91.5" stroke="#4A372B" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="86.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="86.5" cy="105.5" rx="9.6" ry="11.2" fill="#423768"/>
+              <ellipse cx="86.5" cy="107.0" rx="8.0" ry="9.0" fill="#7968B0"/>
+              <ellipse cx="86.5" cy="111.5" rx="6.6" ry="4.3" fill="#D5C4F7" opacity="0.92"/>
+              <ellipse cx="86.5" cy="104.8" rx="4.5" ry="5.1" fill="#2B224A"/>
+              <path d="M87.4 105.8 L88.6 108.4 L91.2 109.2 L88.6 110.0 L87.4 112.6 L86.2 110.0 L83.6 109.2 L86.2 108.4 Z" fill="#FFF3BD"/>
+              <ellipse cx="82.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="90.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M75.3 102.2 C78.3 93.2, 92.9 92.6, 97.0 99.6" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M76.3 99.6 L73.3 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80.3 116.8 Q86.5 118.4 92.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
+              <ellipse cx="133.5" cy="105.8" rx="10.4" ry="11.4" fill="#FFFDF9"/>
+              <ellipse cx="133.5" cy="105.5" rx="9.6" ry="11.2" fill="#423768"/>
+              <ellipse cx="133.5" cy="107.0" rx="8.0" ry="9.0" fill="#7968B0"/>
+              <ellipse cx="133.5" cy="111.5" rx="6.6" ry="4.3" fill="#D5C4F7" opacity="0.92"/>
+              <ellipse cx="133.5" cy="104.8" rx="4.5" ry="5.1" fill="#2B224A"/>
+              <path d="M134.4 105.8 L135.6 108.4 L138.2 109.2 L135.6 110.0 L134.4 112.6 L133.2 110.0 L130.6 109.2 L133.2 108.4 Z" fill="#FFF3BD"/>
+              <ellipse cx="129.9" cy="100.2" rx="3.7" ry="4.2" fill="#FFFDF9"/>
+              <circle cx="137.9" cy="110.8" r="1.8" fill="#FFFDF9"/>
+              <path d="M123.0 99.6 C127.1 92.6, 141.7 93.2, 144.7 102.2" stroke="#4A3525" stroke-width="3.0" stroke-linecap="round" fill="none"/>
+              <path d="M143.7 99.6 L146.7 96.8" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M127.3 116.8 Q133.5 118.4 139.7 116.8" stroke="#4A3525" stroke-width="1.0" stroke-linecap="round" opacity="0.35" fill="none"/>
             `
           }
         ],
@@ -10147,9 +10440,7 @@
             name: "Bình Yên",
             style: "Mặc định",
             price: 0,
-            svg: `
-              <path d="M88 87 Q94 84.5 100 86.5 M120 86.5 Q126 84.5 132 87" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-            `
+            svg: ``
           },
           {
             id: "expr-cheer",
@@ -10157,10 +10448,9 @@
             style: "Tươi tắn",
             price: 60000,
             svg: `
-              <path d="M88 85.5 Q94 82 100 85 M120 85 Q126 82 132 85.5" stroke="#6E5345" stroke-width="1.8" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <path d="M161 69 L163 74 L168 75 L163 76.5 L161 81.5 L159 76.5 L154 75 L159 74 Z" fill="#F6DF98" stroke="#523B31" stroke-width="1.1" stroke-linejoin="round"/>
-                <path d="M56 76 V82 M53 79 H59" stroke="#DFB95E" stroke-width="2" stroke-linecap="round"/>
+                <path d="M166 67 L168.2 72.5 L173.8 73.6 L168.2 75.2 L166 80.6 L163.8 75.2 L158.2 73.6 L163.8 72.5 Z" fill="#F6DF98" stroke="#4A3525" stroke-width="1.15" stroke-linejoin="round"/>
+                <path d="M51 75 V82 M47.5 78.5 H54.5" stroke="#DFB95E" stroke-width="2.1" stroke-linecap="round"/>
               </g>
             `
           },
@@ -10170,9 +10460,8 @@
             style: "Ngọt ngào",
             price: 75000,
             svg: `
-              <path d="M88 86.5 Q94 83.5 100 86 M120 86 Q126 83.5 132 86.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <path d="M160 80 C160 80, 152 74, 152 69 C152 66, 154.5 64, 157 65 C158.4 65.5, 159.3 66.7, 160 67.8 C160.7 66.7, 161.6 65.5, 163 65 C165.5 64, 168 66, 168 69 C168 74, 160 80, 160 80 Z" fill="#EBA6B2" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M165 79 C165 79, 157 73, 157 68 C157 65, 159.5 63, 162 64 C163.4 64.5, 164.3 65.7, 165 66.8 C165.7 65.7, 166.6 64.5, 168 64 C170.5 63, 173 65, 173 68 C173 73, 165 79, 165 79 Z" fill="#EBA6B2" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
               </g>
             `
           },
@@ -10182,10 +10471,9 @@
             style: "Quyết tâm học",
             price: 80000,
             svg: `
-              <path d="M88 85.5 L100 88 M132 85.5 L120 88" stroke="#6E5345" stroke-width="1.8" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <rect x="153" y="65" width="22" height="16" rx="5" fill="#FCF5DC" stroke="#523B31" stroke-width="1.4"/>
-                <path d="M158 71 H170 M158 75 H166" stroke="#9B836B" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="157" y="63" width="22" height="16" rx="5" fill="#FCF5DC" stroke="#4A3525" stroke-width="1.4"/>
+                <path d="M162 69 H174 M162 73 H170" stroke="#9B836B" stroke-width="1.5" stroke-linecap="round"/>
               </g>
             `
           },
@@ -10195,8 +10483,7 @@
             style: "E thẹn",
             price: 85000,
             svg: `
-              <path d="M88 87.5 L99 85.5 M132 87.5 L121 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-              <path d="M83 107 L85 104 M87 108 L89 105 M131 107 L133 104 M135 108 L137 105" stroke="#DC8A99" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M72 119 L74 115.5 M76 120 L78 116.5 M142 119 L144 115.5 M146 120 L148 116.5" stroke="#DC8A99" stroke-width="1.45" stroke-linecap="round"/>
             `
           },
           {
@@ -10205,10 +10492,9 @@
             style: "Thư giãn",
             price: 95000,
             svg: `
-              <path d="M88 88 Q94 86.5 100 87.5 M120 87.5 Q126 86.5 132 88" stroke="#6E5345" stroke-width="1.6" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <text x="154" y="76" font-family="Quicksand, sans-serif" font-size="13" font-weight="700" fill="#8DA4BA">z</text>
-                <text x="163" y="66" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
+                <text x="158" y="75" font-family="Quicksand, sans-serif" font-size="13" font-weight="700" fill="#8DA4BA">z</text>
+                <text x="167" y="65" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
               </g>
             `
           },
@@ -10218,11 +10504,10 @@
             style: "Thư giãn nhẹ nhàng",
             price: 150000,
             svg: `
-              <path d="M88 86 Q94 83.5 100 86 M120 86 Q126 83.5 132 86" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <circle cx="158" cy="78" r="3.4" fill="#9EB4CC" stroke="#523B31" stroke-width="1.2"/>
-                <path d="M161 78 V64 L170 61 V73" stroke="#523B31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <circle cx="167" cy="74" r="3.2" fill="#E8A9B5" stroke="#523B31" stroke-width="1.2"/>
+                <circle cx="161" cy="77" r="3.4" fill="#9EB4CC" stroke="#4A3525" stroke-width="1.2"/>
+                <path d="M164 77 V63 L173 60 V72" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="170" cy="73" r="3.2" fill="#E8A9B5" stroke="#4A3525" stroke-width="1.2"/>
               </g>
             `
           },
@@ -10233,11 +10518,10 @@
             tier: "rare",
             price: 240000,
             svg: `
-              <path d="M88 85.5 Q94 82.5 100 85.5 M120 85.5 Q126 82.5 132 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <circle cx="56" cy="82" r="6" fill="#F8D5DE" stroke="#523B31" stroke-width="1.3"/><circle cx="56" cy="82" r="2.2" fill="#FBE8A6"/>
-                <circle cx="164" cy="76" r="6.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.3"/><circle cx="164" cy="76" r="2.5" fill="#F4D78B"/>
-                <circle cx="169" cy="92" r="4.2" fill="#D5E4F2" stroke="#523B31" stroke-width="1.2"/><circle cx="169" cy="92" r="1.5" fill="#FFFDF9"/>
+                <circle cx="51" cy="82" r="6" fill="#F8D5DE" stroke="#4A3525" stroke-width="1.3"/><circle cx="51" cy="82" r="2.2" fill="#FBE8A6"/>
+                <circle cx="169" cy="76" r="6.5" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.3"/><circle cx="169" cy="76" r="2.5" fill="#F4D78B"/>
+                <circle cx="174" cy="92" r="4.2" fill="#D5E4F2" stroke="#4A3525" stroke-width="1.2"/><circle cx="174" cy="92" r="1.5" fill="#FFFDF9"/>
               </g>
             `
           },
@@ -10248,12 +10532,11 @@
             tier: "rare",
             price: 350000,
             svg: `
-              <path d="M88 86 Q94 83.5 100 86 M120 86 Q126 83.5 132 86" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <g transform="translate(164, 72) rotate(-14)">
-                  <path d="M0 0 C-9 -10, -16 -5, -13 3 C-10 8, -3 6, 0 2 Z" fill="#CFE0F5" stroke="#523B31" stroke-width="1.3"/>
-                  <path d="M0 0 C9 -10, 16 -5, 13 3 C10 8, 3 6, 0 2 Z" fill="#E6D5F2" stroke="#523B31" stroke-width="1.3"/>
-                  <line x1="0" y1="-4" x2="0" y2="6" stroke="#523B31" stroke-width="1.8" stroke-linecap="round"/>
+                <g transform="translate(169, 71) rotate(-14)">
+                  <path d="M0 0 C-9 -10, -16 -5, -13 3 C-10 8, -3 6, 0 2 Z" fill="#CFE0F5" stroke="#4A3525" stroke-width="1.3"/>
+                  <path d="M0 0 C9 -10, 16 -5, 13 3 C10 8, 3 6, 0 2 Z" fill="#E6D5F2" stroke="#4A3525" stroke-width="1.3"/>
+                  <line x1="0" y1="-4" x2="0" y2="6" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round"/>
                 </g>
               </g>
             `
@@ -10265,18 +10548,17 @@
             tier: "legend",
             price: 480000,
             svg: `
-              <path d="M88 85.5 Q94 82.5 100 85.5 M120 85.5 Q126 82.5 132 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               <g class="avatar-anim-expr">
-                <path class="stk-twinkle t1" d="M54 72 L56.2 77.5 L62 78.5 L57.2 81.8 L58.4 87.5 L54 84.5 L49.6 87.5 L50.8 81.8 L46 78.5 L51.8 77.5 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
-                <path class="stk-twinkle t2" d="M166 68 L168.5 74 L175 75 L169.8 78.5 L171 84.5 L166 81.2 L161 84.5 L162.2 78.5 L157 75 L163.5 74 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
-                <path class="stk-twinkle t3" d="M158 95 V103 M154 99 H162" stroke="#E5A2AE" stroke-width="2" stroke-linecap="round"/>
-                <path class="stk-twinkle t1" d="M60 100 V106 M57 103 H63" stroke="#A6C2E0" stroke-width="2" stroke-linecap="round"/>
+                <path class="stk-twinkle t1" d="M49 72 L51.2 77.5 L57 78.5 L52.2 81.8 L53.4 87.5 L49 84.5 L44.6 87.5 L45.8 81.8 L41 78.5 L46.8 77.5 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
+                <path class="stk-twinkle t2" d="M171 67 L173.5 73 L180 74 L174.8 77.5 L176 83.5 L171 80.2 L166 83.5 L167.2 77.5 L162 74 L168.5 73 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="1"/>
+                <path class="stk-twinkle t3" d="M164 95 V103 M160 99 H168" stroke="#E5A2AE" stroke-width="2" stroke-linecap="round"/>
+                <path class="stk-twinkle t1" d="M55 100 V106 M52 103 H58" stroke="#A6C2E0" stroke-width="2" stroke-linecap="round"/>
               </g>
             `
           }
         ],
 
-        // --- 8. TRANG ĐIỂM (6 KIỂU DỊU MẮT) ---
+        // --- 8. TRANG ĐIỂM (10 KIỂU DỊU MẮT — CĂN CHUẨN FORM BABY CUTE, KHÔNG ĐÈ LÔNG MÀY) ---
         makeup: [
           {
             id: "mk-natural",
@@ -10284,10 +10566,10 @@
             style: "Má hồng bánh bao",
             price: 0,
             svg: `
-              <ellipse cx="77" cy="117.5" rx="8.4" ry="5.8" fill="#F8AFC0" opacity="0.8"/>
-              <ellipse cx="143" cy="117.5" rx="8.4" ry="5.8" fill="#F8AFC0" opacity="0.8"/>
-              <circle cx="74.8" cy="116" r="1.5" fill="#FFECEF" opacity="0.78"/>
-              <circle cx="140.8" cy="116" r="1.5" fill="#FFECEF" opacity="0.78"/>
+              <ellipse cx="74.5" cy="119.5" rx="8.4" ry="5.5" fill="#F8AFC0" opacity="0.78"/>
+              <ellipse cx="145.5" cy="119.5" rx="8.4" ry="5.5" fill="#F8AFC0" opacity="0.78"/>
+              <circle cx="72.4" cy="118.0" r="1.4" fill="#FFECEF" opacity="0.75"/>
+              <circle cx="143.4" cy="118.0" r="1.4" fill="#FFECEF" opacity="0.75"/>
             `
           },
           {
@@ -10296,9 +10578,9 @@
             style: "Ngọt ngào",
             price: 55000,
             svg: `
-              <ellipse cx="86" cy="107" rx="8.2" ry="4.4" fill="#F3B6AE" opacity="0.72"/>
-              <ellipse cx="134" cy="107" rx="8.2" ry="4.4" fill="#F3B6AE" opacity="0.72"/>
-              <ellipse cx="110" cy="118.5" rx="4.5" ry="2.2" fill="#EB9EA8" opacity="0.45"/>
+              <ellipse cx="75" cy="119.5" rx="9.2" ry="5.8" fill="#F5B4A8" opacity="0.76"/>
+              <ellipse cx="145" cy="119.5" rx="9.2" ry="5.8" fill="#F5B4A8" opacity="0.76"/>
+              <ellipse cx="110" cy="122.8" rx="5.2" ry="2.5" fill="#EE9FA8" opacity="0.52"/>
             `
           },
           {
@@ -10307,10 +10589,10 @@
             style: "Tây dịu dàng",
             price: 70000,
             svg: `
-              <ellipse cx="86" cy="107" rx="7.2" ry="3.8" fill="#F2B5AC" opacity="0.62"/>
-              <ellipse cx="134" cy="107" rx="7.2" ry="3.8" fill="#F2B5AC" opacity="0.62"/>
-              <circle cx="84" cy="107" r="0.95" fill="#B58268"/><circle cx="88.5" cy="105.8" r="0.9" fill="#B58268"/><circle cx="91" cy="108.2" r="0.85" fill="#B58268"/>
-              <circle cx="136" cy="107" r="0.95" fill="#B58268"/><circle cx="131.5" cy="105.8" r="0.9" fill="#B58268"/><circle cx="129" cy="108.2" r="0.85" fill="#B58268"/>
+              <ellipse cx="75.5" cy="119.5" rx="8.4" ry="5.2" fill="#F4B6AA" opacity="0.68"/>
+              <ellipse cx="144.5" cy="119.5" rx="8.4" ry="5.2" fill="#F4B6AA" opacity="0.68"/>
+              <circle cx="74" cy="119" r="1.05" fill="#B58268"/><circle cx="78.5" cy="117.5" r="0.95" fill="#B58268"/><circle cx="81" cy="120.5" r="0.9" fill="#B58268"/>
+              <circle cx="146" cy="119" r="1.05" fill="#B58268"/><circle cx="141.5" cy="117.5" r="0.95" fill="#B58268"/><circle cx="139" cy="120.5" r="0.9" fill="#B58268"/>
             `
           },
           {
@@ -10319,9 +10601,9 @@
             style: "Đáng yêu",
             price: 85000,
             svg: `
-              <ellipse cx="86" cy="107" rx="7.6" ry="4" fill="#F2B1BD" opacity="0.68"/>
-              <ellipse cx="134" cy="107" rx="7.6" ry="4" fill="#F2B1BD" opacity="0.68"/>
-              <path d="M137 109 C137 109, 134 106.8, 134 105.2 C134 104, 135.2 103.5, 136 104 C136.5 104.3, 136.8 104.7, 137 105.1 C137.2 104.7, 137.5 104.3, 138 104 C138.8 103.5, 140 104, 140 105.2 C140 106.8, 137 109, 137 109 Z" fill="#DC7B8C"/>
+              <ellipse cx="75" cy="119.5" rx="8.4" ry="5.4" fill="#F4B1BF" opacity="0.74"/>
+              <ellipse cx="145" cy="119.5" rx="8.4" ry="5.4" fill="#F4B1BF" opacity="0.74"/>
+              <path d="M145 123 C145 123, 141.6 120.5, 141.6 118.7 C141.6 117.3, 143.0 116.7, 143.9 117.3 C144.5 117.6, 144.8 118.1, 145 118.5 C145.2 118.1, 145.5 117.6, 146.1 117.3 C147.0 116.7, 148.4 117.3, 148.4 118.7 C148.4 120.5, 145 123, 145 123 Z" fill="#DF7C8E"/>
             `
           },
           {
@@ -10330,11 +10612,11 @@
             style: "Tiểu thư",
             price: 105000,
             svg: `
-              <ellipse cx="94" cy="95" rx="7.5" ry="3.2" fill="#E8B8C2" opacity="0.58"/>
-              <ellipse cx="126" cy="95" rx="7.5" ry="3.2" fill="#E8B8C2" opacity="0.58"/>
-              <ellipse cx="86" cy="107" rx="7.5" ry="3.8" fill="#F0AEB8" opacity="0.66"/>
-              <ellipse cx="134" cy="107" rx="7.5" ry="3.8" fill="#F0AEB8" opacity="0.66"/>
-              <ellipse cx="110" cy="118.4" rx="5.6" ry="2.6" fill="#E08B98" opacity="0.62"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.2" ry="3.2" fill="#EBB8C4" opacity="0.58"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.2" ry="3.2" fill="#EBB8C4" opacity="0.58"/>
+              <ellipse cx="75" cy="119.5" rx="8.4" ry="5.2" fill="#F2AEBA" opacity="0.72"/>
+              <ellipse cx="145" cy="119.5" rx="8.4" ry="5.2" fill="#F2AEBA" opacity="0.72"/>
+              <ellipse cx="110" cy="122.8" rx="6.0" ry="2.8" fill="#E28B9A" opacity="0.62"/>
             `
           },
           {
@@ -10343,13 +10625,13 @@
             style: "Dự tiệc pastel",
             price: 130000,
             svg: `
-              <ellipse cx="94" cy="95" rx="7.5" ry="3.2" fill="#DDD2F0" opacity="0.62"/>
-              <ellipse cx="126" cy="95" rx="7.5" ry="3.2" fill="#DDD2F0" opacity="0.62"/>
-              <ellipse cx="86" cy="107" rx="7.5" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
-              <ellipse cx="134" cy="107" rx="7.5" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
-              <path d="M85 103.5 L86 105.6 L88.2 106 L86.5 107.4 L87 109.5 L85 108.4 L83 109.5 L83.5 107.4 L81.8 106 L84 105.6 Z" fill="#FBE59E" stroke="#C59D44" stroke-width="0.6"/>
-              <circle cx="135" cy="105" r="1.5" fill="#FFFDF9"/>
-              <circle cx="132" cy="108.5" r="1.1" fill="#FBE59E"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.2" ry="3.2" fill="#DED2F2" opacity="0.62"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.2" ry="3.2" fill="#DED2F2" opacity="0.62"/>
+              <ellipse cx="75" cy="119.5" rx="8.4" ry="5.2" fill="#F4B4C0" opacity="0.72"/>
+              <ellipse cx="145" cy="119.5" rx="8.4" ry="5.2" fill="#F4B4C0" opacity="0.72"/>
+              <path d="M76 116.5 L77 118.8 L79.3 119.2 L77.5 120.7 L78 123 L76 121.8 L74 123 L74.5 120.7 L72.7 119.2 L75 118.8 Z" fill="#FBE59E" stroke="#C59D44" stroke-width="0.6"/>
+              <circle cx="145" cy="118.5" r="1.7" fill="#FFFDF9"/>
+              <circle cx="141.5" cy="121.8" r="1.2" fill="#FBE59E"/>
             `
           },
           {
@@ -10358,12 +10640,12 @@
             style: "Cánh hoa dưới mắt",
             price: 190000,
             svg: `
-              <ellipse cx="94" cy="94.5" rx="8" ry="3.4" fill="#F2BCC7" opacity="0.62"/>
-              <ellipse cx="126" cy="94.5" rx="8" ry="3.4" fill="#F2BCC7" opacity="0.62"/>
-              <ellipse cx="86" cy="107" rx="8" ry="4" fill="#F4B8C4" opacity="0.68"/>
-              <ellipse cx="134" cy="107" rx="8" ry="4" fill="#F4B8C4" opacity="0.68"/>
-              <path d="M134 104 C136 101.5, 140 102.5, 138.5 105.5 C137 107, 134.5 106, 134 104 Z" fill="#F7D5DE" stroke="#D18898" stroke-width="0.7"/>
-              <ellipse cx="110" cy="118.4" rx="5.4" ry="2.4" fill="#E393A2" opacity="0.58"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.5" ry="3.3" fill="#F4BDC9" opacity="0.62"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.5" ry="3.3" fill="#F4BDC9" opacity="0.62"/>
+              <ellipse cx="75" cy="119.5" rx="8.6" ry="5.4" fill="#F6B8C6" opacity="0.74"/>
+              <ellipse cx="145" cy="119.5" rx="8.6" ry="5.4" fill="#F6B8C6" opacity="0.74"/>
+              <path d="M142.5 118 C144.8 115.2, 149.2 116.4, 147.6 119.6 C146 121.2, 143 120.2, 142.5 118 Z" fill="#FBE0E7" stroke="#D18898" stroke-width="0.75"/>
+              <ellipse cx="110" cy="122.8" rx="5.8" ry="2.6" fill="#E493A2" opacity="0.58"/>
             `
           },
           {
@@ -10373,15 +10655,15 @@
             tier: "rare",
             price: 290000,
             svg: `
-              <ellipse cx="94" cy="94.5" rx="8" ry="3.3" fill="#E6C2CC" opacity="0.62"/>
-              <ellipse cx="126" cy="94.5" rx="8" ry="3.3" fill="#E6C2CC" opacity="0.62"/>
-              <ellipse cx="86" cy="107" rx="7.6" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
-              <ellipse cx="134" cy="107" rx="7.6" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
-              <circle cx="94" cy="105.5" r="1.5" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.6"/>
-              <circle cx="89.5" cy="104.8" r="1.05" fill="#FFFDF9"/>
-              <circle cx="126" cy="105.5" r="1.5" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.6"/>
-              <circle cx="130.5" cy="104.8" r="1.05" fill="#FFFDF9"/>
-              <ellipse cx="110" cy="118.4" rx="5.4" ry="2.4" fill="#E08B98" opacity="0.55"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.4" ry="3.2" fill="#E8C2CE" opacity="0.6"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.4" ry="3.2" fill="#E8C2CE" opacity="0.6"/>
+              <ellipse cx="75" cy="119.5" rx="8.4" ry="5.2" fill="#F4B4C0" opacity="0.7"/>
+              <ellipse cx="145" cy="119.5" rx="8.4" ry="5.2" fill="#F4B4C0" opacity="0.7"/>
+              <circle cx="86.5" cy="118.8" r="1.75" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.7"/>
+              <circle cx="81.2" cy="117.8" r="1.2" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.45"/>
+              <circle cx="133.5" cy="118.8" r="1.75" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.7"/>
+              <circle cx="138.8" cy="117.8" r="1.2" fill="#FFFDF9" stroke="#C5B5A0" stroke-width="0.45"/>
+              <ellipse cx="110" cy="122.8" rx="5.8" ry="2.6" fill="#E28B9A" opacity="0.55"/>
             `
           },
           {
@@ -10391,14 +10673,14 @@
             tier: "rare",
             price: 390000,
             svg: `
-              <ellipse cx="94" cy="94.5" rx="8.2" ry="3.4" fill="#F4CBB6" opacity="0.65"/>
-              <ellipse cx="126" cy="94.5" rx="8.2" ry="3.4" fill="#F4CBB6" opacity="0.65"/>
-              <ellipse cx="86" cy="107" rx="7.8" ry="4" fill="#F3B5AC" opacity="0.68"/>
-              <ellipse cx="134" cy="107" rx="7.8" ry="4" fill="#F3B5AC" opacity="0.68"/>
-              <path d="M135 106 C132 103, 130 105.5, 132.5 107.5 C133.8 108.3, 135 107.2, 135 106 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.6"/>
-              <path d="M135 106 C138 103, 140 105.5, 137.5 107.5 C136.2 108.3, 135 107.2, 135 106 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.6"/>
-              <circle cx="84" cy="106" r="1.2" fill="#FBE8A6"/>
-              <ellipse cx="110" cy="118.4" rx="5.5" ry="2.5" fill="#E3909A" opacity="0.6"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.4" ry="3.3" fill="#F5CBB6" opacity="0.62"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.4" ry="3.3" fill="#F5CBB6" opacity="0.62"/>
+              <ellipse cx="75" cy="119.5" rx="8.4" ry="5.2" fill="#F5B5AC" opacity="0.72"/>
+              <ellipse cx="145" cy="119.5" rx="8.4" ry="5.2" fill="#F5B5AC" opacity="0.72"/>
+              <path d="M145.5 119 C142.2 115.6, 139.8 118.5, 142.6 120.8 C144.0 121.6, 145.5 120.4, 145.5 119 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.65"/>
+              <path d="M145.5 119 C148.8 115.6, 151.2 118.5, 148.4 120.8 C147.0 121.6, 145.5 120.4, 145.5 119 Z" fill="#F6DC8C" stroke="#B68B3C" stroke-width="0.65"/>
+              <circle cx="75" cy="119.5" r="1.4" fill="#FBE8A6"/>
+              <ellipse cx="110" cy="122.8" rx="5.8" ry="2.6" fill="#E4909A" opacity="0.6"/>
             `
           },
           {
@@ -10408,15 +10690,14 @@
             tier: "legend",
             price: 520000,
             svg: `
-              <ellipse cx="94" cy="94" rx="8.8" ry="3.8" fill="#D5C8EE" opacity="0.68"/>
-              <ellipse cx="126" cy="94" rx="8.8" ry="3.8" fill="#D5C8EE" opacity="0.68"/>
-              <ellipse cx="86" cy="107" rx="8.4" ry="4.2" fill="#F2B4C6" opacity="0.72"/>
-              <ellipse cx="134" cy="107" rx="8.4" ry="4.2" fill="#F2B4C6" opacity="0.72"/>
-              <path d="M110 74 C107.5 75.5, 107.5 79.5, 110 81 C108 81, 106.5 79.2, 106.5 77.5 C106.5 75.8, 108 74, 110 74 Z" fill="#F7DC88" stroke="#B68B3C" stroke-width="0.6"/>
-              <path d="M84.5 103.5 L85.5 105.6 L87.7 106 L86 107.4 L86.5 109.5 L84.5 108.4 L82.5 109.5 L83 107.4 L81.3 106 L83.5 105.6 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.5"/>
-              <path d="M135.5 103.5 L136.5 105.6 L138.7 106 L137 107.4 L137.5 109.5 L135.5 108.4 L133.5 109.5 L134 107.4 L132.3 106 L134.5 105.6 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.5"/>
-              <circle cx="94" cy="105.6" r="1.3" fill="#FFFDF9"/><circle cx="126" cy="105.6" r="1.3" fill="#FFFDF9"/>
-              <ellipse cx="110" cy="118.4" rx="5.8" ry="2.6" fill="#DE889B" opacity="0.66"/>
+              <ellipse cx="86.5" cy="96.5" rx="10.8" ry="3.5" fill="#D8CAF0" opacity="0.66"/>
+              <ellipse cx="133.5" cy="96.5" rx="10.8" ry="3.5" fill="#D8CAF0" opacity="0.66"/>
+              <ellipse cx="75" cy="119.5" rx="8.8" ry="5.4" fill="#F4B4C6" opacity="0.75"/>
+              <ellipse cx="145" cy="119.5" rx="8.8" ry="5.4" fill="#F4B4C6" opacity="0.75"/>
+              <path d="M75.5 116.5 L76.5 118.8 L78.8 119.2 L77.0 120.7 L77.5 123 L75.5 121.8 L73.5 123 L74.0 120.7 L72.2 119.2 L74.5 118.8 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.55"/>
+              <path d="M144.5 116.5 L145.5 118.8 L147.8 119.2 L146.0 120.7 L146.5 123 L144.5 121.8 L142.5 123 L143.0 120.7 L141.2 119.2 L143.5 118.8 Z" fill="#FBE8A6" stroke="#C59D44" stroke-width="0.55"/>
+              <circle cx="86.5" cy="118.8" r="1.45" fill="#FFFDF9"/><circle cx="133.5" cy="118.8" r="1.45" fill="#FFFDF9"/>
+              <ellipse cx="110" cy="122.8" rx="6.0" ry="2.7" fill="#E0889B" opacity="0.64"/>
             `
           }
         ],
@@ -15148,21 +15429,19 @@
         const pomoState = isDeskWidget ? (opts.pomoState || this.getPomodoroState()) : "idle";
         const animCls = animate ? "avatar-anim-body" : "";
 
-        // Hạ nhẹ các kiểu mắt/mũi/miệng/má hồng khác xuống nửa dưới khuôn mặt bánh bao
-        const eyesShift   = eyesItem && eyesItem.id !== "eyes-round" ? ' transform="translate(0, 6.5)"' : "";
-        const makeupShift = makeupItem && makeupItem.id !== "mk-natural" ? ' transform="translate(0, 7.5)"' : "";
-        const noseShift   = ' transform="translate(0, 6.5)"';
-        const mouthShift  = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 3.5)"' : "";
+        const noseShift  = ' transform="translate(0, 7)"';
+        const mouthShift = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 4.5)"' : ' transform="translate(0, 1.5)"';
 
-        // Khi đang Nghỉ ngắn (nhảy múa) & đang dùng mắt mặc định -> thêm ánh mắt cười vui vẻ
+        // Khi đang Nghỉ ngắn (nhảy múa) & đang dùng mắt mặc định -> ánh mắt cười cong vui vẻ
         const activeEyesSvg = (isDeskWidget && pomoState === "shortBreak" && eyesItem && eyesItem.id === "eyes-round")
           ? `
-              <path d="M81.5 91 Q88.5 88 95.5 91" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <path d="M124.5 91 Q131.5 88 138.5 91" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <path d="M80 105.5 Q88.5 96.5 97 105.5" stroke="#4A3525" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-              <path d="M123 105.5 Q131.5 96.5 140 105.5" stroke="#4A3525" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path d="M75.5 107.5 C79.5 96.5, 93.5 96.5, 97.5 107.5" stroke="#4A3525" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path d="M122.5 107.5 C126.5 96.5, 140.5 96.5, 144.5 107.5" stroke="#4A3525" stroke-width="3.4" stroke-linecap="round" fill="none"/>
             `
           : (eyesItem ? this.softenInk(eyesItem.svg) : "");
+
+        // Lớp lông mày độc lập, cố định phía trên mắt (nét cong mảnh nhẹ, không bị Trang điểm/Biểu cảm đè hoặc biến dạng)
+        const eyebrowsSvg = this.renderIndependentEyebrows(exprItem ? exprItem.id : "expr-calm");
 
         return `<svg viewBox="${vb}" fill="none" aria-label="Nhân vật Bé Mây Baby Cute Chibi">
           ${showShadow && pomoState !== "focus" ? `<ellipse cx="110" cy="236" rx="36" ry="6.8" fill="rgba(74, 53, 37, 0.13)"/>` : ""}
@@ -15196,17 +15475,18 @@
               ${outfitItem ? this.softenInk(outfitItem.svg) : ""}
             </g>
 
-            <!-- Đầu bánh bao Baby Cute bầu bĩnh (má phính tròn, mắt to long lanh nửa dưới mặt) -->
+            <!-- Đầu bánh bao Baby Cute bầu bĩnh (thứ tự lớp chuẩn: Da -> Trang điểm -> Mắt -> Mũi/Miệng -> Lông mày độc lập -> Tóc mái -> Hiệu ứng Biểu cảm -> Nón) -->
             <g class="bm-head-group" transform="translate(110, 92) scale(1.08) translate(-110, -92)">
               <ellipse cx="64.5" cy="103" rx="6.5" ry="8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
               <ellipse cx="155.5" cy="103" rx="6.5" ry="8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
-              <path d="M65 89 C65 49, 83 36, 110 36 C137 36, 155 49, 155 89 C158.5 116, 146 139, 110 140 C74 139, 61.5 116, 65 89 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
-              <g${makeupShift}>${makeupItem ? this.softenInk(makeupItem.svg) : ""}</g>
-              <g class="bm-eye-blink"${eyesShift}>${activeEyesSvg}</g>
+              <path d="M64 89 C64 49, 83 35, 110 35 C137 35, 156 49, 156 89 C159.5 117, 146 140, 110 141 C74 140, 60.5 117, 64 89 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="bm-makeup-layer">${makeupItem ? this.softenInk(makeupItem.svg) : ""}</g>
+              <g class="bm-eye-blink">${activeEyesSvg}</g>
               <g${noseShift}>${noseItem ? this.softenInk(noseItem.svg) : ""}</g>
               <g${mouthShift}>${mouthItem ? this.softenInk(mouthItem.svg) : ""}</g>
+              <g class="bm-eyebrows">${eyebrowsSvg}</g>
               ${hairItem ? paintHair(hairItem.front) : ""}
-              <g class="avatar-anim-expr">${exprItem ? this.softenInk(exprItem.svg) : ""}</g>
+              <g class="bm-expr-aura">${exprItem ? this.softenInk(exprItem.svg) : ""}</g>
               <g transform="translate(0, -3)">${hatItem ? this.softenInk(hatItem.svg) : ""}</g>
             </g>
 
@@ -15219,14 +15499,41 @@
         </svg>`;
       },
 
+      renderIndependentEyebrows(exprId) {
+        // Lớp lông mày cố định trên mắt, nét cong mảnh nhẹ (stroke-width 1.45), tách biệt hoàn toàn với Trang điểm & Biểu cảm
+        if (exprId === "expr-focus") {
+          return `
+            <path d="M79.5 87.8 Q86.5 88.2 93.8 89.8" stroke="#5A4030" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+            <path d="M140.5 87.8 Q133.5 88.2 126.2 89.8" stroke="#5A4030" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+          `;
+        }
+        if (exprId === "expr-shy") {
+          return `
+            <path d="M79.5 89.8 Q86.5 87.8 93.5 87.6" stroke="#5A4030" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <path d="M140.5 89.8 Q133.5 87.8 126.5 87.6" stroke="#5A4030" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          `;
+        }
+        if (exprId === "expr-sleepy") {
+          return `
+            <path d="M79.5 89.4 Q86.5 88.2 93.5 89.2" stroke="#5A4030" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+            <path d="M140.5 89.4 Q133.5 88.2 126.5 89.2" stroke="#5A4030" stroke-width="1.35" stroke-linecap="round" fill="none"/>
+          `;
+        }
+        return `
+          <path d="M79.2 89.2 Q86.5 86.2 93.8 88.8" stroke="#5A4030" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+          <path d="M126.2 88.8 Q133.5 86.2 140.8 89.2" stroke="#5A4030" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+        `;
+      },
+
       getThumbViewBox(cat) {
-        if (cat === "outfit") return "46 132 128 112";
-        if (cat === "hair")   return "32 10 156 156";
-        if (cat === "hat")    return "32 0 156 116";
-        if (cat === "acc")    return "16 44 188 188";
-        if (cat === "shoes")  return "68 208 84 44";
-        if (cat === "expr")   return "40 52 146 92";
-        return "62 72 96 72";
+        if (cat === "outfit") return "38 118 144 144";
+        if (cat === "hair")   return "18 4 184 184";
+        if (cat === "hat")    return "28 0 164 164";
+        if (cat === "acc")    return "12 36 196 196";
+        if (cat === "shoes")  return "60 198 100 58";
+        if (cat === "expr")   return "24 12 172 172";
+        // Mắt, Mũi, Miệng, Trang điểm: hiển thị trọn vẹn cả khuôn mặt & phần đầu chính giữa thẻ, không bị cắt cằm hay đỉnh đầu
+        return "36 16 148 148";
       },
 
       open() {
@@ -15296,7 +15603,7 @@
         const topBadge = document.getElementById("avatarTopBadge");
         if (topBadge) {
           topBadge.innerHTML = this.buildFigureSVG(null, {
-            viewBox: "46 14 128 134",
+            viewBox: "40 14 140 142",
             animate: false,
             showShadow: false
           });
@@ -15397,6 +15704,34 @@
         });
 
         const cat = this.activeCat;
+        const hairPaletteBar = document.getElementById("avatarHairPaletteBar");
+        const hairPaletteSwatches = document.getElementById("avatarHairPaletteSwatches");
+        const hairPaletteName = document.getElementById("avatarHairPaletteActiveName");
+        if (hairPaletteBar && hairPaletteSwatches) {
+          const isHairTab = cat === "hair";
+          hairPaletteBar.hidden = !isHairTab;
+          if (isHairTab) {
+            const activeHairMeta = APP_CONFIG.AVATAR_HAIR_COLORS[av.hairColor] || APP_CONFIG.AVATAR_HAIR_COLORS.choco;
+            if (hairPaletteName && activeHairMeta) hairPaletteName.textContent = activeHairMeta.name;
+            hairPaletteSwatches.innerHTML = Object.entries(APP_CONFIG.AVATAR_HAIR_COLORS).map(([k, v]) => `
+              <button
+                type="button"
+                class="avatar-hair-chip ${k === av.hairColor ? "active" : ""}"
+                data-av-tab-hair-color="${k}"
+                title="${v.name}"
+                aria-label="Màu tóc ${v.name}"
+                style="--sw-bg:${v.main}; --sw-dark:${v.dark}; --sw-hi:${v.hi};"
+              ></button>
+            `).join("");
+            hairPaletteSwatches.querySelectorAll("[data-av-tab-hair-color]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                StorageModule.updateAvatarMeta({ hairColor: btn.dataset.avTabHairColor });
+                this.refreshAll();
+              });
+            });
+          }
+        }
+
         const items = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
         const ownedSet = new Set((av.owned && av.owned[cat]) || []);
         const equippedId = av.equipped ? av.equipped[cat] : null;

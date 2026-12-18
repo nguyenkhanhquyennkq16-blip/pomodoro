@@ -1857,21 +1857,28 @@
       color: var(--ink-sub);
     }
 
+    #notesModal.modal-backdrop {
+      padding: 10px 14px;
+    }
+
     .modal-card.notes-modal-card {
-      max-width: 900px;
-      padding: 16px 18px 18px;
+      max-width: 940px;
+      padding: 10px 14px 10px;
       display: flex;
       flex-direction: column;
-      height: min(640px, 88vh);
-      max-height: 88vh;
+      height: min(760px, 90vh);
+      max-height: 90vh;
       overflow: hidden;
     }
 
-    @media (max-width: 740px) {
+    @media (max-width: 740px), (max-height: 700px) {
+      #notesModal.modal-backdrop {
+        padding: 6px 10px;
+      }
       .modal-card.notes-modal-card {
-        height: auto;
+        height: 90vh;
         max-height: 90vh;
-        overflow-y: auto;
+        padding: 9px 12px 9px;
       }
     }
 
@@ -1880,29 +1887,30 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
     }
 
-    /* Hai tab chính sát nhau ở góc trên trái: Ghi Chú | Nhật Ký */
+    /* Hai tab chính sát nhau ở góc trên trái: Ghi Chú | To-Do | Nhật Ký */
     .notes-mode-tabs {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: #F4EFE6;
-      padding: 4px;
-      border-radius: 11px;
+      padding: 3px;
+      border-radius: 10px;
     }
 
     .notes-mode-tab {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       border: none;
       background: transparent;
-      padding: 6px 13px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--ink-sub);
       white-space: nowrap;
@@ -1919,7 +1927,7 @@
     }
 
     .notes-tab-count {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-family: var(--font-mono);
       padding: 0px 5px;
       border-radius: 999px;
@@ -1931,34 +1939,97 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+    }
+
+    .notes-header-right .view-tabs {
+      padding: 3px;
+      gap: 3px;
+      border-radius: 9px;
+    }
+
+    .notes-header-right .view-tab {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .notes-header-right .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      white-space: nowrap;
     }
 
     .notes-workspace {
-      display: grid;
-      grid-template-columns: 252px minmax(0, 1fr);
-      gap: 14px;
+      position: relative;
+      display: flex;
+      gap: 12px;
       flex: 1;
       min-height: 0;
       align-items: stretch;
       overflow: hidden;
+      transition: gap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 740px) {
-      .notes-workspace {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        overflow: visible;
-      }
+    .notes-workspace.sidebar-collapsed {
+      gap: 0;
     }
 
     .notes-sidebar {
+      width: 244px;
+      flex: 0 0 244px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
       min-height: 0;
       overflow: hidden;
+      opacity: 1;
+      transform: translateX(0);
+      transition:
+        width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        flex-basis 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notes-workspace.sidebar-collapsed .notes-sidebar {
+      width: 0;
+      flex-basis: 0;
+      opacity: 0;
+      transform: translateX(-18px);
+      pointer-events: none;
+    }
+
+    /* Màn hình hẹp: cột trái trượt như ngăn kéo gọn để không ép nhỏ khung To-Do */
+    @media (max-width: 640px) {
+      .notes-workspace {
+        gap: 0;
+      }
+      .notes-sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 28;
+        width: min(252px, 84%);
+        flex: none;
+        padding: 8px;
+        border-radius: 12px;
+        background: var(--card-bg);
+        border: 1.5px solid var(--card-border);
+        box-shadow: 0 12px 28px rgba(74, 55, 43, 0.18);
+        transform: translateX(0);
+        opacity: 1;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      }
+      .notes-workspace.sidebar-collapsed .notes-sidebar {
+        width: min(252px, 84%);
+        flex-basis: auto;
+        transform: translateX(-106%);
+        opacity: 0;
+        pointer-events: none;
+      }
     }
 
     .notes-search {
@@ -2222,15 +2293,17 @@
       color: var(--ink-muted);
     }
 
-    /* Vùng soạn thảo trang giấy bên phải (hỗ trợ 5 loại giấy + lớp dán sticker tự do) */
+    /* Vùng soạn thảo trang giấy bên phải (giãn rộng 100% khi cột trái thu gọn) */
     .note-editor-pane {
       position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       background: var(--ed-bg, #FFFDF9);
       border: 1.5px solid var(--ed-border, #E6DDD0);
       border-radius: 14px;
-      padding: 13px 16px 12px;
+      padding: 9px 13px 8px;
       min-height: 0;
       height: 100%;
       overflow: hidden;
@@ -2277,6 +2350,7 @@
     }
 
     .note-editor-empty {
+      position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -2288,43 +2362,85 @@
       padding: 24px;
     }
 
-    /* Thanh đầu trang Ghi Chú / Nhật Ký có thể thu gọn siêu tiết kiệm diện tích */
+    /* Nút ẩn/hiện cột danh sách bên trái (< / >) đồng bộ phong cách bo tròn */
+    .notes-sidebar-toggle-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 8px;
+      border: 1px solid rgba(82, 59, 49, 0.16);
+      background: rgba(255, 253, 249, 0.9);
+      color: var(--ink-sub);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .notes-sidebar-toggle-btn:hover {
+      background: #F4EFE6;
+      border-color: rgba(82, 59, 49, 0.28);
+      color: var(--ink-main);
+    }
+
+    .notes-sidebar-toggle-btn.is-collapsed {
+      background: #F4EFE6;
+      border-color: rgba(82, 59, 49, 0.24);
+      color: var(--ink-main);
+    }
+
+    .notes-sidebar-toggle-btn.empty-pos {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    /* Thanh đầu trang Ghi Chú / To-Do / Nhật Ký mảnh gọn 1 hàng */
     .note-editor-head-wrap {
       position: relative;
       z-index: 15;
-      margin-bottom: 8px;
-      padding-bottom: 7px;
+      margin-bottom: 5px;
+      padding-bottom: 5px;
       border-bottom: 1.25px dashed rgba(82, 59, 49, 0.15);
+      flex-shrink: 0;
     }
 
     .note-head-slim {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      min-height: 28px;
+      gap: 6px;
+      min-height: 25px;
+      flex-wrap: nowrap;
     }
 
     .note-head-summary {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-wrap: nowrap;
+      gap: 5px;
       min-width: 0;
+      overflow: hidden;
     }
 
     .note-slim-meta-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
+      height: 25px;
+      padding: 0 8px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: rgba(255, 253, 249, 0.58);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--ink-sub);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .note-slim-meta-btn:hover {
@@ -2346,17 +2462,19 @@
     .note-live-clock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
+      gap: 3px;
+      height: 25px;
+      padding: 0 8px;
       border-radius: 999px;
       border: 1px solid rgba(82, 59, 49, 0.13);
       background: rgba(255, 253, 249, 0.82);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--ink-main);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .note-live-clock-pill:hover {
@@ -2400,11 +2518,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      height: 25px;
+      padding: 0 9px;
       border-radius: 999px;
       border: 1px solid rgba(82, 59, 49, 0.15);
       background: rgba(255, 253, 249, 0.85);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--ink-sub);
       white-space: nowrap;
@@ -2688,18 +2807,42 @@
       color: var(--ink-main);
     }
 
+    /* Gộp hàng tiêu đề + thanh tiến trình To-Do trên cùng 1 hàng ngang */
+    .note-title-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-shrink: 0;
+      min-width: 0;
+      position: relative;
+      z-index: 3;
+    }
+
     .note-title-field {
+      flex: 1 1 auto;
       width: 100%;
+      min-width: 0;
       border: none;
       background: transparent;
       font-family: inherit;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 700;
+      line-height: 1.25;
       color: var(--ink-main);
       outline: none;
-      margin-bottom: 8px;
+      margin-bottom: 0;
+      padding: 1px 0;
       position: relative;
       z-index: 3;
+    }
+
+    .note-title-progress-row.is-todo .note-title-field {
+      flex: 0 1 36%;
+      width: auto;
+      min-width: 105px;
+      max-width: 44%;
+      font-size: 0.98rem;
     }
 
     .note-title-field::placeholder {
@@ -2858,7 +3001,7 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
       position: relative;
       z-index: 3;
       overflow: hidden;
@@ -2869,17 +3012,22 @@
     }
 
     .todo-progress-row {
+      flex: 1 1 130px;
+      min-width: 90px;
       display: flex;
       align-items: center;
-      gap: 9px;
-      flex-shrink: 0;
+      gap: 7px;
+    }
+
+    .todo-progress-row[hidden] {
+      display: none !important;
     }
 
     .todo-progress-track {
       flex: 1;
       height: 6px;
       border-radius: 999px;
-      background: rgba(82, 59, 49, 0.085);
+      background: rgba(82, 59, 49, 0.09);
       overflow: hidden;
     }
 
@@ -2904,10 +3052,11 @@
       border-radius: 999px;
       border: 1px solid rgba(82, 59, 49, 0.14);
       background: rgba(255, 253, 249, 0.85);
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--ink-sub);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .todo-clear-done-btn:hover {
@@ -2920,18 +3069,32 @@
       display: none;
     }
 
+    /* Thanh nhập việc cần làm 1 dòng gọn gàng (cao 36px) */
     .todo-add-form {
       display: flex;
+      align-items: center;
       gap: 6px;
       flex-shrink: 0;
     }
 
     .todo-add-form input {
-      padding: 7px 11px;
-      font-size: 0.86rem;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 36px;
+      padding: 5px 11px;
+      font-size: 0.84rem;
       font-family: var(--note-font, inherit);
     }
 
+    .todo-add-form .btn {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Danh sách việc gọn mật độ cao để nhìn ngay 6-8 dòng không cần cuộn */
     .todo-items-list {
       flex: 1;
       min-height: 0;
@@ -2939,25 +3102,25 @@
       overscroll-behavior: contain;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 2px 4px 8px 1px;
+      gap: 4px;
+      padding: 1px 3px 4px 1px;
       border-radius: 8px;
       background-attachment: local;
     }
 
     .todo-row {
       display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 7px 9px;
-      border-radius: 10px;
-      background: rgba(255, 253, 249, 0.76);
+      align-items: center;
+      gap: 8px;
+      padding: 4.5px 9px;
+      border-radius: 8px;
+      background: rgba(255, 253, 249, 0.78);
       border: 1px solid rgba(82, 59, 49, 0.09);
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .todo-row:hover {
-      background: rgba(255, 253, 249, 0.94);
+      background: rgba(255, 253, 249, 0.95);
       border-color: rgba(82, 59, 49, 0.16);
     }
 
@@ -2967,15 +3130,15 @@
     }
 
     .todo-check-btn {
-      width: 19px;
-      height: 19px;
-      margin-top: 2px;
-      border-radius: 6px;
+      width: 17px;
+      height: 17px;
+      margin-top: 0;
+      border-radius: 5px;
       border: 1.6px solid #C5B8A5;
       background: #FFFDF9;
       display: grid;
       place-items: center;
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: transparent;
       flex-shrink: 0;
@@ -2995,8 +3158,8 @@
       flex: 1;
       min-width: 0;
       font-family: var(--note-font, inherit);
-      font-size: var(--note-font-size, 0.91rem);
-      line-height: 1.55;
+      font-size: var(--note-font-size, 0.87rem);
+      line-height: 1.38;
       color: var(--ink-main);
       outline: none;
       white-space: pre-wrap;
@@ -3174,13 +3337,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 10px;
-      padding-top: 8px;
+      margin-top: 5px;
+      padding-top: 5px;
       border-top: 1px solid rgba(82, 59, 49, 0.08);
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       color: var(--ink-muted);
       position: relative;
       z-index: 4;
+      flex-shrink: 0;
     }
 
     /* =========================================================================
@@ -5195,7 +5359,7 @@
         </div>
       </div>
 
-      <div class="notes-workspace">
+      <div class="notes-workspace" id="notesWorkspace">
         <aside class="notes-sidebar" id="notesSidebar">
           <input type="search" id="notesSearchInput" class="text-input notes-search" placeholder="Tìm ghi chú..." />
           <div class="notes-list" id="notesList"></div>
@@ -5237,6 +5401,7 @@
 
         <div class="note-editor-pane" id="noteEditorPane">
           <div class="note-editor-empty" id="noteEditorEmpty">
+            <button type="button" class="notes-sidebar-toggle-btn empty-pos" data-toggle-notes-sidebar="1" aria-expanded="true" title="Thu gọn danh sách bên trái">&lt;</button>
             <div style="font-size:1.6rem;" id="noteEmptyIcon">📝</div>
             <div style="font-size:0.9rem; font-weight:600;" id="noteEmptyText">Chưa có ghi chú nào được chọn</div>
             <button type="button" class="btn btn-primary btn-sm" id="btnEmptyCreateNote">+ Tạo ghi chú mới</button>
@@ -5247,6 +5412,7 @@
               <!-- Thanh 1 dòng siêu gọn luôn hiển thị -->
               <div class="note-head-slim">
                 <div class="note-head-summary">
+                  <button type="button" class="notes-sidebar-toggle-btn" id="btnToggleNotesSidebar" data-toggle-notes-sidebar="1" aria-expanded="true" title="Thu gọn danh sách bên trái">&lt;</button>
                   <button type="button" class="diary-mood-btn" id="btnPickDiaryMood" title="Chọn biểu cảm tâm trạng hôm nay" hidden>
                     <span class="diary-mood-icon" id="diaryMoodIcon"></span>
                     <span id="diaryMoodLabel">Bình yên</span>
@@ -5337,13 +5503,22 @@
               </div>
             </div>
 
-            <input
-              type="text"
-              id="noteTitleField"
-              class="note-title-field"
-              maxlength="100"
-              placeholder="Tiêu đề ghi chú..."
-            />
+            <div class="note-title-progress-row" id="noteTitleProgressRow">
+              <input
+                type="text"
+                id="noteTitleField"
+                class="note-title-field"
+                maxlength="100"
+                placeholder="Tiêu đề ghi chú..."
+              />
+              <div class="todo-progress-row" id="todoProgressRow" hidden>
+                <div class="todo-progress-track">
+                  <div class="todo-progress-fill" id="todoProgressFill"></div>
+                </div>
+                <span class="todo-progress-label" id="todoProgressLabel">0/0</span>
+                <button type="button" class="todo-clear-done-btn" id="btnTodoClearDone" hidden title="Xóa các việc đã đánh dấu xong">Dọn xong</button>
+              </div>
+            </div>
 
             <div class="note-paper-stage" id="notePaperStage">
               <div
@@ -5363,13 +5538,6 @@
 
             <!-- Vùng To-Do List riêng (hiện khi ở tab To-Do; hỗ trợ Highlight pastel & Phông chữ mềm mại) -->
             <div class="todo-stage" id="todoStage" hidden>
-              <div class="todo-progress-row">
-                <div class="todo-progress-track">
-                  <div class="todo-progress-fill" id="todoProgressFill"></div>
-                </div>
-                <span class="todo-progress-label" id="todoProgressLabel">0/0</span>
-                <button type="button" class="todo-clear-done-btn" id="btnTodoClearDone" hidden title="Xóa các việc đã đánh dấu xong">Dọn việc xong</button>
-              </div>
               <form id="todoAddForm" class="todo-add-form">
                 <input type="text" id="todoAddInput" class="text-input" maxlength="160" placeholder="Thêm việc cần làm (Enter)..." />
                 <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
@@ -13190,6 +13358,7 @@
       searchQuery: "",
       forceChecklistVisible: false,
       toolsOpen: false,
+      sidebarCollapsed: false,
       stickerDrawerOpen: false,
       stickerTab: "bears",      // "bears" | "bujo" | "shop" | "washi"
       faceTheme: "bear",        // "bear" | "pet" | "food" | "sky" | "plant" | "life"
@@ -13221,6 +13390,30 @@
       toggleToolsPanel(forceState = null) {
         this.toolsOpen = (typeof forceState === "boolean") ? forceState : !this.toolsOpen;
         this.syncToolsPanel();
+      },
+
+      shouldAutoCollapseSidebar() {
+        const w = window.innerWidth || document.documentElement.clientWidth || 1280;
+        const h = window.innerHeight || document.documentElement.clientHeight || 800;
+        // Tự động thu gọn cột trái khi cửa sổ trình duyệt ở kích thước nhỏ/trung bình (không full màn hình)
+        return w <= 1180 || h <= 720;
+      },
+
+      syncSidebarState() {
+        const ws = document.getElementById("notesWorkspace");
+        if (ws) ws.classList.toggle("sidebar-collapsed", Boolean(this.sidebarCollapsed));
+        document.querySelectorAll("[data-toggle-notes-sidebar]").forEach((btn) => {
+          btn.textContent = this.sidebarCollapsed ? ">" : "<";
+          btn.classList.toggle("is-collapsed", Boolean(this.sidebarCollapsed));
+          btn.setAttribute("aria-expanded", String(!this.sidebarCollapsed));
+          btn.title = this.sidebarCollapsed ? "Mở danh sách bên trái" : "Thu gọn danh sách bên trái";
+        });
+      },
+
+      toggleSidebar(forceState = null) {
+        this.sidebarCollapsed = (typeof forceState === "boolean") ? forceState : !this.sidebarCollapsed;
+        this.syncSidebarState();
+        this.hideHighlightFloat();
       },
 
       updateLiveClock() {
@@ -13395,6 +13588,8 @@
         }
         this.forceChecklistVisible = false;
         this.selectedPageStkUid = null;
+        this.sidebarCollapsed = this.shouldAutoCollapseSidebar();
+        this.syncSidebarState();
         this.hideHighlightFloat();
         this.closeMoodPopover();
         this.updateLiveClock();
@@ -13623,6 +13818,9 @@
             this.selectedPageStkUid = null;
             this.hideHighlightFloat();
             this.closeMoodPopover();
+            if ((window.innerWidth || 1280) <= 640) {
+              this.toggleSidebar(true);
+            }
             this.render();
           });
         });
@@ -14562,8 +14760,13 @@
 
         const paperStage = document.getElementById("notePaperStage");
         const todoStage = document.getElementById("todoStage");
+        const titleProgressRow = document.getElementById("noteTitleProgressRow");
+        const todoProgressRow = document.getElementById("todoProgressRow");
         const chkBtn = document.getElementById("btnToggleNoteChecklist");
         const chkBox = document.getElementById("noteChecklistBox");
+
+        if (titleProgressRow) titleProgressRow.classList.toggle("is-todo", isTodo);
+        if (todoProgressRow) todoProgressRow.hidden = !isTodo;
 
         if (isTodo) {
           paperStage.hidden = true;
@@ -16406,6 +16609,9 @@ document.getElementById("btnOpenStickers").addEventListener("click", () => Stick
       document.getElementById("notesSearchInput").addEventListener("input", (e) => {
         NotesModalUI.searchQuery = e.target.value;
         NotesModalUI.renderSidebar();
+      });
+      document.querySelectorAll("[data-toggle-notes-sidebar]").forEach((btn) => {
+        btn.addEventListener("click", () => NotesModalUI.toggleSidebar());
       });
       document.getElementById("btnToggleNoteTools").addEventListener("click", () => {
         NotesModalUI.toggleToolsPanel();

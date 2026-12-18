@@ -4687,14 +4687,15 @@
       animation: bmIdleBob 3.4s ease-in-out infinite;
     }
 
-    /* 2. Trạng thái Tập trung (Focus): Ngồi bàn học, đầu gật gù, tay cầm bút ghi chép */
+    /* 2. Trạng thái Tập trung (Focus): Ngồi vào bàn học mini, đầu gật gù, cầm bút ghi chép & lật trang */
     .avatar-desk-widget[data-pomo-state="focus"] .avatar-anim-body {
       animation: none;
+      transform: translateY(9px);
     }
     .avatar-desk-widget[data-pomo-state="focus"] .bm-head-group {
       transform-box: fill-box;
-      transform-origin: 50% 90%;
-      animation: bmStudyNod 3.2s ease-in-out infinite;
+      transform-origin: 50% 88%;
+      animation: bmStudyNod 3.1s ease-in-out infinite;
     }
     .avatar-desk-widget[data-pomo-state="focus"] .bm-arm-left,
     .avatar-desk-widget[data-pomo-state="focus"] .bm-arm-right {
@@ -4702,13 +4703,23 @@
     }
     .bm-writing-hand {
       transform-box: fill-box;
-      transform-origin: 20% 50%;
+      transform-origin: 25% 55%;
       animation: bmWritePen 1.05s ease-in-out infinite;
+    }
+    .bm-page-flip {
+      transform-box: fill-box;
+      transform-origin: 100% 60%;
+      animation: bmPageTurn 4.8s ease-in-out infinite;
     }
     .bm-float-fx {
       transform-box: fill-box;
       transform-origin: center center;
       animation: bmFloatFx 2.8s ease-in-out infinite;
+    }
+    @keyframes bmPageTurn {
+      0%, 72%, 100% { transform: skewY(0deg) scaleX(1); opacity: 0.92; }
+      82%           { transform: skewY(-10deg) scaleX(0.35); opacity: 1; }
+      90%           { transform: skewY(0deg) scaleX(1); opacity: 0.92; }
     }
 
     /* 3. Trạng thái Nghỉ ngắn (Short Break): Đứng dậy nhảy múa theo nhịp, vung tay */
@@ -4818,6 +4829,7 @@
     body.stickers-static .bm-eye-blink,
     body.stickers-static .bm-head-group,
     body.stickers-static .bm-writing-hand,
+    body.stickers-static .bm-page-flip,
     body.stickers-static .bm-float-fx,
     body.stickers-static .bm-arm-left,
     body.stickers-static .bm-arm-right,
@@ -4829,7 +4841,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bm-eye-blink, .bm-head-group, .bm-writing-hand, .bm-float-fx,
+      .bm-eye-blink, .bm-head-group, .bm-writing-hand, .bm-page-flip, .bm-float-fx,
       .bm-arm-left, .bm-arm-right, .bm-boba-cup, .bm-teddy-prop,
       .bm-note-1, .bm-note-2 {
         animation: none !important;
@@ -8659,20 +8671,20 @@
             price: 0,
             svg: `
               <g class="bm-arm-left">
-                <path d="M86 149 C75 153, 68 166, 70 179 C71 185, 78 187, 85 183 C89 180, 91 169, 94 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M71 177 C75 180, 80 180, 85 178" stroke="#DFD2BE" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                <path d="M85 148 C73 153, 66 168, 69 181 C71 187, 79 188, 86 184 C90 180, 91 169, 94 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M70 177 C75 181, 81 181, 86 178" stroke="#DFD2BE" stroke-width="1.8" stroke-linecap="round" fill="none"/>
               </g>
               <g class="bm-arm-right">
-                <path d="M134 149 C145 153, 152 166, 150 179 C149 185, 142 187, 135 183 C131 180, 129 169, 126 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M149 177 C145 180, 140 180, 135 178" stroke="#DFD2BE" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+                <path d="M135 148 C147 153, 154 168, 151 181 C149 187, 141 188, 134 184 C130 180, 129 169, 126 157 Z" fill="#F8F0E0" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M150 177 C145 181, 139 181, 134 178" stroke="#DFD2BE" stroke-width="1.8" stroke-linecap="round" fill="none"/>
               </g>
-              <path d="M84 186 C96 184, 124 184, 136 186 C142 198, 147 211, 146 219 C137 224, 124 224, 110 224 C96 224, 83 224, 74 219 C73 211, 78 198, 84 186 Z" fill="#C7D7C2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M96 189 C94 201, 92 212, 91 222 M110 189 C110 201, 110 212, 110 223 M124 189 C126 201, 128 212, 129 222" stroke="#8FA889" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-              <path d="M84 148 C94 142, 126 142, 136 148 C140 160, 141 176, 139 188 C130 192, 90 192, 81 188 C79 176, 80 160, 84 148 Z" fill="#FAF2E3" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M110 148 C105 156, 94 156, 92 148 C96 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M110 148 C115 156, 126 156, 128 148 C124 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M84 186 C96 184, 124 184, 136 186 C143 198, 148 211, 146 220 C137 225, 124 225, 110 225 C96 225, 83 225, 74 220 C72 211, 77 198, 84 186 Z" fill="#C7D7C2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M96 189 C94 201, 92 212, 91 223 M110 189 C110 201, 110 212, 110 224 M124 189 C126 201, 128 212, 129 223" stroke="#8FA889" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <path d="M83 148 C94 142, 126 142, 137 148 C141 161, 142 177, 139 189 C130 193, 90 193, 81 189 C78 177, 79 161, 83 148 Z" fill="#FAF2E3" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 148 C105 157, 93 157, 91 148 C95 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M110 148 C115 157, 127 157, 129 148 C125 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
               <path d="M103 155 C106 153, 109 155, 110 157 C111 155, 114 153, 117 155 C118 159, 114 162, 110 159 C106 162, 102 159, 103 155 Z" fill="#E3AAB4" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
-              <path d="M86 182 C98 185, 122 185, 134 182" stroke="#DFD2BE" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round" fill="none"/>
+              <path d="M86 183 C98 186, 122 186, 134 183" stroke="#DFD2BE" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8681,29 +8693,35 @@
             style: "Mặc nhà cozy",
             price: 120000,
             svg: `
+              <!-- Ống tay áo ngủ phồng mềm bo nhẹ ở cổ tay -->
               <g class="bm-arm-left">
-                <path d="M85 149 C74 154, 67 167, 69 180 C70 185, 77 187, 84 184 C89 181, 91 169, 94 158 Z" fill="#F8E6EA" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M70 177 C75 180, 80 180, 85 178" stroke="#E5C2CA" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <path d="M85 148 C73 153, 64 168, 67 181 C69 187, 78 189, 85 184 C90 180, 91 169, 94 157 Z" fill="#F9E7EB" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M69 178 C74 182, 80 182, 86 179" stroke="#E4BEC7" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               </g>
               <g class="bm-arm-right">
-                <path d="M135 149 C146 154, 153 167, 151 180 C150 185, 143 187, 136 184 C131 181, 129 169, 126 158 Z" fill="#F8E6EA" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M150 177 C145 180, 140 180, 135 178" stroke="#E5C2CA" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <path d="M135 148 C147 153, 156 168, 153 181 C151 187, 142 189, 135 184 C130 180, 129 169, 126 157 Z" fill="#F9E7EB" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M151 178 C146 182, 140 182, 134 179" stroke="#E4BEC7" stroke-width="1.7" stroke-linecap="round" fill="none"/>
               </g>
-              <path d="M85 186 C82 201, 79 218, 82 229 C85 234, 94 235, 103 233 C108 232, 108 225, 108 214 C108 202, 108 193, 108 186 Z" fill="#F3D9DF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M112 186 C112 193, 112 202, 112 214 C112 225, 112 232, 117 233 C126 235, 135 234, 138 229 C141 218, 138 201, 135 186 Z" fill="#F3D9DF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M84 226 C91 229, 98 229, 105 227 M115 227 C122 229, 129 229, 136 226" stroke="#E3BCC5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-              <path d="M83 148 C94 142, 126 142, 137 148 C142 161, 144 177, 142 189 C140 194, 126 196, 110 195 C94 196, 80 194, 78 189 C76 177, 78 161, 83 148 Z" fill="#FAE8EC" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M110 148 C105 157, 94 157, 92 148 C96 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M110 148 C115 157, 126 157, 128 148 C124 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
-              <circle cx="110" cy="162" r="2.2" fill="#D9A3AE"/>
-              <circle cx="110" cy="172" r="2.2" fill="#D9A3AE"/>
-              <circle cx="110" cy="182" r="2.2" fill="#D9A3AE"/>
-              <circle cx="119.5" cy="166.5" r="2.2" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
-              <circle cx="127.5" cy="166.5" r="2.2" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
-              <ellipse cx="123.5" cy="172" rx="6" ry="5.2" fill="#EBC8A4" stroke="#4A3525" stroke-width="1.35"/>
-              <circle cx="121.6" cy="171.6" r="0.85" fill="#4A3525"/>
-              <circle cx="125.4" cy="171.6" r="0.85" fill="#4A3525"/>
-              <path d="M122.4 173.8 Q123.5 174.9 124.6 173.8" stroke="#4A3525" stroke-width="1" stroke-linecap="round" fill="none"/>
+              <!-- Ống quần ngủ mềm rũ, hơi phồng bo nhẹ ở gấu -->
+              <path d="M84 187 C80 202, 77 219, 81 230 C84 235, 95 236, 104 234 C109 232, 108.5 224, 108.5 213 C108.5 202, 108.5 193, 108.5 187 Z" fill="#F4DADF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M111.5 187 C111.5 193, 111.5 202, 111.5 213 C111.5 224, 111 232, 116 234 C125 236, 136 235, 139 230 C143 219, 140 202, 136 187 Z" fill="#F4DADF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M83 227 C90 230.5, 98 230.5, 105 228 M115 228 C122 230.5, 130 230.5, 137 227" stroke="#E2B9C3" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <!-- Thân áo ngủ phom mềm rũ nhẹ -->
+              <path d="M82 148 C94 142, 126 142, 138 148 C143 161, 145 178, 143 190 C140 195.5, 125 197, 110 196 C95 197, 80 195.5, 77 190 C75 178, 77 161, 82 148 Z" fill="#FBEAEF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Cổ áo sen bo tròn mềm mại -->
+              <path d="M110 148 C105 158, 93 158, 91 148 C95 144, 104 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.85" stroke-linejoin="round"/>
+              <path d="M110 148 C115 158, 127 158, 129 148 C125 144, 116 144, 110 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.85" stroke-linejoin="round"/>
+              <!-- Nút áo tròn pastel -->
+              <circle cx="110" cy="162" r="2.3" fill="#D9A3AE"/>
+              <circle cx="110" cy="172.5" r="2.3" fill="#D9A3AE"/>
+              <circle cx="110" cy="183" r="2.3" fill="#D9A3AE"/>
+              <!-- Hình gấu bông tròn xinh trên ngực áo -->
+              <circle cx="119.5" cy="166.5" r="2.3" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
+              <circle cx="127.5" cy="166.5" r="2.3" fill="#E8C29B" stroke="#4A3525" stroke-width="1.2"/>
+              <ellipse cx="123.5" cy="172.2" rx="6.2" ry="5.3" fill="#EDC9A5" stroke="#4A3525" stroke-width="1.35"/>
+              <circle cx="121.6" cy="171.8" r="0.9" fill="#4A3525"/>
+              <circle cx="125.4" cy="171.8" r="0.9" fill="#4A3525"/>
+              <path d="M122.4 174 Q123.5 175.1 124.6 174" stroke="#4A3525" stroke-width="1.05" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -8712,13 +8730,19 @@
             style: "Học đường",
             price: 170000,
             svg: `
-              <path d="M84 150 L75 170 L87 174 L94 156 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M136 150 L145 170 L133 174 L126 156 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M84 186 H136 L146 221 C134 225, 86 225, 74 221 Z" fill="#8EA6BF" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M77 215 C90 218, 130 218, 143 215" stroke="#FFFDF9" stroke-width="1.6"/>
-              <path d="M84 148 C94 143, 126 143, 136 148 L137 187 H83 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M88 147 L110 166 L132 147 L125 144 L110 157 L95 144 Z" fill="#9BB3CC" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M103 163 L110 168 L117 163 L115 175 L110 171 L105 175 Z" fill="#DC9FA8" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+              <g class="bm-arm-left">
+                <path d="M85 149 C75 153, 69 164, 72 174 C75 178, 83 179, 88 175 C91 171, 92 163, 94 156 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M73 171 C77 174, 82 174, 87 172" stroke="#9BB3CC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M135 149 C145 153, 151 164, 148 174 C145 178, 137 179, 132 175 C129 171, 128 163, 126 156 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M147 171 C143 174, 138 174, 133 172" stroke="#9BB3CC" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <path d="M84 186 C96 184, 124 184, 136 186 C142 198, 148 212, 146 221 C134 226, 86 226, 74 221 C72 212, 78 198, 84 186 Z" fill="#8EA6BF" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M77 215 C90 219, 130 219, 143 215" stroke="#FFFDF9" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <path d="M84 148 C94 143, 126 143, 136 148 C139 161, 139 175, 137 187 C126 190, 94 190, 83 187 C81 175, 81 161, 84 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 147 C95 157, 104 163, 110 166 C116 163, 125 157, 132 147 C129 144, 125 144, 122 146 C117 151, 113 154, 110 156 C107 154, 103 151, 98 146 C95 144, 91 144, 88 147 Z" fill="#9BB3CC" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M103 163 C106 161, 109 163, 110 166 C111 163, 114 161, 117 163 C118 168, 114 174, 110 171 C106 174, 102 168, 103 163 Z" fill="#DC9FA8" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
             `
           },
           {
@@ -8727,15 +8751,19 @@
             style: "Tiệm bánh vintage",
             price: 210000,
             svg: `
-              <ellipse cx="83" cy="161" rx="9" ry="12" transform="rotate(14 83 161)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
-              <ellipse cx="137" cy="161" rx="9" ry="12" transform="rotate(-14 137 161)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M85 148 C96 143, 124 143, 135 148 L136 184 H84 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M90 163 H130 L144 222 C130 227, 90 227, 76 222 Z" fill="#A6C19F" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <rect x="92" y="146" width="6.5" height="20" rx="2.5" fill="#92B18B" stroke="#523B31" stroke-width="1.7"/>
-              <rect x="121.5" y="146" width="6.5" height="20" rx="2.5" fill="#92B18B" stroke="#523B31" stroke-width="1.7"/>
-              <circle cx="95.2" cy="164" r="2.2" fill="#EBD3A3" stroke="#523B31" stroke-width="1.1"/>
-              <circle cx="124.8" cy="164" r="2.2" fill="#EBD3A3" stroke="#523B31" stroke-width="1.1"/>
-              <rect x="99" y="176" width="22" height="14" rx="4" fill="#B5CEAE" stroke="#523B31" stroke-width="1.5"/>
+              <g class="bm-arm-left">
+                <ellipse cx="81" cy="161" rx="10" ry="12.5" transform="rotate(14 81 161)" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1"/>
+              </g>
+              <g class="bm-arm-right">
+                <ellipse cx="139" cy="161" rx="10" ry="12.5" transform="rotate(-14 139 161)" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1"/>
+              </g>
+              <path d="M85 148 C96 143, 124 143, 135 148 C137 160, 137 173, 136 184 H84 C83 173, 83 160, 85 148 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M90 163 C100 161, 120 161, 130 163 C137 183, 145 205, 145 222 C131 228, 89 228, 75 222 C75 205, 83 183, 90 163 Z" fill="#A6C19F" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="92" y="146" width="6.5" height="20" rx="3" fill="#92B18B" stroke="#4A3525" stroke-width="1.7"/>
+              <rect x="121.5" y="146" width="6.5" height="20" rx="3" fill="#92B18B" stroke="#4A3525" stroke-width="1.7"/>
+              <circle cx="95.2" cy="164" r="2.2" fill="#EBD3A3" stroke="#4A3525" stroke-width="1.1"/>
+              <circle cx="124.8" cy="164" r="2.2" fill="#EBD3A3" stroke="#4A3525" stroke-width="1.1"/>
+              <rect x="99" y="176" width="22" height="14" rx="5.5" fill="#B5CEAE" stroke="#4A3525" stroke-width="1.5"/>
             `
           },
           {
@@ -8746,9 +8774,9 @@
             svg: `
               <line x1="94" y1="145" x2="94" y2="159" stroke="#85AAC7" stroke-width="3" stroke-linecap="round"/>
               <line x1="126" y1="145" x2="126" y2="159" stroke="#85AAC7" stroke-width="3" stroke-linecap="round"/>
-              <path d="M88 158 C98 154, 122 154, 132 158 L149 230 C134 236, 86 236, 71 230 Z" fill="#C9DFEE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M88 158 C95 164, 103 160, 110 164 C117 160, 125 164, 132 158" fill="#E3F0F8" stroke="#523B31" stroke-width="1.6"/>
-              <path d="M84 185 H136" stroke="#85AAC7" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M88 158 C98 154, 122 154, 132 158 C140 183, 148 210, 149 230 C134 236, 86 236, 71 230 C72 210, 80 183, 88 158 Z" fill="#C9DFEE" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M88 158 C95 164, 103 160, 110 164 C117 160, 125 164, 132 158" fill="#E3F0F8" stroke="#4A3525" stroke-width="1.6"/>
+              <path d="M84 185 C98 188, 122 188, 136 185" stroke="#85AAC7" stroke-width="2.4" stroke-linecap="round" fill="none"/>
               <circle cx="95" cy="202" r="3" fill="#FFFDF9"/><circle cx="95" cy="202" r="1.2" fill="#F4D78B"/>
               <circle cx="124" cy="197" r="3" fill="#FFFDF9"/><circle cx="124" cy="197" r="1.2" fill="#F4D78B"/>
               <circle cx="111" cy="216" r="3.2" fill="#FFFDF9"/><circle cx="111" cy="216" r="1.3" fill="#F4D78B"/>
@@ -8762,13 +8790,19 @@
             style: "Năng động",
             price: 290000,
             svg: `
-              <path d="M81 150 L70 181 L83 185 L93 158 Z" fill="#D4CBE7" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M139 150 L150 181 L137 185 L127 158 Z" fill="#D4CBE7" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M84 190 H136 L142 220 C130 223, 90 223, 78 220 Z" fill="#8E9FB4" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M81 149 C92 142, 128 142, 139 149 L142 192 C130 195, 90 195, 78 192 Z" fill="#DED6EE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M94 146 C100 155, 120 155, 126 146" fill="#CFC4E5" stroke="#523B31" stroke-width="1.8"/>
+              <g class="bm-arm-left">
+                <path d="M82 149 C70 155, 64 170, 67 183 C70 189, 79 190, 85 185 C89 181, 91 169, 93 158 Z" fill="#D4CBE7" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M68 180 C74 183, 80 183, 85 180" stroke="#B6A8D2" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M138 149 C150 155, 156 170, 153 183 C150 189, 141 190, 135 185 C131 181, 129 169, 127 158 Z" fill="#D4CBE7" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M152 180 C146 183, 140 183, 135 180" stroke="#B6A8D2" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <path d="M84 190 C96 188, 124 188, 136 190 C140 201, 143 212, 142 220 C130 224, 90 224, 78 220 C77 212, 80 201, 84 190 Z" fill="#8E9FB4" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M81 149 C92 142, 128 142, 139 149 C144 162, 145 179, 142 192 C130 196, 90 196, 78 192 C75 179, 76 162, 81 149 Z" fill="#DED6EE" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M94 146 C100 155, 120 155, 126 146" fill="#CFC4E5" stroke="#4A3525" stroke-width="1.8"/>
               <path d="M104 154 V167 M116 154 V167" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round"/>
-              <path d="M95 175 H125 L128 188 H92 Z" fill="#CFC4E5" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M95 175 C104 174, 116 174, 125 175 C127 180, 128 184, 127 188 C117 190, 103 190, 93 188 C92 184, 93 180, 95 175 Z" fill="#CFC4E5" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
             `
           },
           {
@@ -8777,12 +8811,16 @@
             style: "Picnic ngọt ngào",
             price: 330000,
             svg: `
-              <path d="M83 150 L73 177 L85 181 L94 157 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M137 150 L147 177 L135 181 L126 157 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M85 182 H135 L147 224 C134 229, 86 229, 73 224 Z" fill="#F8E7B2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="bm-arm-left">
+                <path d="M84 149 C73 154, 67 167, 70 179 C73 184, 81 185, 86 181 C90 177, 91 168, 94 157 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M136 149 C147 154, 153 167, 150 179 C147 184, 139 185, 134 181 C130 177, 129 168, 126 157 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M85 182 C97 180, 123 180, 135 182 C142 197, 148 212, 147 224 C134 230, 86 230, 73 224 C72 212, 78 197, 85 182 Z" fill="#F8E7B2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M83 196 H137 M79 210 H141 M98 183 L94 226 M110 183 V227 M122 183 L126 226" stroke="#DFC378" stroke-width="1.3" opacity="0.8"/>
-              <path d="M83 148 C94 143, 126 143, 137 148 L138 184 H116 L110 163 L104 184 H82 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M104 184 H116 L110 163 Z" fill="#F8E7B2"/>
+              <path d="M83 148 C94 143, 126 143, 137 148 C140 160, 140 173, 138 185 C128 187, 121 186, 116 184 L110 164 L104 184 C99 186, 92 187, 82 185 C80 173, 80 160, 83 148 Z" fill="#FFFDF8" stroke="#4A3525" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M104 184 H116 L110 164 Z" fill="#F8E7B2"/>
               <circle cx="110" cy="176" r="2.2" fill="#D5B15F"/>
             `
           },
@@ -8792,13 +8830,17 @@
             style: "Soft Academia",
             price: 370000,
             svg: `
-              <path d="M83 150 L72 180 L84 183 L94 157 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M137 150 L148 180 L136 183 L126 157 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M84 186 H136 L145 224 C132 228, 88 228, 75 224 Z" fill="#C9B29A" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="bm-arm-left">
+                <path d="M84 149 C72 154, 66 168, 69 181 C72 186, 80 186, 85 182 C89 178, 91 168, 94 157 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M136 149 C148 154, 154 168, 151 181 C148 186, 140 186, 135 182 C131 178, 129 168, 126 157 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M84 186 C96 184, 124 184, 136 186 C141 199, 146 213, 145 224 C132 229, 88 229, 75 224 C74 213, 79 199, 84 186 Z" fill="#C9B29A" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M82 203 H138 M99 187 L95 226 M121 187 L125 226" stroke="#A68D73" stroke-width="1.3"/>
-              <path d="M85 148 C96 143, 124 143, 135 148 L136 187 H84 Z" fill="#DFCBB2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M97 146 L110 164 L123 146 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
-              <path d="M108 161 L112 161 L114 178 L110 183 L106 178 Z" fill="#8B6B58" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M85 148 C96 143, 124 143, 135 148 C138 161, 138 175, 136 188 C124 191, 96 191, 84 188 C82 175, 82 161, 85 148 Z" fill="#DFCBB2" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M97 146 C102 154, 106 160, 110 164 C114 160, 118 154, 123 146 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M108 161 L112 161 L114 178 L110 183 L106 178 Z" fill="#8B6B58" stroke="#4A3525" stroke-width="1.3" stroke-linejoin="round"/>
             `
           },
           {
@@ -8807,13 +8849,17 @@
             style: "Công chúa pastel",
             price: 420000,
             svg: `
-              <circle cx="82" cy="160" r="10.5" fill="#F8D9E0" stroke="#523B31" stroke-width="2.1"/>
-              <circle cx="138" cy="160" r="10.5" fill="#F8D9E0" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M86 150 C96 144, 124 144, 134 150 L132 182 L152 226 C138 232, 82 232, 68 226 L88 182 Z" fill="#F6D0D8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="bm-arm-left">
+                <circle cx="81" cy="160" r="11" fill="#F8D9E0" stroke="#4A3525" stroke-width="2.1"/>
+              </g>
+              <g class="bm-arm-right">
+                <circle cx="139" cy="160" r="11" fill="#F8D9E0" stroke="#4A3525" stroke-width="2.1"/>
+              </g>
+              <path d="M86 150 C96 144, 124 144, 134 150 C134 162, 133 172, 132 182 C141 198, 150 214, 152 226 C138 232, 82 232, 68 226 C70 214, 79 198, 88 182 C87 172, 86 162, 86 150 Z" fill="#F6D0D8" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
               <path d="M72 223 Q81 229 90 223 Q100 229 110 224 Q120 229 130 223 Q139 229 148 223" stroke="#FFFDF9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-              <path d="M96 148 C102 155, 118 155, 124 148" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
-              <rect x="87" y="179" width="46" height="6.5" rx="3" fill="#E39CA7" stroke="#523B31" stroke-width="1.6"/>
-              <path d="M101 182 L110 186 L119 182 L117 192 L110 188 L103 192 Z" fill="#E39CA7" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M96 148 C102 155, 118 155, 124 148" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.6"/>
+              <rect x="87" y="179" width="46" height="6.5" rx="3" fill="#E39CA7" stroke="#4A3525" stroke-width="1.6"/>
+              <path d="M101 182 L110 186 L119 182 L117 192 L110 188 L103 192 Z" fill="#E39CA7" stroke="#4A3525" stroke-width="1.4" stroke-linejoin="round"/>
             `
           },
           {
@@ -8822,11 +8868,15 @@
             style: "Nhật Bản dịu dàng",
             price: 460000,
             svg: `
-              <path d="M84 150 L68 185 L86 190 L94 162 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M136 150 L152 185 L134 190 L126 162 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M84 148 C96 143, 124 143, 136 148 L139 233 C128 236, 92 236, 81 233 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M95 146 L116 172 M125 146 L108 164" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
-              <rect x="83" y="173" width="54" height="15" rx="3" fill="#F3D891" stroke="#523B31" stroke-width="2"/>
+              <g class="bm-arm-left">
+                <path d="M85 149 C74 155, 65 170, 67 185 C72 190, 81 191, 86 189 C90 180, 92 170, 94 161 Z" fill="#F9E5EA" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M135 149 C146 155, 155 170, 153 185 C148 190, 139 191, 134 189 C130 180, 128 170, 126 161 Z" fill="#F9E5EA" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M84 148 C96 143, 124 143, 136 148 C139 178, 141 208, 139 233 C128 237, 92 237, 81 233 C79 208, 81 178, 84 148 Z" fill="#F9E5EA" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M95 146 L116 172 M125 146 L108 164" stroke="#4A3525" stroke-width="1.9" stroke-linecap="round"/>
+              <rect x="83" y="173" width="54" height="15" rx="4" fill="#F3D891" stroke="#4A3525" stroke-width="2"/>
               <line x1="84" y1="180.5" x2="136" y2="180.5" stroke="#DF9CA8" stroke-width="2.2"/>
               <circle cx="96" cy="204" r="3.8" fill="#F0B5C0"/><circle cx="96" cy="204" r="1.4" fill="#FFFDF9"/>
               <circle cx="122" cy="215" r="4.2" fill="#F0B5C0"/><circle cx="122" cy="215" r="1.5" fill="#FFFDF9"/>
@@ -8839,23 +8889,27 @@
             style: "Thanh lịch",
             price: 540000,
             back: `
-              <path d="M80 182 H140 L149 232 C136 236, 84 236, 71 232 Z" fill="#C9B093" stroke="#523B31" stroke-width="2"/>
+              <path d="M80 182 H140 C145 200, 150 218, 149 232 C136 236, 84 236, 71 232 C70 218, 75 200, 80 182 Z" fill="#C9B093" stroke="#4A3525" stroke-width="2"/>
             `,
             svg: `
-              <path d="M83 150 L71 182 L84 186 L94 157 Z" fill="#E3CEB4" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M137 150 L149 182 L136 186 L126 157 Z" fill="#E3CEB4" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M83 148 C94 143, 126 143, 137 148 L148 231 C134 236, 86 236, 72 231 Z" fill="#E8D6BE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M97 146 L110 166 L123 146" fill="#FAF2E4" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
-              <path d="M88 148 L103 164 L96 171 L84 156 Z" fill="#DEC7AA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M132 148 L117 164 L124 171 L136 156 Z" fill="#DEC7AA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
-              <rect x="83" y="182" width="54" height="7" rx="3" fill="#C29F7C" stroke="#523B31" stroke-width="1.7"/>
-              <rect x="105" y="180.5" width="10" height="10" rx="2" fill="#E6C98B" stroke="#523B31" stroke-width="1.5"/>
+              <g class="bm-arm-left">
+                <path d="M84 149 C73 155, 66 170, 69 183 C72 188, 80 188, 85 185 C89 180, 91 169, 94 157 Z" fill="#E3CEB4" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M136 149 C147 155, 154 170, 151 183 C148 188, 140 188, 135 185 C131 180, 129 169, 126 157 Z" fill="#E3CEB4" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M83 148 C94 143, 126 143, 137 148 C142 176, 148 206, 148 231 C134 236, 86 236, 72 231 C72 206, 78 176, 83 148 Z" fill="#E8D6BE" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M97 146 L110 166 L123 146" fill="#FAF2E4" stroke="#4A3525" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M88 148 L103 164 L96 171 L84 156 Z" fill="#DEC7AA" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M132 148 L117 164 L124 171 L136 156 Z" fill="#DEC7AA" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
+              <rect x="83" y="182" width="54" height="7" rx="3.5" fill="#C29F7C" stroke="#4A3525" stroke-width="1.7"/>
+              <rect x="105" y="180.5" width="10" height="10" rx="2.5" fill="#E6C98B" stroke="#4A3525" stroke-width="1.5"/>
               <path d="M106 190 L98 205 M114 190 L122 204" stroke="#C29F7C" stroke-width="3.2" stroke-linecap="round"/>
               <circle cx="99" cy="173" r="2.2" fill="#7D5E46"/>
               <circle cx="121" cy="173" r="2.2" fill="#7D5E46"/>
               <circle cx="99" cy="198" r="2.2" fill="#7D5E46"/>
               <circle cx="121" cy="198" r="2.2" fill="#7D5E46"/>
-              <path d="M97 145 C103 152, 117 152, 123 145 L121 154 C115 157, 105 157, 99 154 Z" fill="#DFABB3" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M97 145 C103 152, 117 152, 123 145 L121 154 C115 157, 105 157, 99 154 Z" fill="#DFABB3" stroke="#4A3525" stroke-width="1.5"/>
             `
           },
           {
@@ -8865,19 +8919,24 @@
             tier: "rare",
             price: 720000,
             back: `
-              <path d="M72 222 Q82 233 92 224 Q101 234 110 225 Q119 234 128 224 Q138 233 148 222 L144 192 H76 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2"/>
+              <path d="M72 222 Q82 233 92 224 Q101 234 110 225 Q119 234 128 224 Q138 233 148 222 L144 192 H76 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2"/>
             `,
             svg: `
-              <circle cx="81" cy="159" r="11.5" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
-              <circle cx="139" cy="159" r="11.5" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
-              <path d="M74 166 Q81 171 88 166 M132 166 Q139 171 146 166" stroke="#E5A2AE" stroke-width="2" fill="none"/>
-              <path d="M87 180 H133 L154 221 C140 228, 80 228, 66 221 Z" fill="#F7CFD8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <g class="bm-arm-left">
+                <circle cx="80" cy="159" r="11.5" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1"/>
+                <path d="M73 166 Q80 171 87 166" stroke="#E5A2AE" stroke-width="2" fill="none"/>
+              </g>
+              <g class="bm-arm-right">
+                <circle cx="140" cy="159" r="11.5" fill="#FFFDF9" stroke="#4A3525" stroke-width="2.1"/>
+                <path d="M133 166 Q140 171 147 166" stroke="#E5A2AE" stroke-width="2" fill="none"/>
+              </g>
+              <path d="M87 180 H133 C141 194, 151 209, 154 221 C140 228, 80 228, 66 221 C69 209, 79 194, 87 180 Z" fill="#F7CFD8" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
               <path d="M71 217 Q81 224 91 218 Q100 224 110 218 Q120 224 129 218 Q139 224 149 217" stroke="#FFFDF9" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-              <path d="M90 183 H130 L141 207 C129 212, 91 212, 79 207 Z" fill="#FBE5EA" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
-              <path d="M86 148 C96 143, 124 143, 134 148 L133 182 H87 Z" fill="#F7CFD8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <rect x="98" y="150" width="24" height="31" rx="5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M90 183 H130 L141 207 C129 212, 91 212, 79 207 Z" fill="#FBE5EA" stroke="#4A3525" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M86 148 C96 143, 124 143, 134 148 L133 182 H87 Z" fill="#F7CFD8" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="98" y="150" width="24" height="31" rx="5" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.5"/>
               <path d="M101 157 L119 163 M119 157 L101 163 M101 167 L119 173 M119 167 L101 173" stroke="#E39CA7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M99 181 L110 186 L121 181 L118 193 L110 188 L102 193 Z" fill="#E39CA7" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M99 181 L110 186 L121 181 L118 193 L110 188 L102 193 Z" fill="#E39CA7" stroke="#4A3525" stroke-width="1.5" stroke-linejoin="round"/>
               <circle cx="88" cy="212" r="3" fill="#E48D9A"/><circle cx="110" cy="214" r="3" fill="#E48D9A"/><circle cx="132" cy="212" r="3" fill="#E48D9A"/>
             `
           },
@@ -8888,15 +8947,19 @@
             tier: "rare",
             price: 920000,
             back: `
-              <path d="M84 185 H136 L143 242 C131 246, 89 246, 77 242 Z" fill="#F4DCE1" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M84 185 H136 C140 205, 143 226, 143 242 C131 246, 89 246, 77 242 C77 226, 80 205, 84 185 Z" fill="#F4DCE1" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
             `,
             svg: `
-              <path d="M84 150 L72 183 L84 186 L93 157 Z" fill="#FBEAED" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M136 150 L148 183 L136 186 L127 157 Z" fill="#FBEAED" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M85 190 H108 V244 H83 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M112 190 H135 L137 244 H112 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.9" stroke-linejoin="round"/>
-              <path d="M85 148 C96 142, 124 142, 135 148 L134 186 L140 237 C128 242, 92 242, 80 237 L86 186 Z" fill="#FBE8EC" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
-              <rect x="100" y="139" width="20" height="8" rx="3.5" fill="#F6D5DC" stroke="#523B31" stroke-width="1.7"/>
+              <g class="bm-arm-left">
+                <path d="M85 149 C74 155, 67 171, 70 183 C73 188, 81 188, 85 185 C89 179, 91 168, 93 157 Z" fill="#FBEAED" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bm-arm-right">
+                <path d="M135 149 C146 155, 153 171, 150 183 C147 188, 139 188, 135 185 C131 179, 129 168, 127 157 Z" fill="#FBEAED" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M85 190 C83 209, 81 229, 83 243 C90 245, 102 245, 108 243 V190 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M112 190 V243 C118 245, 130 245, 137 243 C139 229, 137 209, 135 190 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M85 148 C96 142, 124 142, 135 148 C135 162, 134 175, 134 186 C137 204, 140 222, 140 237 C128 242, 92 242, 80 237 C80 222, 83 204, 86 186 C86 175, 85 162, 85 148 Z" fill="#FBE8EC" stroke="#4A3525" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="100" y="139" width="20" height="8" rx="4" fill="#F6D5DC" stroke="#4A3525" stroke-width="1.7"/>
               <path d="M118 145 Q131 153 133 176" stroke="#E0A1AE" stroke-width="1.5" stroke-dasharray="2.2 2.4" fill="none"/>
               <path d="M110 198 C104 205, 105 215, 110 218 C115 215, 116 205, 110 198 Z" fill="#ECA8B6" stroke="#C57D8C" stroke-width="1.1"/>
               <path d="M110 217 C101 215, 97 208, 102 204 C106 206, 109 211, 110 217 Z" fill="#F2BCC7" stroke="#C57D8C" stroke-width="1"/>
@@ -9075,14 +9138,14 @@
             style: "Tự nhiên",
             price: 0,
             back: `
-              <path d="M58 88 C54 122, 63 144, 83 147 C96 149, 124 149, 137 147 C157 144, 166 122, 162 88 C160 44, 139 26, 110 26 C81 26, 60 44, 58 88 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M55 90 C50 124, 60 147, 82 150 C96 152, 124 152, 138 150 C160 147, 170 124, 165 90 C162 43, 141 24, 110 24 C79 24, 58 43, 55 90 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             `,
             front: `
-              <path d="M62 86 C62 46, 83 28, 110 28 C137 28, 158 46, 158 86 C153 74, 147 67, 139 65 C139 77, 132 84, 125 85 C124 75, 119 69, 113 67 C111 78, 104 84, 96 85 C94 75, 89 69, 82 66 C75 69, 68 76, 62 86 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M63 80 C58 104, 62 128, 74 140 C80 128, 78 109, 75 91 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M157 80 C162 104, 158 128, 146 140 C140 128, 142 109, 145 91 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.72" fill="none"/>
-              <path d="M107 28 C105 22, 111 19, 114 25" stroke="#4A3525" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M59 88 C59 44, 82 26, 110 26 C138 26, 161 44, 161 88 C156 75, 149 67, 141 64 C140 77, 133 85, 126 86 C124 76, 119 69, 113 67 C111 79, 103 85, 95 86 C93 76, 88 69, 81 66 C73 69, 66 76, 59 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 80 C54 106, 59 131, 73 143 C79 131, 76 111, 73 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M160 80 C166 106, 161 131, 147 143 C141 131, 144 111, 147 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M82 45 C96 38, 124 38, 138 45" stroke="__H_HI__" stroke-width="3.2" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M107 26 C104 19, 112 16, 115 23" stroke="#4A3525" stroke-width="2" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -9091,13 +9154,13 @@
             style: "Nữ tính",
             price: 90000,
             back: `
-              <path d="M59 86 C52 132, 55 178, 68 206 C86 215, 134 215, 152 206 C165 178, 168 132, 161 86 C158 44, 139 26, 110 26 C81 26, 62 44, 59 86 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M56 88 C49 134, 52 180, 66 208 C85 217, 135 217, 154 208 C168 180, 171 134, 164 88 C161 43, 141 24, 110 24 C79 24, 59 43, 56 88 Z" fill="__H_DARK__" stroke="#4A3525" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             `,
             front: `
-              <path d="M62 86 C62 46, 83 28, 110 28 C137 28, 158 46, 158 86 C151 73, 142 66, 131 64 C129 76, 121 83, 113 84 C108 74, 102 68, 95 66 C92 76, 84 83, 75 84 C70 78, 66 80, 62 86 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M63 80 C59 112, 63 144, 73 160 C79 144, 78 116, 76 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M157 80 C161 112, 157 144, 147 160 C141 144, 142 116, 144 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.72" fill="none"/>
+              <path d="M59 88 C59 44, 82 26, 110 26 C138 26, 161 44, 161 88 C154 74, 144 66, 133 64 C130 77, 122 84, 114 85 C109 75, 103 68, 95 66 C91 77, 83 84, 74 85 C68 78, 64 81, 59 88 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M60 80 C55 113, 60 146, 72 162 C78 146, 76 117, 74 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M160 80 C165 113, 160 146, 148 162 C142 146, 144 117, 146 92 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M82 45 C96 38, 124 38, 138 45" stroke="__H_HI__" stroke-width="3.2" stroke-linecap="round" opacity="0.72" fill="none"/>
             `
           },
           {
@@ -9200,10 +9263,10 @@
               <path d="M62 82 C57 132, 58 186, 68 226 C86 234, 134 234, 152 226 C162 186, 163 132, 158 82 C156 44, 137 29, 110 29 C83 29, 64 44, 62 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
             `,
             front: `
-              <path d="M68 80 C68 48, 86 33, 110 33 C134 33, 152 48, 152 80 L143 79 V74 H77 V79 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
-              <path d="M68 76 H82 V126 H69 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M138 76 H152 V126 H139 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
-              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+              <path d="M62 82 C62 46, 83 28, 110 28 C137 28, 158 46, 158 82 C152 78, 146 76, 141 76 C125 78, 95 78, 79 76 C74 76, 68 78, 62 82 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M63 76 C60 96, 61 114, 65 129 C70 131, 76 130, 80 127 C80 112, 80 94, 79 76 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M157 76 C160 96, 159 114, 155 129 C150 131, 144 130, 140 127 C140 112, 140 94, 141 76 Z" fill="__H_MAIN__" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M84 46 C96 40, 124 40, 136 46" stroke="__H_HI__" stroke-width="3" stroke-linecap="round" opacity="0.7" fill="none"/>
             `
           },
           {
@@ -9739,22 +9802,24 @@
             style: "Baby Cute",
             price: 0,
             svg: `
-              <path d="M82.5 89 Q89.5 86 96 89" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <path d="M124 89 Q130.5 86 137.5 89" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-              <ellipse cx="89.5" cy="103" rx="8.2" ry="9" fill="#4A3525"/>
-              <ellipse cx="89.5" cy="104.4" rx="6.4" ry="7" fill="#6D4B37"/>
-              <ellipse cx="89.5" cy="107.6" rx="4.2" ry="2.7" fill="#A37A5E" opacity="0.72"/>
-              <circle cx="89.5" cy="102.8" r="3.6" fill="#3B281C"/>
-              <circle cx="86.6" cy="99.2" r="3" fill="#FFFDF9"/>
-              <circle cx="93.2" cy="107" r="1.4" fill="#FFFDF9"/>
-              <path d="M80.5 99.6 C83 94.8, 94.5 93.8, 98.2 98.6" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" fill="none"/>
-              <ellipse cx="130.5" cy="103" rx="8.2" ry="9" fill="#4A3525"/>
-              <ellipse cx="130.5" cy="104.4" rx="6.4" ry="7" fill="#6D4B37"/>
-              <ellipse cx="130.5" cy="107.6" rx="4.2" ry="2.7" fill="#A37A5E" opacity="0.72"/>
-              <circle cx="130.5" cy="102.8" r="3.6" fill="#3B281C"/>
-              <circle cx="127.6" cy="99.2" r="3" fill="#FFFDF9"/>
-              <circle cx="134.2" cy="107" r="1.4" fill="#FFFDF9"/>
-              <path d="M121.8 98.6 C125.5 93.8, 137 94.8, 139.5 99.6" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+              <path d="M81.5 90.5 Q88.5 87.5 95.5 90.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M124.5 90.5 Q131.5 87.5 138.5 90.5" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <!-- Mắt trái Baby Cute to tròn long lanh 2 đốm sáng trắng -->
+              <ellipse cx="88.5" cy="105" rx="8.6" ry="9.6" fill="#4A3525"/>
+              <ellipse cx="88.5" cy="106.5" rx="6.8" ry="7.4" fill="#6F4A34"/>
+              <ellipse cx="88.5" cy="109.8" rx="4.8" ry="3.1" fill="#BA8E6A" opacity="0.82"/>
+              <circle cx="88.5" cy="104.6" r="3.8" fill="#382419"/>
+              <ellipse cx="85.2" cy="100.8" rx="3.2" ry="3.4" fill="#FFFDF9"/>
+              <circle cx="92.4" cy="109.2" r="1.55" fill="#FFFDF9"/>
+              <path d="M78.5 101.2 C81.5 95.5, 93.5 94.8, 97.5 99.8" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+              <!-- Mắt phải Baby Cute to tròn long lanh 2 đốm sáng trắng -->
+              <ellipse cx="131.5" cy="105" rx="8.6" ry="9.6" fill="#4A3525"/>
+              <ellipse cx="131.5" cy="106.5" rx="6.8" ry="7.4" fill="#6F4A34"/>
+              <ellipse cx="131.5" cy="109.8" rx="4.8" ry="3.1" fill="#BA8E6A" opacity="0.82"/>
+              <circle cx="131.5" cy="104.6" r="3.8" fill="#382419"/>
+              <ellipse cx="128.2" cy="100.8" rx="3.2" ry="3.4" fill="#FFFDF9"/>
+              <circle cx="135.4" cy="109.2" r="1.55" fill="#FFFDF9"/>
+              <path d="M122.5 99.8 C126.5 94.8, 138.5 95.5, 141.5 101.2" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" fill="none"/>
             `
           },
           {
@@ -9991,7 +10056,7 @@
             name: "Cười Mỉm Dịu",
             style: "Baby Cute",
             price: 0,
-            svg: `<path d="M105.5 117.5 Q110 122.2 114.5 117.5" stroke="#4A3525" stroke-width="2.05" stroke-linecap="round" fill="none"/>`
+            svg: `<path d="M105.8 119.5 Q110 123.6 114.2 119.5" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" fill="none"/>`
           },
           {
             id: "mouth-happy",
@@ -10219,10 +10284,10 @@
             style: "Má hồng bánh bao",
             price: 0,
             svg: `
-              <ellipse cx="78.5" cy="114.5" rx="7.6" ry="5.1" fill="#F7B2C0" opacity="0.76"/>
-              <ellipse cx="141.5" cy="114.5" rx="7.6" ry="5.1" fill="#F7B2C0" opacity="0.76"/>
-              <circle cx="76.5" cy="113.2" r="1.35" fill="#FFE8EE" opacity="0.72"/>
-              <circle cx="139.5" cy="113.2" r="1.35" fill="#FFE8EE" opacity="0.72"/>
+              <ellipse cx="77" cy="117.5" rx="8.4" ry="5.8" fill="#F8AFC0" opacity="0.8"/>
+              <ellipse cx="143" cy="117.5" rx="8.4" ry="5.8" fill="#F8AFC0" opacity="0.8"/>
+              <circle cx="74.8" cy="116" r="1.5" fill="#FFECEF" opacity="0.78"/>
+              <circle cx="140.8" cy="116" r="1.5" fill="#FFECEF" opacity="0.78"/>
             `
           },
           {
@@ -14971,6 +15036,7 @@
               <path class="stk-steam s1" d="M33 156 C31 152, 35 149, 33 145" stroke="#B7A38E" stroke-width="1.6" stroke-linecap="round"/>
               <path class="stk-steam s2" d="M38 155 C36 151, 40 148, 38 144" stroke="#B7A38E" stroke-width="1.6" stroke-linecap="round"/>
               <path d="M62 176 C79 172, 98 173, 110 178 C122 173, 141 172, 158 176 L162 190 C144 186, 123 187, 110 191 C97 187, 76 186, 58 190 Z" fill="#FFFDF9" stroke="#4A3525" stroke-width="2" stroke-linejoin="round"/>
+              <path class="bm-page-flip" d="M68 175 C82 171, 98 173, 110 178 L110 190 C97 186, 80 185, 64 188 Z" fill="#FCF7EC" stroke="#D5C6B2" stroke-width="1.2" stroke-linejoin="round"/>
               <line x1="110" y1="178" x2="110" y2="191" stroke="#C7B69F" stroke-width="1.5"/>
               <path d="M70 180 H99 M68 185 H96 M119 180 H149 M121 185 H146" stroke="#C9B9A3" stroke-width="1.4" stroke-linecap="round"/>
               <ellipse cx="74" cy="180" rx="8.5" ry="6.2" fill="${skinFill}" stroke="#4A3525" stroke-width="2"/>
@@ -15083,59 +15149,69 @@
         const animCls = animate ? "avatar-anim-body" : "";
 
         // Hạ nhẹ các kiểu mắt/mũi/miệng/má hồng khác xuống nửa dưới khuôn mặt bánh bao
-        const eyesShift   = eyesItem && eyesItem.id !== "eyes-round" ? ' transform="translate(0, 4.5)"' : "";
-        const makeupShift = makeupItem && makeupItem.id !== "mk-natural" ? ' transform="translate(0, 5.5)"' : "";
-        const noseShift   = ' transform="translate(0, 4.5)"';
-        const mouthShift  = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 2.5)"' : "";
+        const eyesShift   = eyesItem && eyesItem.id !== "eyes-round" ? ' transform="translate(0, 6.5)"' : "";
+        const makeupShift = makeupItem && makeupItem.id !== "mk-natural" ? ' transform="translate(0, 7.5)"' : "";
+        const noseShift   = ' transform="translate(0, 6.5)"';
+        const mouthShift  = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 3.5)"' : "";
+
+        // Khi đang Nghỉ ngắn (nhảy múa) & đang dùng mắt mặc định -> thêm ánh mắt cười vui vẻ
+        const activeEyesSvg = (isDeskWidget && pomoState === "shortBreak" && eyesItem && eyesItem.id === "eyes-round")
+          ? `
+              <path d="M81.5 91 Q88.5 88 95.5 91" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M124.5 91 Q131.5 88 138.5 91" stroke="#4A3525" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <path d="M80 105.5 Q88.5 96.5 97 105.5" stroke="#4A3525" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+              <path d="M123 105.5 Q131.5 96.5 140 105.5" stroke="#4A3525" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            `
+          : (eyesItem ? this.softenInk(eyesItem.svg) : "");
 
         return `<svg viewBox="${vb}" fill="none" aria-label="Nhân vật Bé Mây Baby Cute Chibi">
-          ${showShadow && pomoState !== "focus" ? `<ellipse cx="110" cy="242" rx="38" ry="7" fill="rgba(74, 53, 37, 0.14)"/>` : ""}
+          ${showShadow && pomoState !== "focus" ? `<ellipse cx="110" cy="236" rx="36" ry="6.8" fill="rgba(74, 53, 37, 0.13)"/>` : ""}
           ${this.renderPomoBackLayer(pomoState)}
           <g class="${animCls}">
             <!-- Lớp phía sau: phụ kiện sau, nón sau, tóc sau, trang phục sau -->
-            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+            <g transform="translate(110, 141) scale(0.86, 0.78) translate(-110, -141)">
               ${accItem && accItem.back ? this.softenInk(accItem.back) : ""}
             </g>
-            <g class="bm-head-group" transform="translate(110, 92) scale(1.06) translate(-110, -92)">
+            <g class="bm-head-group" transform="translate(110, 92) scale(1.08) translate(-110, -92)">
               ${hatItem && hatItem.back ? this.softenInk(hatItem.back) : ""}
               ${hairItem ? paintHair(hairItem.back) : ""}
             </g>
-            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+            <g transform="translate(110, 141) scale(0.86, 0.78) translate(-110, -141)">
               ${outfitItem && outfitItem.back ? this.softenInk(outfitItem.back) : ""}
             </g>
 
-            <!-- Thân Chibi nhỏ gọn (đầu to thân nhỏ, tương thích toàn bộ tủ đồ) -->
-            <g class="bm-body-group" transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
-              <rect x="88" y="208" width="13.5" height="43" rx="6.5" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
-              <rect x="118.5" y="208" width="13.5" height="43" rx="6.5" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+            <!-- Thân Chibi nhỏ nhắn mềm mại (tỷ lệ đầu to thân nhỏ, tương thích 100% tủ đồ) -->
+            <g class="bm-body-group" transform="translate(110, 141) scale(0.86, 0.78) translate(-110, -141)">
+              <rect x="88" y="208" width="13.5" height="43" rx="6.8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.2"/>
+              <rect x="118.5" y="208" width="13.5" height="43" rx="6.8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.2"/>
               <g class="bm-arm-left">
-                <path d="M84 152 C77 163, 72 178, 73 189 C73.5 194.5, 79 197.5, 83.5 195 C86.5 193, 88 188, 89 182 L94 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M84 152 C76 163, 71 178, 72.5 189 C73.5 194.5, 79 197.5, 84 194.5 C87 192.5, 88 188, 89 182 L94 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
               <g class="bm-arm-right">
-                <path d="M136 152 C143 163, 148 178, 147 189 C146.5 194.5, 141 197.5, 136.5 195 C133.5 193, 132 188, 131 182 L126 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M136 152 C144 163, 149 178, 147.5 189 C146.5 194.5, 141 197.5, 136 194.5 C133 192.5, 132 188, 131 182 L126 158 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
-              <rect x="103" y="131" width="14" height="19" rx="6" fill="${skin.shade}" stroke="#4A3525" stroke-width="2.1"/>
+              <rect x="103" y="131" width="14" height="19" rx="6.5" fill="${skin.shade}" stroke="#4A3525" stroke-width="2.2"/>
               <path d="M87 148 C96 143, 124 143, 133 148 C135 164, 136 180, 135 196 H85 C84 180, 85 164, 87 148 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="1.9" stroke-linejoin="round"/>
               ${shoesItem ? this.softenInk(shoesItem.svg) : ""}
               ${outfitItem ? this.softenInk(outfitItem.svg) : ""}
             </g>
 
-            <!-- Đầu bánh bao Baby Cute (to tròn, mắt hạ thấp, má hồng tròn mềm) -->
-            <g class="bm-head-group" transform="translate(110, 92) scale(1.06) translate(-110, -92)">
-              <ellipse cx="67.5" cy="102" rx="6.6" ry="8.2" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
-              <ellipse cx="152.5" cy="102" rx="6.6" ry="8.2" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
-              <path d="M68 88 C67 51, 84 38, 110 38 C136 38, 153 51, 152 88 C154 114, 145 137, 110 138 C75 137, 66 114, 68 88 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Đầu bánh bao Baby Cute bầu bĩnh (má phính tròn, mắt to long lanh nửa dưới mặt) -->
+            <g class="bm-head-group" transform="translate(110, 92) scale(1.08) translate(-110, -92)">
+              <ellipse cx="64.5" cy="103" rx="6.5" ry="8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <ellipse cx="155.5" cy="103" rx="6.5" ry="8" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.1"/>
+              <path d="M65 89 C65 49, 83 36, 110 36 C137 36, 155 49, 155 89 C158.5 116, 146 139, 110 140 C74 139, 61.5 116, 65 89 Z" fill="${skin.fill}" stroke="#4A3525" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
               <g${makeupShift}>${makeupItem ? this.softenInk(makeupItem.svg) : ""}</g>
-              <g class="bm-eye-blink"${eyesShift}>${eyesItem ? this.softenInk(eyesItem.svg) : ""}</g>
+              <g class="bm-eye-blink"${eyesShift}>${activeEyesSvg}</g>
               <g${noseShift}>${noseItem ? this.softenInk(noseItem.svg) : ""}</g>
               <g${mouthShift}>${mouthItem ? this.softenInk(mouthItem.svg) : ""}</g>
               ${hairItem ? paintHair(hairItem.front) : ""}
               <g class="avatar-anim-expr">${exprItem ? this.softenInk(exprItem.svg) : ""}</g>
-              <g transform="translate(0, -2)">${hatItem ? this.softenInk(hatItem.svg) : ""}</g>
+              <g transform="translate(0, -3)">${hatItem ? this.softenInk(hatItem.svg) : ""}</g>
             </g>
 
             <!-- Phụ kiện phía trước -->
-            <g transform="translate(110, 140) scale(0.90, 0.82) translate(-110, -140)">
+            <g transform="translate(110, 141) scale(0.86, 0.78) translate(-110, -141)">
               ${accItem && accItem.front ? this.softenInk(accItem.front) : ""}
             </g>
           </g>
@@ -15220,7 +15296,7 @@
         const topBadge = document.getElementById("avatarTopBadge");
         if (topBadge) {
           topBadge.innerHTML = this.buildFigureSVG(null, {
-            viewBox: "50 18 120 124",
+            viewBox: "46 14 128 134",
             animate: false,
             showShadow: false
           });

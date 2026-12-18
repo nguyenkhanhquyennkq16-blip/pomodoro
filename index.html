@@ -64,6 +64,23 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 110, 96, 0.34) transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(130, 110, 96, 0.28);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(130, 110, 96, 0.48);
     }
 
     body {
@@ -1358,6 +1375,10 @@
        ========================================================================= */
     .modal-card.srs-modal-card {
       max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      max-height: 88vh;
+      overflow: hidden;
     }
 
     .srs-header-bar {
@@ -1395,9 +1416,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 430px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      padding-right: 2px;
+      overscroll-behavior: contain;
+      padding-right: 4px;
     }
 
     .srs-card {
@@ -1827,8 +1850,21 @@
     }
 
     .modal-card.notes-modal-card {
-      max-width: 890px;
+      max-width: 900px;
       padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      height: min(640px, 88vh);
+      max-height: 88vh;
+      overflow: hidden;
+    }
+
+    @media (max-width: 740px) {
+      .modal-card.notes-modal-card {
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
     }
 
     .notes-header-bar {
@@ -1894,14 +1930,17 @@
       display: grid;
       grid-template-columns: 252px minmax(0, 1fr);
       gap: 14px;
-      min-height: 470px;
+      flex: 1;
+      min-height: 0;
       align-items: stretch;
+      overflow: hidden;
     }
 
     @media (max-width: 740px) {
       .notes-workspace {
         grid-template-columns: 1fr;
         min-height: auto;
+        overflow: visible;
       }
     }
 
@@ -1910,11 +1949,14 @@
       flex-direction: column;
       gap: 8px;
       min-width: 0;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .notes-search {
       padding: 7px 11px;
       font-size: 0.83rem;
+      flex-shrink: 0;
     }
 
     .notes-list {
@@ -1922,13 +1964,14 @@
       flex-direction: column;
       gap: 7px;
       flex: 1;
-      max-height: 365px;
+      min-height: 0;
       overflow-y: auto;
-      padding-right: 2px;
+      overscroll-behavior: contain;
+      padding-right: 3px;
     }
 
     .notes-sidebar.sticker-open .notes-list {
-      max-height: 175px;
+      max-height: 165px;
     }
 
     .note-list-card {
@@ -2180,17 +2223,23 @@
       border: 1.5px solid var(--ed-border, #E6DDD0);
       border-radius: 14px;
       padding: 13px 16px 12px;
-      min-height: 470px;
+      min-height: 0;
+      height: 100%;
       overflow: hidden;
     }
 
-    /* Vùng giấy viết bọc cả textarea + lớp sticker để sticker dính chặt theo chữ, không bị lệch */
+    /* Vùng giấy viết bọc cả ô viết + lớp sticker để sticker dính chặt theo chữ, không bị lệch */
     .note-paper-stage {
       position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
-      min-height: 235px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .note-paper-stage[hidden] {
+      display: none;
     }
 
     /* Lớp dán sticker tự do bên trong vùng trang viết (cuộn đồng bộ cùng văn bản) */
@@ -2653,10 +2702,10 @@
     .note-body-field {
       width: 100%;
       flex: 1;
-      min-height: 235px;
-      max-height: 390px;
+      min-height: 0;
       overflow-y: auto;
-      resize: vertical;
+      overscroll-behavior: contain;
+      resize: none;
       border: none;
       background-color: transparent;
       background-attachment: local;
@@ -2792,6 +2841,196 @@
       line-height: 16px;
       height: 17px;
     }
+
+    /* =========================================================================
+       KHUNG TO-DO LIST RIÊNG (CÓ HIGHLIGHT PASTEL + PHÔNG CHỮ MỀM MẠI)
+       ========================================================================= */
+    .todo-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .todo-stage[hidden] {
+      display: none;
+    }
+
+    .todo-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .todo-progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(82, 59, 49, 0.085);
+      overflow: hidden;
+    }
+
+    .todo-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--focus-accent);
+      transition: width 0.25s ease;
+    }
+
+    .todo-progress-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .todo-clear-done-btn {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(82, 59, 49, 0.14);
+      background: rgba(255, 253, 249, 0.85);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .todo-clear-done-btn:hover {
+      background: #FFFDF9;
+      color: var(--ink-main);
+      border-color: rgba(82, 59, 49, 0.28);
+    }
+
+    .todo-clear-done-btn[hidden] {
+      display: none;
+    }
+
+    .todo-add-form {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .todo-add-form input {
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      font-family: var(--note-font, inherit);
+    }
+
+    .todo-items-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 4px 8px 1px;
+      border-radius: 8px;
+      background-attachment: local;
+    }
+
+    .todo-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(255, 253, 249, 0.76);
+      border: 1px solid rgba(82, 59, 49, 0.09);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .todo-row:hover {
+      background: rgba(255, 253, 249, 0.94);
+      border-color: rgba(82, 59, 49, 0.16);
+    }
+
+    .todo-row.done {
+      background: rgba(243, 247, 241, 0.68);
+      border-color: rgba(132, 169, 126, 0.22);
+    }
+
+    .todo-check-btn {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      border-radius: 6px;
+      border: 1.6px solid #C5B8A5;
+      background: #FFFDF9;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .todo-check-btn:hover {
+      border-color: var(--focus-accent);
+    }
+
+    .todo-row.done .todo-check-btn {
+      background: var(--focus-accent);
+      border-color: var(--focus-accent);
+      color: #FFFDF9;
+    }
+
+    .todo-item-text {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--note-font, inherit);
+      font-size: var(--note-font-size, 0.91rem);
+      line-height: 1.55;
+      color: var(--ink-main);
+      outline: none;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 0 2px;
+    }
+
+    .todo-row.done .todo-item-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .todo-row-del {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      padding: 1px 5px;
+      border-radius: 6px;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    .todo-row:hover .todo-row-del {
+      opacity: 1;
+    }
+
+    .todo-row-del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .todo-empty-hint {
+      text-align: center;
+      padding: 26px 12px;
+      border: 1.5px dashed rgba(82, 59, 49, 0.16);
+      border-radius: 10px;
+      color: var(--ink-muted);
+      font-size: 0.83rem;
+      background: rgba(255, 253, 249, 0.45);
+    }
+
 
     .note-body-field.paper-lined {
       background-image: repeating-linear-gradient(
@@ -2953,6 +3192,11 @@
     .modal-card.sticker-modal-card {
       max-width: 720px;
       padding: 15px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      height: min(640px, 88vh);
+      max-height: 88vh;
+      overflow: hidden;
     }
 
     .sticker-header-bar {
@@ -3261,9 +3505,12 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
-      max-height: 455px;
+      flex: 1;
+      min-height: 0;
+      align-content: start;
       overflow-y: auto;
-      padding-right: 2px;
+      overscroll-behavior: contain;
+      padding-right: 4px;
     }
 
     @media (max-width: 620px) {
@@ -3643,6 +3890,453 @@
       }
     }
 
+    /* =========================================================================
+       MODULE NHÂN VẬT NỮ THAY ĐỒ CUTE (GỌN GÀNG, PASTEL DỊU, KHÔNG RỐI)
+       ========================================================================= */
+    .avatar-top-badge {
+      padding: 2px;
+      overflow: hidden;
+    }
+    .avatar-top-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-card.avatar-modal-card {
+      max-width: 880px;
+      padding: 15px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      height: min(650px, 88vh);
+      max-height: 88vh;
+      overflow: hidden;
+    }
+
+    @media (max-width: 740px) {
+      .modal-card.avatar-modal-card {
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+    }
+
+    .avatar-workspace {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      gap: 15px;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    @media (max-width: 740px) {
+      .avatar-workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+    }
+
+    .avatar-stage-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 0;
+    }
+
+    .avatar-stage-card {
+      position: relative;
+      flex: 1;
+      min-height: 280px;
+      border-radius: 15px;
+      background-color: #FCF8F1;
+      background-image: radial-gradient(rgba(198, 184, 166, 0.36) 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      border: 1.5px solid #E6DDD0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 10px 6px;
+      overflow: hidden;
+    }
+
+    .avatar-tryon-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(251, 244, 222, 0.96);
+      border: 1px solid #E2CE94;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #6E5824;
+      z-index: 4;
+    }
+
+    .avatar-tryon-badge[hidden] {
+      display: none;
+    }
+
+    .avatar-tryon-reset {
+      border: none;
+      background: rgba(82, 59, 49, 0.08);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .avatar-tryon-reset:hover {
+      background: rgba(82, 59, 49, 0.16);
+    }
+
+    .avatar-figure-wrap {
+      width: 214px;
+      height: 272px;
+      max-height: 100%;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 5px 10px rgba(82, 59, 49, 0.08));
+    }
+
+    .avatar-figure-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .avatar-anim-body {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: avatarBreathe 4.6s ease-in-out infinite;
+    }
+
+    .avatar-anim-expr {
+      transform-box: fill-box;
+      transform-origin: center center;
+      animation: stkFloat 3.6s ease-in-out infinite;
+    }
+
+    body.stickers-static .avatar-anim-body,
+    body.stickers-static .avatar-anim-expr {
+      animation: none !important;
+    }
+
+    @keyframes avatarBreathe {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      50%      { transform: translateY(-2.2px) scale(1.008, 0.994); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-anim-body, .avatar-anim-expr {
+        animation: none !important;
+      }
+    }
+
+    .avatar-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .avatar-name-input {
+      flex: 1;
+      padding: 5px 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      border-radius: 9px;
+    }
+
+    .avatar-tone-box {
+      background: #FAF6F0;
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .avatar-tone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .avatar-tone-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .avatar-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.6px solid rgba(82, 59, 49, 0.25);
+      background: var(--sw-bg);
+      padding: 0;
+    }
+
+    .avatar-swatch:hover {
+      transform: scale(1.12);
+    }
+
+    .avatar-swatch.active {
+      box-shadow: 0 0 0 1.8px #FFFDF9, 0 0 0 3.2px var(--outline-warm);
+    }
+
+    .avatar-stage-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .avatar-stage-actions .sticker-mini-action {
+      flex: 1;
+      padding: 5px 7px;
+      text-align: center;
+      font-size: 0.74rem;
+    }
+
+    .avatar-closet-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .avatar-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #F4EFE6;
+      padding: 4px;
+      border-radius: 11px;
+      flex-shrink: 0;
+    }
+
+    .avatar-cat-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .avatar-cat-tab:hover {
+      color: var(--ink-main);
+    }
+
+    .avatar-cat-tab.active {
+      background: var(--card-bg);
+      color: var(--ink-main);
+      box-shadow: 0 1px 4px rgba(82, 59, 49, 0.08);
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      flex: 1;
+      min-height: 0;
+      align-content: start;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .avatar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .avatar-item-card {
+      background: #FCF9F3;
+      border: 1.25px solid #E7DFD2;
+      border-radius: 13px;
+      padding: 9px 8px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .avatar-item-card:hover {
+      border-color: #D2C4AD;
+    }
+
+    .avatar-item-card.owned {
+      background: #FFFDF9;
+      border-color: #DFD5C5;
+    }
+
+    .avatar-item-card.equipped {
+      background: #F4F9F2;
+      border-color: #B8D4B2;
+    }
+
+    .avatar-item-card.trying {
+      background: #FCF7E8;
+      border-color: #DFC884;
+    }
+
+    .avatar-thumb-btn {
+      width: 72px;
+      height: 72px;
+      border: none;
+      border-radius: 11px;
+      background: #FAF6F0;
+      padding: 3px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .avatar-thumb-btn:hover {
+      background: #F3EDE2;
+    }
+
+    .avatar-thumb-btn svg {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .avatar-item-name {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.22;
+    }
+
+    .avatar-item-style {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      line-height: 1.15;
+    }
+
+    /* Bé đồng hành nhỏ gọn ở góc dưới phải màn hình chính (có thể ẩn bất cứ lúc nào) */
+    .avatar-desk-widget {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      width: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 32;
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .avatar-desk-widget[hidden] {
+      display: none;
+    }
+
+    .avatar-desk-btn {
+      width: 106px;
+      height: 136px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 4px 10px rgba(82, 59, 49, 0.14));
+      transition: transform 0.16s ease;
+    }
+
+    .avatar-desk-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .avatar-desk-btn svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .avatar-desk-name {
+      margin-top: -4px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid #E5DBCB;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      max-width: 106px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(82, 59, 49, 0.06);
+    }
+
+    .avatar-desk-hide {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid #DFD4C2;
+      background: rgba(255, 253, 249, 0.95);
+      color: var(--ink-muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .avatar-desk-widget:hover .avatar-desk-hide {
+      opacity: 1;
+    }
+
+    .avatar-desk-hide:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #E2B0B0;
+    }
+
+    @media (max-width: 620px) {
+      .avatar-desk-widget {
+        right: 8px;
+        bottom: 8px;
+        width: 86px;
+      }
+      .avatar-desk-btn {
+        width: 82px;
+        height: 106px;
+      }
+    }
+
     /* Thông báo Toast góc dưới */
     .toast {
       position: fixed;
@@ -3733,6 +4427,13 @@
           <div class="brand-title-row">
             <h1>Cửa Hàng</h1>
             <span class="sticker-count-pill" id="stickerCountPill">5/47</span>
+          </div>
+        </button>
+
+        <button type="button" class="brand brand-btn" id="btnOpenAvatar" title="Mở Tủ Đồ Nhân Vật Nữ">
+          <div class="brand-badge avatar-top-badge" id="avatarTopBadge" aria-hidden="true"></div>
+          <div class="brand-title-row">
+            <h1>Nhân Vật</h1>
           </div>
         </button>
       </div>
@@ -4085,7 +4786,7 @@
             </g>
           </svg>
         </div>
-        <div class="piggy-rate-note" id="piggyRateNote">21.000đ / giờ (350đ / phút) · Sinh hoạt phí 160.000đ / ngày</div>
+        <div class="piggy-rate-note" id="piggyRateNote">27.000đ / giờ (450đ / phút) · Sinh hoạt phí 160.000đ / ngày</div>
       </div>
 
       <div class="piggy-metrics">
@@ -4123,6 +4824,10 @@
           <button type="button" class="notes-mode-tab active" data-notes-mode="notes">
             <span>Ghi Chú</span>
             <span class="notes-tab-count" id="tabNotesCount">0</span>
+          </button>
+          <button type="button" class="notes-mode-tab" data-notes-mode="todo">
+            <span>To-Do</span>
+            <span class="notes-tab-count" id="tabTodoCount">0</span>
           </button>
           <button type="button" class="notes-mode-tab" data-notes-mode="diary">
             <span>Nhật Ký</span>
@@ -4187,7 +4892,7 @@
             <button type="button" class="btn btn-primary btn-sm" id="btnEmptyCreateNote">+ Tạo ghi chú mới</button>
           </div>
 
-          <div id="noteEditorContent" style="display:none; flex:1; flex-direction:column;">
+          <div id="noteEditorContent" style="display:none; flex:1; min-height:0; flex-direction:column;">
             <div class="note-editor-head-wrap" id="noteEditorHeadWrap">
               <!-- Thanh 1 dòng siêu gọn luôn hiển thị -->
               <div class="note-head-slim">
@@ -4300,20 +5005,26 @@
                 spellcheck="false"
                 data-placeholder="Viết ghi chú, từ vựng, kế hoạch hoặc điều cần nhớ..."
               ></div>
-              <!-- Thanh Highlight pastel mini nổi gọn khi bôi đen chữ -->
-              <div class="note-hl-float" id="noteHlFloatBar" hidden aria-label="Tô highlight nhanh">
-                <button type="button" class="hl-swatch-btn" data-hl-color="butter" style="--hl-bg:#F8E9A6;" title="Vàng kem bơ"></button>
-                <button type="button" class="hl-swatch-btn" data-hl-color="rose" style="--hl-bg:#F6D3DB;" title="Hồng phấn dịu"></button>
-                <button type="button" class="hl-swatch-btn" data-hl-color="sage" style="--hl-bg:#D4E8CE;" title="Xanh lá dịu"></button>
-                <button type="button" class="hl-swatch-btn" data-hl-color="sky" style="--hl-bg:#D2E5F6;" title="Xanh mây nhạt"></button>
-                <button type="button" class="hl-swatch-btn" data-hl-color="lavender" style="--hl-bg:#E2D9F3;" title="Tím oải hương"></button>
-                <button type="button" class="hl-swatch-btn" data-hl-color="peach" style="--hl-bg:#F9DDC7;" title="Cam đào sữa"></button>
-                <button type="button" class="hl-clear-btn" data-hl-color="clear" title="Bỏ highlight">✕</button>
-              </div>
               <!-- Lớp dán sticker bám chặt vào trang viết & cuộn đồng bộ theo chữ -->
               <div class="note-sticker-layer" id="noteStickerLayer" aria-label="Sticker trên trang">
                 <div class="note-sticker-canvas" id="noteStickerCanvas"></div>
               </div>
+            </div>
+
+            <!-- Vùng To-Do List riêng (hiện khi ở tab To-Do; hỗ trợ Highlight pastel & Phông chữ mềm mại) -->
+            <div class="todo-stage" id="todoStage" hidden>
+              <div class="todo-progress-row">
+                <div class="todo-progress-track">
+                  <div class="todo-progress-fill" id="todoProgressFill"></div>
+                </div>
+                <span class="todo-progress-label" id="todoProgressLabel">0/0</span>
+                <button type="button" class="todo-clear-done-btn" id="btnTodoClearDone" hidden title="Xóa các việc đã đánh dấu xong">Dọn việc xong</button>
+              </div>
+              <form id="todoAddForm" class="todo-add-form">
+                <input type="text" id="todoAddInput" class="text-input" maxlength="160" placeholder="Thêm việc cần làm (Enter)..." />
+                <button type="submit" class="btn btn-primary btn-sm">+ Thêm</button>
+              </form>
+              <div class="todo-items-list" id="todoItemsList"></div>
             </div>
 
             <div class="note-checklist-box" id="noteChecklistBox" hidden>
@@ -4328,6 +5039,17 @@
               <span id="noteMetaStats">0 từ</span>
               <span id="noteSavedStamp">Tự động lưu</span>
             </div>
+          </div>
+
+          <!-- Thanh Highlight pastel mini nổi gọn khi bôi đen chữ (dùng cho Ghi Chú, To-Do & Nhật Ký) -->
+          <div class="note-hl-float" id="noteHlFloatBar" hidden aria-label="Tô highlight nhanh">
+            <button type="button" class="hl-swatch-btn" data-hl-color="butter" style="--hl-bg:#F8E9A6;" title="Vàng kem bơ"></button>
+            <button type="button" class="hl-swatch-btn" data-hl-color="rose" style="--hl-bg:#F6D3DB;" title="Hồng phấn dịu"></button>
+            <button type="button" class="hl-swatch-btn" data-hl-color="sage" style="--hl-bg:#D4E8CE;" title="Xanh lá dịu"></button>
+            <button type="button" class="hl-swatch-btn" data-hl-color="sky" style="--hl-bg:#D2E5F6;" title="Xanh mây nhạt"></button>
+            <button type="button" class="hl-swatch-btn" data-hl-color="lavender" style="--hl-bg:#E2D9F3;" title="Tím oải hương"></button>
+            <button type="button" class="hl-swatch-btn" data-hl-color="peach" style="--hl-bg:#F9DDC7;" title="Cam đào sữa"></button>
+            <button type="button" class="hl-clear-btn" data-hl-color="clear" title="Bỏ highlight">✕</button>
           </div>
         </div>
       </div>
@@ -4376,6 +5098,74 @@
 
       <div class="sticker-grid" id="stickerGrid"></div>
     </div>
+  </div>
+
+  <!-- MODAL TỦ ĐỒ NHÂN VẬT NỮ THAY ĐỒ CUTE -->
+  <div class="modal-backdrop" id="avatarModal" aria-hidden="true">
+    <div class="modal-card avatar-modal-card" role="dialog" aria-modal="true" aria-labelledby="avatarModalTitle">
+      <div class="sticker-header-bar">
+        <span id="avatarModalTitle" style="font-size:1rem; font-weight:700;">Tủ Đồ Nhân Vật</span>
+        <div class="sticker-wallet-pills">
+          <span class="wallet-chip money" id="avatarMoneyPill" title="Quỹ tiết kiệm học tập khả dụng">🪙 0đ</span>
+          <button type="button" class="btn btn-sm" id="btnCloseAvatarModal" aria-label="Đóng" style="padding:3px 9px;">✕</button>
+        </div>
+      </div>
+
+      <div class="avatar-workspace">
+        <div class="avatar-stage-col">
+          <div class="avatar-stage-card">
+            <div class="avatar-tryon-badge" id="avatarTryonBadge" hidden>
+              <span id="avatarTryonText">Đang mặc thử</span>
+              <button type="button" class="avatar-tryon-reset" id="btnAvatarResetTry">Hoàn tác</button>
+            </div>
+            <div class="avatar-figure-wrap" id="avatarStageFigure"></div>
+          </div>
+
+          <div class="avatar-name-row">
+            <input type="text" id="avatarNameInput" class="text-input avatar-name-input" maxlength="22" placeholder="Đặt tên nhân vật..." />
+          </div>
+
+          <div class="avatar-tone-box">
+            <div class="avatar-tone-row">
+              <span class="avatar-tone-label">Màu tóc</span>
+              <div class="avatar-swatches" id="avatarHairColorRow"></div>
+            </div>
+            <div class="avatar-tone-row">
+              <span class="avatar-tone-label">Tông da</span>
+              <div class="avatar-swatches" id="avatarSkinColorRow"></div>
+            </div>
+          </div>
+
+          <div class="avatar-stage-actions">
+            <button type="button" class="sticker-mini-action" id="btnAvatarToggleDesk" title="Hiện hoặc ẩn nhân vật ở góc dưới màn hình">📌 Hiện ở góc</button>
+            <button type="button" class="sticker-mini-action" id="btnAvatarRandom" title="Phối ngẫu nhiên từ các món bạn đã sở hữu">🎲 Phối nhanh</button>
+          </div>
+        </div>
+
+        <div class="avatar-closet-col">
+          <div class="avatar-cat-tabs" id="avatarCatTabs" role="tablist">
+            <button type="button" class="avatar-cat-tab active" data-avatar-cat="outfit">Trang phục</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="hair">Tóc</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="hat">Nón</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="eyes">Mắt</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="nose">Mũi</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="mouth">Miệng</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="expr">Biểu cảm</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="makeup">Trang điểm</button>
+            <button type="button" class="avatar-cat-tab" data-avatar-cat="shoes">Giày dép</button>
+          </div>
+
+          <div class="avatar-grid" id="avatarGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bé đồng hành nhỏ gọn ở góc màn hình chính (tắt/bật tùy ý) -->
+  <div class="avatar-desk-widget" id="avatarDeskWidget" hidden>
+    <button type="button" class="avatar-desk-hide" id="btnHideAvatarDesk" title="Ẩn bé khỏi góc màn hình">✕</button>
+    <button type="button" class="avatar-desk-btn" id="btnAvatarDeskOpen" title="Bấm để mở Tủ Đồ thay trang phục"></button>
+    <span class="avatar-desk-name" id="avatarDeskName">Bé Mây</span>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -4466,8 +5256,8 @@
       // 5 mốc Spaced Repetition tiếp theo (tính theo số ngày sau ngày học)
       SRS_INTERVALS_DAYS: [1, 3, 7, 14, 30],
 
-      // Cấu hình Heo Đất Tiết Kiệm (VNĐ) — mức khó hơn: 21.000đ / giờ
-      PIGGY_RATE_PER_MIN: 250,      // 21.000đ / giờ = 350đ / phút
+      // Cấu hình Heo Đất Tiết Kiệm (VNĐ) — mức cân bằng: 27.000đ / giờ
+      PIGGY_RATE_PER_MIN: 450,      // 27.000đ / giờ = 450đ / phút (~6 giờ/ngày hòa vốn 160k)
       PIGGY_DAILY_COST: 160000,     // 160.000đ sinh hoạt phí cố định mỗi ngày
 
       // 5 màu giấy pastel siêu dịu cho sổ Ghi Chú
@@ -7320,7 +8110,821 @@
             apricot:    { name: "Mơ Sữa Mờ",     bg: "#FDF6EF", border: "#EFE0CE", accent: "#CC9A72" }
           }
         }
-      ]
+      ],
+
+      // =========================================================================
+      // TỦ ĐỒ NHÂN VẬT NỮ CUTE (9 DANH MỤC, PHONG CÁCH PASTEL DỊU, ĐA DẠNG)
+      // =========================================================================
+      AVATAR_SKIN_TONES: {
+        milk:  { name: "Trắng sữa",   fill: "#FFF1E6", shade: "#F2D7C5" },
+        peach: { name: "Kem đào",     fill: "#FDE7D4", shade: "#ECC9AE" },
+        honey: { name: "Mật ong nhẹ", fill: "#F3D3B8", shade: "#DFB694" }
+      },
+
+      AVATAR_HAIR_COLORS: {
+        choco: { name: "Nâu sô-cô-la", main: "#6B4E40", dark: "#533A2E", hi: "#876758" },
+        ink:   { name: "Đen khói",     main: "#494346", dark: "#363134", hi: "#686064" },
+        honey: { name: "Nâu mật ong",  main: "#A97D56", dark: "#8C6340", hi: "#C49B74" },
+        milk:  { name: "Hồng trà sữa", main: "#C998A0", dark: "#AE7D86", hi: "#DFB5BC" },
+        mist:  { name: "Xanh khói",    main: "#7E93A8", dark: "#63778C", hi: "#9DB2C7" },
+        cream: { name: "Vàng kem bơ",  main: "#DFC38A", dark: "#C3A46B", hi: "#EFE0B4" }
+      },
+
+      AVATAR_CATALOG: {
+        // --- 1. TRANG PHỤC (10 BỘ ĐA PHONG CÁCH) ---
+        outfit: [
+          {
+            id: "out-knit-cream",
+            name: "Áo Len Kem & Váy Xếp Ly",
+            style: "Học sinh dịu",
+            price: 0,
+            svg: `
+              <path d="M84 150 L74 176 L86 180 L94 156 Z" fill="#F8F0E0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M136 150 L146 176 L134 180 L126 156 Z" fill="#F8F0E0" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M84 186 H136 L146 220 C134 224, 86 224, 74 220 Z" fill="#C7D7C2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M96 188 L92 221 M110 188 V222 M124 188 L128 221" stroke="#8FA889" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M84 148 C94 142, 126 142, 136 148 L138 188 H82 Z" fill="#FAF2E3" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M98 145 L110 156 L122 145" fill="#FFFDF9" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M104 156 L110 160 L116 156 L114 164 L110 161 L106 164 Z" fill="#DFABB3" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M88 182 H132" stroke="#DFD2BE" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "out-cozy-pajama",
+            name: "Đồ Ngủ Gấu Bông",
+            style: "Mặc nhà cozy",
+            price: 120000,
+            svg: `
+              <path d="M83 150 L72 178 L85 182 L94 158 Z" fill="#F6E6E9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M137 150 L148 178 L135 182 L126 158 Z" fill="#F6E6E9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M85 186 H108 V232 H84 Z" fill="#F2D7DC" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M112 186 H135 L136 232 H112 Z" fill="#F2D7DC" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M82 148 C94 143, 126 143, 138 148 L140 190 H80 Z" fill="#F8E7EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M97 145 C101 153, 108 153, 110 150 C112 153, 119 153, 123 145" fill="#FFFDF9" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
+              <circle cx="110" cy="161" r="2" fill="#CFA1AA"/>
+              <circle cx="110" cy="171" r="2" fill="#CFA1AA"/>
+              <circle cx="110" cy="181" r="2" fill="#CFA1AA"/>
+              <circle cx="122" cy="171" r="5" fill="#E8C4A0" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="119" cy="166" r="1.8" fill="#E8C4A0" stroke="#523B31" stroke-width="1.1"/>
+              <circle cx="125" cy="166" r="1.8" fill="#E8C4A0" stroke="#523B31" stroke-width="1.1"/>
+            `
+          },
+          {
+            id: "out-sailor-pastel",
+            name: "Đồng Phục Thủy Thủ",
+            style: "Học đường",
+            price: 170000,
+            svg: `
+              <path d="M84 150 L75 170 L87 174 L94 156 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M136 150 L145 170 L133 174 L126 156 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M84 186 H136 L146 221 C134 225, 86 225, 74 221 Z" fill="#8EA6BF" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M77 215 C90 218, 130 218, 143 215" stroke="#FFFDF9" stroke-width="1.6"/>
+              <path d="M84 148 C94 143, 126 143, 136 148 L137 187 H83 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M88 147 L110 166 L132 147 L125 144 L110 157 L95 144 Z" fill="#9BB3CC" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M103 163 L110 168 L117 163 L115 175 L110 171 L105 175 Z" fill="#DC9FA8" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+            `
+          },
+          {
+            id: "out-matcha-overall",
+            name: "Váy Yếm Trà Matcha",
+            style: "Tiệm bánh vintage",
+            price: 210000,
+            svg: `
+              <ellipse cx="83" cy="161" rx="9" ry="12" transform="rotate(14 83 161)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="137" cy="161" rx="9" ry="12" transform="rotate(-14 137 161)" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M85 148 C96 143, 124 143, 135 148 L136 184 H84 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M90 163 H130 L144 222 C130 227, 90 227, 76 222 Z" fill="#A6C19F" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <rect x="92" y="146" width="6.5" height="20" rx="2.5" fill="#92B18B" stroke="#523B31" stroke-width="1.7"/>
+              <rect x="121.5" y="146" width="6.5" height="20" rx="2.5" fill="#92B18B" stroke="#523B31" stroke-width="1.7"/>
+              <circle cx="95.2" cy="164" r="2.2" fill="#EBD3A3" stroke="#523B31" stroke-width="1.1"/>
+              <circle cx="124.8" cy="164" r="2.2" fill="#EBD3A3" stroke="#523B31" stroke-width="1.1"/>
+              <rect x="99" y="176" width="22" height="14" rx="4" fill="#B5CEAE" stroke="#523B31" stroke-width="1.5"/>
+            `
+          },
+          {
+            id: "out-beach-sundress",
+            name: "Váy Maxi Hoa Biển",
+            style: "Đi biển Mũi Né",
+            price: 250000,
+            svg: `
+              <line x1="94" y1="145" x2="94" y2="159" stroke="#85AAC7" stroke-width="3" stroke-linecap="round"/>
+              <line x1="126" y1="145" x2="126" y2="159" stroke="#85AAC7" stroke-width="3" stroke-linecap="round"/>
+              <path d="M88 158 C98 154, 122 154, 132 158 L149 230 C134 236, 86 236, 71 230 Z" fill="#C9DFEE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M88 158 C95 164, 103 160, 110 164 C117 160, 125 164, 132 158" fill="#E3F0F8" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M84 185 H136" stroke="#85AAC7" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="95" cy="202" r="3" fill="#FFFDF9"/><circle cx="95" cy="202" r="1.2" fill="#F4D78B"/>
+              <circle cx="124" cy="197" r="3" fill="#FFFDF9"/><circle cx="124" cy="197" r="1.2" fill="#F4D78B"/>
+              <circle cx="111" cy="216" r="3.2" fill="#FFFDF9"/><circle cx="111" cy="216" r="1.3" fill="#F4D78B"/>
+              <circle cx="88" cy="220" r="2.6" fill="#FFFDF9"/>
+              <circle cx="131" cy="218" r="2.6" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "out-hoodie-street",
+            name: "Hoodie Tím Năng Động",
+            style: "Năng động",
+            price: 290000,
+            svg: `
+              <path d="M81 150 L70 181 L83 185 L93 158 Z" fill="#D4CBE7" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M139 150 L150 181 L137 185 L127 158 Z" fill="#D4CBE7" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M84 190 H136 L142 220 C130 223, 90 223, 78 220 Z" fill="#8E9FB4" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M81 149 C92 142, 128 142, 139 149 L142 192 C130 195, 90 195, 78 192 Z" fill="#DED6EE" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M94 146 C100 155, 120 155, 126 146" fill="#CFC4E5" stroke="#523B31" stroke-width="1.8"/>
+              <path d="M104 154 V167 M116 154 V167" stroke="#FFFDF9" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M95 175 H125 L128 188 H92 Z" fill="#CFC4E5" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+            `
+          },
+          {
+            id: "out-picnic-butter",
+            name: "Set Dã Ngoại Vàng Bơ",
+            style: "Picnic ngọt ngào",
+            price: 330000,
+            svg: `
+              <path d="M83 150 L73 177 L85 181 L94 157 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M137 150 L147 177 L135 181 L126 157 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M85 182 H135 L147 224 C134 229, 86 229, 73 224 Z" fill="#F8E7B2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M83 196 H137 M79 210 H141 M98 183 L94 226 M110 183 V227 M122 183 L126 226" stroke="#DFC378" stroke-width="1.3" opacity="0.8"/>
+              <path d="M83 148 C94 143, 126 143, 137 148 L138 184 H116 L110 163 L104 184 H82 Z" fill="#FFFDF8" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M104 184 H116 L110 163 Z" fill="#F8E7B2"/>
+              <circle cx="110" cy="176" r="2.2" fill="#D5B15F"/>
+            `
+          },
+          {
+            id: "out-library-gilet",
+            name: "Gilet Thư Viện Vintage",
+            style: "Soft Academia",
+            price: 370000,
+            svg: `
+              <path d="M83 150 L72 180 L84 183 L94 157 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M137 150 L148 180 L136 183 L126 157 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M84 186 H136 L145 224 C132 228, 88 228, 75 224 Z" fill="#C9B29A" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M82 203 H138 M99 187 L95 226 M121 187 L125 226" stroke="#A68D73" stroke-width="1.3"/>
+              <path d="M85 148 C96 143, 124 143, 135 148 L136 187 H84 Z" fill="#DFCBB2" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M97 146 L110 164 L123 146 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M108 161 L112 161 L114 178 L110 183 L106 178 Z" fill="#8B6B58" stroke="#523B31" stroke-width="1.3" stroke-linejoin="round"/>
+            `
+          },
+          {
+            id: "out-princess-rose",
+            name: "Váy Tiểu Thư Ren Hồng",
+            style: "Công chúa pastel",
+            price: 420000,
+            svg: `
+              <circle cx="82" cy="160" r="10.5" fill="#F8D9E0" stroke="#523B31" stroke-width="2.1"/>
+              <circle cx="138" cy="160" r="10.5" fill="#F8D9E0" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M86 150 C96 144, 124 144, 134 150 L132 182 L152 226 C138 232, 82 232, 68 226 L88 182 Z" fill="#F6D0D8" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M72 223 Q81 229 90 223 Q100 229 110 224 Q120 229 130 223 Q139 229 148 223" stroke="#FFFDF9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M96 148 C102 155, 118 155, 124 148" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <rect x="87" y="179" width="46" height="6.5" rx="3" fill="#E39CA7" stroke="#523B31" stroke-width="1.6"/>
+              <path d="M101 182 L110 186 L119 182 L117 192 L110 188 L103 192 Z" fill="#E39CA7" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+            `
+          },
+          {
+            id: "out-yukata-sakura",
+            name: "Yukata Hoa Anh Đào",
+            style: "Nhật Bản dịu dàng",
+            price: 460000,
+            svg: `
+              <path d="M84 150 L68 185 L86 190 L94 162 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M136 150 L152 185 L134 190 L126 162 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.1" stroke-linejoin="round"/>
+              <path d="M84 148 C96 143, 124 143, 136 148 L139 233 C128 236, 92 236, 81 233 Z" fill="#F9E5EA" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M95 146 L116 172 M125 146 L108 164" stroke="#523B31" stroke-width="1.9" stroke-linecap="round"/>
+              <rect x="83" y="173" width="54" height="15" rx="3" fill="#F3D891" stroke="#523B31" stroke-width="2"/>
+              <line x1="84" y1="180.5" x2="136" y2="180.5" stroke="#DF9CA8" stroke-width="2.2"/>
+              <circle cx="96" cy="204" r="3.8" fill="#F0B5C0"/><circle cx="96" cy="204" r="1.4" fill="#FFFDF9"/>
+              <circle cx="122" cy="215" r="4.2" fill="#F0B5C0"/><circle cx="122" cy="215" r="1.5" fill="#FFFDF9"/>
+              <circle cx="101" cy="224" r="3" fill="#F0B5C0"/>
+            `
+          }
+        ],
+
+        // --- 2. KIỂU TÓC (7 KIỂU — TỰ ĐỔI THEO MÀU TÓC ĐÃ CHỌN) ---
+        hair: [
+          {
+            id: "hair-bob",
+            name: "Tóc Bob Ngắn Xinh",
+            style: "Tự nhiên",
+            price: 0,
+            back: `
+              <path d="M64 84 C61 118, 69 138, 84 142 H136 C151 138, 159 118, 156 84 C155 46, 136 30, 110 30 C84 30, 65 46, 64 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C148 70, 142 64, 136 62 C136 74, 128 80, 122 81 C122 72, 118 66, 112 65 C110 75, 103 80, 96 81 C95 72, 91 66, 85 63 C79 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M70 78 C66 98, 69 122, 78 134 C81 122, 81 106, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M150 78 C154 98, 151 122, 142 134 C139 122, 139 106, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M88 49 Q110 43 132 49" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            `
+          },
+          {
+            id: "hair-long-straight",
+            name: "Tóc Dài Suôn Mềm",
+            style: "Nữ tính",
+            price: 90000,
+            back: `
+              <path d="M65 82 C60 128, 62 174, 72 204 C88 212, 132 212, 148 204 C158 174, 160 128, 155 82 C153 45, 136 30, 110 30 C84 30, 67 45, 65 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C146 70, 138 64, 128 62 C126 73, 119 79, 112 80 C107 71, 103 65, 96 63 C93 73, 86 79, 78 80 C74 75, 71 78, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C66 106, 68 136, 76 154 C81 138, 80 112, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M151 78 C154 106, 152 136, 144 154 C139 138, 140 112, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M88 48 Q110 42 132 48" stroke="__H_HI__" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+            `
+          },
+          {
+            id: "hair-double-buns",
+            name: "Tóc Búi Hai Bên",
+            style: "Đáng yêu",
+            price: 130000,
+            back: `
+              <circle cx="67" cy="48" r="18" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <circle cx="153" cy="48" r="18" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <circle cx="67" cy="48" r="11" fill="none" stroke="__H_HI__" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.6"/>
+              <circle cx="153" cy="48" r="11" fill="none" stroke="__H_HI__" stroke-width="1.6" stroke-dasharray="6 4" opacity="0.6"/>
+              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 112, 142 132, 110 132 C78 132, 67 112, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 71, 138 65, 131 63 C129 74, 123 79, 117 80 C115 71, 111 66, 106 65 C104 74, 98 80, 91 80 C89 71, 84 65, 78 64 C74 69, 71 75, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M70 79 C67 98, 70 116, 77 125 C81 114, 80 100, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M150 79 C153 98, 150 116, 143 125 C139 114, 140 100, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="77" cy="59" r="3.4" fill="#F2C2CB" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="143" cy="59" r="3.4" fill="#F2C2CB" stroke="#523B31" stroke-width="1.3"/>
+            `
+          },
+          {
+            id: "hair-twin-braids",
+            name: "Tóc Tết Bím Đôi",
+            style: "Đồng quê dịu",
+            price: 160000,
+            back: `
+              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 116, 144 134, 110 134 C76 134, 67 116, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+              <ellipse cx="74" cy="144" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="72" cy="160" rx="8" ry="9.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="71" cy="175" rx="7" ry="8.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M66 184 L71 196 L76 184 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="71" cy="183" r="3.2" fill="#F5DE9E" stroke="#523B31" stroke-width="1.3"/>
+              <ellipse cx="146" cy="144" rx="8.5" ry="10" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="148" cy="160" rx="8" ry="9.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <ellipse cx="149" cy="175" rx="7" ry="8.5" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M144 184 L149 196 L154 184 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="149" cy="183" r="3.2" fill="#F5DE9E" stroke="#523B31" stroke-width="1.3"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C145 70, 134 62, 112 60 C110 68, 106 75, 98 78 C95 68, 92 64, 86 62 C78 66, 73 72, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M88 49 Q110 43 132 49" stroke="__H_HI__" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+            `
+          },
+          {
+            id: "hair-ponytail",
+            name: "Đuôi Ngựa Năng Động",
+            style: "Trẻ trung",
+            price: 180000,
+            back: `
+              <path d="M134 48 C158 46, 174 74, 168 118 C164 140, 152 152, 144 150 C149 132, 150 104, 136 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M67 84 C67 48, 86 32, 110 32 C134 32, 153 48, 153 84 C153 114, 142 130, 110 130 C78 130, 67 114, 67 84 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C146 72, 140 65, 133 63 C129 73, 122 79, 115 80 C112 71, 108 65, 101 64 C98 73, 91 79, 83 80 C78 72, 73 74, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M70 80 C68 96, 70 112, 76 121 C80 111, 79 98, 78 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M150 80 C152 96, 150 112, 144 121 C140 111, 141 98, 142 88 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <ellipse cx="142" cy="52" rx="6" ry="4" transform="rotate(-24 142 52)" fill="#E39CA7" stroke="#523B31" stroke-width="1.6"/>
+            `
+          },
+          {
+            id: "hair-wavy-princess",
+            name: "Tóc Xoăn Sóng Công Chúa",
+            style: "Mềm mại bồng bềnh",
+            price: 220000,
+            back: `
+              <path d="M64 82 C54 102, 62 122, 56 144 C52 162, 62 184, 70 202 C86 210, 134 210, 150 202 C158 184, 168 162, 164 144 C158 122, 166 102, 156 82 C154 45, 136 30, 110 30 C84 30, 66 45, 64 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 83 C68 50, 86 34, 110 34 C134 34, 152 50, 152 83 C145 71, 136 63, 126 61 C124 72, 117 79, 110 80 C103 79, 96 72, 94 61 C84 63, 75 71, 68 83 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 78 C62 104, 68 128, 66 152 C74 144, 78 124, 79 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M151 78 C158 104, 152 128, 154 152 C146 144, 142 124, 141 92 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M88 47 Q110 41 132 47" stroke="__H_HI__" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+            `
+          },
+          {
+            id: "hair-halfup-bow",
+            name: "Nửa Buộc Nơ Dịu Dàng",
+            style: "Tiểu thư",
+            price: 250000,
+            back: `
+              <path d="M64 82 C58 124, 62 164, 74 196 C90 203, 130 203, 146 196 C158 164, 162 124, 156 82 C154 45, 136 30, 110 30 C84 30, 66 45, 64 82 Z" fill="__H_DARK__" stroke="#523B31" stroke-width="2.4" stroke-linejoin="round"/>
+            `,
+            front: `
+              <path d="M68 82 C68 50, 86 34, 110 34 C134 34, 152 50, 152 82 C147 71, 140 65, 132 63 C129 73, 121 79, 114 80 C110 70, 105 64, 98 63 C95 73, 88 79, 80 80 C75 73, 71 75, 68 82 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M69 79 C65 104, 68 128, 76 144 C81 130, 80 108, 79 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M151 79 C155 104, 152 128, 144 144 C139 130, 140 108, 141 90 Z" fill="__H_MAIN__" stroke="#523B31" stroke-width="2"/>
+              <path d="M110 35 C100 24, 90 28, 93 36 C96 42, 104 41, 110 37 Z" fill="#F2C2CB" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M110 35 C120 24, 130 28, 127 36 C124 42, 116 41, 110 37 Z" fill="#F2C2CB" stroke="#523B31" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="110" cy="36" r="3.4" fill="#E39CA7" stroke="#523B31" stroke-width="1.5"/>
+            `
+          }
+        ],
+
+        // --- 3. NÓN & PHỤ KIỆN ĐẦU (7 MÓN) ---
+        hat: [
+          {
+            id: "hat-none",
+            name: "Không Đội Nón",
+            style: "Tự nhiên",
+            price: 0,
+            svg: ``
+          },
+          {
+            id: "hat-pink-bow",
+            name: "Kẹp Nơ Ruy Băng Hồng",
+            style: "Ngọt ngào",
+            price: 70000,
+            svg: `
+              <g transform="translate(141, 52) rotate(18)">
+                <path d="M-2 3 L-10 18 L-3 16 L1 5 Z" fill="#E8AAB6" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M2 3 L10 18 L3 16 L-1 5 Z" fill="#E8AAB6" stroke="#523B31" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M0 0 C-10 -10, -18 -5, -16 3 C-14 10, -6 9, 0 2 Z" fill="#F5CFD6" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M0 0 C10 -10, 18 -5, 16 3 C14 10, 6 9, 0 2 Z" fill="#F5CFD6" stroke="#523B31" stroke-width="1.7" stroke-linejoin="round"/>
+                <circle cx="0" cy="1.5" r="3.6" fill="#E39CA7" stroke="#523B31" stroke-width="1.5"/>
+              </g>
+            `
+          },
+          {
+            id: "hat-beret",
+            name: "Mũ Beret Họa Sĩ",
+            style: "Cổ điển Pháp",
+            price: 110000,
+            svg: `
+              <path d="M71 52 C68 28, 95 17, 121 20 C144 23, 155 37, 148 51 C130 43, 94 44, 71 52 Z" fill="#D5B698" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M113 19 L116 11" stroke="#523B31" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M77 48 C96 42, 127 41, 144 48" stroke="#EFE1CE" stroke-width="1.5" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "hat-straw-beach",
+            name: "Mũ Cói Rộng Vành",
+            style: "Đi biển mùa hè",
+            price: 140000,
+            svg: `
+              <ellipse cx="110" cy="49" rx="60" ry="13.5" fill="#F2DCAC" stroke="#523B31" stroke-width="2.2"/>
+              <path d="M78 46 C80 23, 140 23, 142 46 C128 50, 92 50, 78 46 Z" fill="#F6E5BD" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M79 42 C96 46, 124 46, 141 42" stroke="#CF969C" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M135 44 L145 55 M138 43 L151 50" stroke="#CF969C" stroke-width="2.6" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "hat-beanie-pom",
+            name: "Mũ Len Quả Bông",
+            style: "Ấm áp mùa đông",
+            price: 150000,
+            svg: `
+              <circle cx="110" cy="18" r="9.5" fill="#FFFDF9" stroke="#523B31" stroke-width="2.1"/>
+              <path d="M71 55 C73 25, 147 25, 149 55 Z" fill="#B5CEAF" stroke="#523B31" stroke-width="2.3" stroke-linejoin="round"/>
+              <path d="M90 32 C89 41, 88 47, 88 52 M110 28 V52 M130 32 C131 41, 132 47, 132 52" stroke="#8FB088" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="67" y="48" width="86" height="12" rx="6" fill="#DCEBD8" stroke="#523B31" stroke-width="2.2"/>
+            `
+          },
+          {
+            id: "hat-cat-ears",
+            name: "Bờm Tai Mèo Pastel",
+            style: "Siêu cute",
+            price: 170000,
+            svg: `
+              <path d="M74 56 C76 31, 144 31, 146 56" stroke="#E5B2BC" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <path d="M78 44 L73 19 L97 34 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M81 40 L78 26 L92 35 Z" fill="#F4CAD2"/>
+              <path d="M142 44 L147 19 L123 34 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M139 40 L142 26 L128 35 Z" fill="#F4CAD2"/>
+            `
+          },
+          {
+            id: "hat-daisy-crown",
+            name: "Vòng Hoa Cúc Nhỏ",
+            style: "Thơ mộng",
+            price: 190000,
+            svg: `
+              <path d="M73 51 C91 41, 129 41, 147 51" stroke="#8FB387" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+              <circle cx="84" cy="46" r="6" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/><circle cx="84" cy="46" r="2.3" fill="#F4D78B"/>
+              <circle cx="101" cy="42" r="6.5" fill="#F7D5DC" stroke="#523B31" stroke-width="1.6"/><circle cx="101" cy="42" r="2.4" fill="#FFFDF9"/>
+              <circle cx="119" cy="42" r="6.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/><circle cx="119" cy="42" r="2.4" fill="#F4D78B"/>
+              <circle cx="136" cy="46" r="6" fill="#D5E4F2" stroke="#523B31" stroke-width="1.6"/><circle cx="136" cy="46" r="2.3" fill="#FFFDF9"/>
+            `
+          }
+        ],
+
+        // --- 4. MẮT (6 KIỂU) ---
+        eyes: [
+          {
+            id: "eyes-round",
+            name: "Tròn Long Lanh",
+            style: "Mặc định",
+            price: 0,
+            svg: `
+              <ellipse cx="94" cy="98" rx="4.6" ry="5.4" fill="#4A372B"/>
+              <circle cx="95.7" cy="96" r="1.8" fill="#FFFDF9"/>
+              <circle cx="92.8" cy="100.2" r="0.9" fill="#FFFDF9"/>
+              <ellipse cx="126" cy="98" rx="4.6" ry="5.4" fill="#4A372B"/>
+              <circle cx="127.7" cy="96" r="1.8" fill="#FFFDF9"/>
+              <circle cx="124.8" cy="100.2" r="0.9" fill="#FFFDF9"/>
+              <path d="M88 94 Q94 90 100 94 M120 94 Q126 90 132 94" stroke="#523B31" stroke-width="1.6" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-smile",
+            name: "Mắt Cười Cong Dịu",
+            style: "Vui tươi",
+            price: 60000,
+            svg: `
+              <path d="M87 99 Q94 92 101 99" stroke="#4A372B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M119 99 Q126 92 133 99" stroke="#4A372B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              <path d="M87 98 L84 96 M133 98 L136 96" stroke="#523B31" stroke-width="1.5" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-sparkle",
+            name: "Mắt Sao Lấp Lánh",
+            style: "Hào hứng",
+            price: 90000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="5.2" ry="5.8" fill="#4A372B"/>
+              <path d="M94 93.8 L95.2 96.8 L98.2 98 L95.2 99.2 L94 102.2 L92.8 99.2 L89.8 98 L92.8 96.8 Z" fill="#FBE5A2"/>
+              <ellipse cx="126" cy="98" rx="5.2" ry="5.8" fill="#4A372B"/>
+              <path d="M126 93.8 L127.2 96.8 L130.2 98 L127.2 99.2 L126 102.2 L124.8 99.2 L121.8 98 L124.8 96.8 Z" fill="#FBE5A2"/>
+            `
+          },
+          {
+            id: "eyes-wink",
+            name: "Nháy Mắt Tinh Nghịch",
+            style: "Lém lỉnh",
+            price: 90000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="4.7" ry="5.4" fill="#4A372B"/>
+              <circle cx="95.7" cy="96" r="1.8" fill="#FFFDF9"/>
+              <path d="M119 98 Q126 93 133 98" stroke="#4A372B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M132 97 L136 95" stroke="#4A372B" stroke-width="1.6" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "eyes-dreamy",
+            name: "Mắt Mơ Màng Dịu",
+            style: "Nhẹ nhàng",
+            price: 110000,
+            svg: `
+              <path d="M88 96 H100" stroke="#4A372B" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M90 96 C90 103, 98 103, 98 96 Z" fill="#4A372B"/>
+              <circle cx="95.4" cy="98.2" r="1.2" fill="#FFFDF9"/>
+              <path d="M120 96 H132" stroke="#4A372B" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M122 96 C122 103, 130 103, 130 96 Z" fill="#4A372B"/>
+              <circle cx="127.4" cy="98.2" r="1.2" fill="#FFFDF9"/>
+            `
+          },
+          {
+            id: "eyes-glasses",
+            name: "Kính Tròn Tri Thức",
+            style: "Chăm học",
+            price: 130000,
+            svg: `
+              <ellipse cx="94" cy="98" rx="4.2" ry="4.8" fill="#4A372B"/>
+              <circle cx="95.5" cy="96.3" r="1.5" fill="#FFFDF9"/>
+              <ellipse cx="126" cy="98" rx="4.2" ry="4.8" fill="#4A372B"/>
+              <circle cx="127.5" cy="96.3" r="1.5" fill="#FFFDF9"/>
+              <circle cx="94" cy="98" r="10.2" fill="rgba(255,253,249,0.22)" stroke="#6C5242" stroke-width="2"/>
+              <circle cx="126" cy="98" r="10.2" fill="rgba(255,253,249,0.22)" stroke="#6C5242" stroke-width="2"/>
+              <line x1="104.2" y1="98" x2="115.8" y2="98" stroke="#6C5242" stroke-width="2"/>
+              <line x1="83.8" y1="97" x2="77" y2="95" stroke="#6C5242" stroke-width="1.6"/>
+              <line x1="136.2" y1="97" x2="143" y2="95" stroke="#6C5242" stroke-width="1.6"/>
+            `
+          }
+        ],
+
+        // --- 5. MŨI (4 KIỂU TINH TẾ) ---
+        nose: [
+          {
+            id: "nose-dot",
+            name: "Mũi Chấm Nhỏ",
+            style: "Tối giản",
+            price: 0,
+            svg: `<circle cx="110" cy="107" r="1.35" fill="#B58A74"/>`
+          },
+          {
+            id: "nose-curve",
+            name: "Mũi Nét Cong",
+            style: "Chibi cute",
+            price: 35000,
+            svg: `<path d="M108.5 106 Q110 108.8 111.5 106" stroke="#A67A64" stroke-width="1.6" stroke-linecap="round" fill="none"/>`
+          },
+          {
+            id: "nose-blush",
+            name: "Mũi Ửng Hồng",
+            style: "Ngọt ngào",
+            price: 45000,
+            svg: `
+              <ellipse cx="110" cy="107" rx="3.4" ry="2.1" fill="#F0AEB8" opacity="0.65"/>
+              <circle cx="110" cy="107" r="1.2" fill="#B07A68"/>
+            `
+          },
+          {
+            id: "nose-slim",
+            name: "Mũi Thanh Mảnh",
+            style: "Thanh tú",
+            price: 45000,
+            svg: `<path d="M110.2 103.5 L109 107.6 L111.2 108.1" stroke="#A67A64" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+          }
+        ],
+
+        // --- 6. MIỆNG (6 KIỂU) ---
+        mouth: [
+          {
+            id: "mouth-smile",
+            name: "Cười Mỉm Dịu",
+            style: "Mặc định",
+            price: 0,
+            svg: `<path d="M104.5 116.5 Q110 121.2 115.5 116.5" stroke="#523B31" stroke-width="2" stroke-linecap="round" fill="none"/>`
+          },
+          {
+            id: "mouth-happy",
+            name: "Cười Tươi Rạng Rỡ",
+            style: "Vui vẻ",
+            price: 45000,
+            svg: `<path d="M103.5 115.5 Q110 125 116.5 115.5 Z" fill="#E89FA9" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>`
+          },
+          {
+            id: "mouth-cat",
+            name: "Miệng Mèo :3",
+            style: "Dễ thương",
+            price: 55000,
+            svg: `<path d="M103.5 117 Q106.8 121 110 117 Q113.2 121 116.5 117" stroke="#523B31" stroke-width="2" stroke-linecap="round" fill="none"/>`
+          },
+          {
+            id: "mouth-oh",
+            name: "Chữ O Bất Ngờ",
+            style: "Ngơ ngác",
+            price: 55000,
+            svg: `<ellipse cx="110" cy="118.2" rx="3.2" ry="3.8" fill="#E8A2AE" stroke="#523B31" stroke-width="1.8"/>`
+          },
+          {
+            id: "mouth-shy",
+            name: "Cười E Thẹn",
+            style: "Nhẹ nhàng",
+            price: 60000,
+            svg: `<path d="M105.5 117.5 Q110 120.2 114.5 117.5" stroke="#C47886" stroke-width="2.1" stroke-linecap="round" fill="none"/>`
+          },
+          {
+            id: "mouth-pout",
+            name: "Miệng Chu Nhẹ",
+            style: "Hờn dỗi yêu",
+            price: 65000,
+            svg: `<path d="M106 118.8 Q110 115.6 114 118.8" stroke="#523B31" stroke-width="2" stroke-linecap="round" fill="none"/>`
+          }
+        ],
+
+        // --- 7. BIỂU CẢM KHUÔN MẶT (6 KIỂU) ---
+        expr: [
+          {
+            id: "expr-calm",
+            name: "Bình Yên",
+            style: "Mặc định",
+            price: 0,
+            svg: `
+              <path d="M88 87 Q94 84.5 100 86.5 M120 86.5 Q126 84.5 132 87" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "expr-cheer",
+            name: "Hào Hứng ✨",
+            style: "Tươi tắn",
+            price: 60000,
+            svg: `
+              <path d="M88 85.5 Q94 82 100 85 M120 85 Q126 82 132 85.5" stroke="#6E5345" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <path d="M161 69 L163 74 L168 75 L163 76.5 L161 81.5 L159 76.5 L154 75 L159 74 Z" fill="#F6DF98" stroke="#523B31" stroke-width="1.1" stroke-linejoin="round"/>
+                <path d="M56 76 V82 M53 79 H59" stroke="#DFB95E" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            `
+          },
+          {
+            id: "expr-love",
+            name: "Yêu Đời ♡",
+            style: "Ngọt ngào",
+            price: 75000,
+            svg: `
+              <path d="M88 86.5 Q94 83.5 100 86 M120 86 Q126 83.5 132 86.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <path d="M160 80 C160 80, 152 74, 152 69 C152 66, 154.5 64, 157 65 C158.4 65.5, 159.3 66.7, 160 67.8 C160.7 66.7, 161.6 65.5, 163 65 C165.5 64, 168 66, 168 69 C168 74, 160 80, 160 80 Z" fill="#EBA6B2" stroke="#523B31" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+            `
+          },
+          {
+            id: "expr-focus",
+            name: "Chăm Chỉ ✎",
+            style: "Quyết tâm học",
+            price: 80000,
+            svg: `
+              <path d="M88 85.5 L100 88 M132 85.5 L120 88" stroke="#6E5345" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <rect x="153" y="65" width="22" height="16" rx="5" fill="#FCF5DC" stroke="#523B31" stroke-width="1.4"/>
+                <path d="M158 71 H170 M158 75 H166" stroke="#9B836B" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+            `
+          },
+          {
+            id: "expr-shy",
+            name: "Ngại Ngùng 〃",
+            style: "E thẹn",
+            price: 85000,
+            svg: `
+              <path d="M88 87.5 L99 85.5 M132 87.5 L121 85.5" stroke="#6E5345" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <path d="M83 107 L85 104 M87 108 L89 105 M131 107 L133 104 M135 108 L137 105" stroke="#DC8A99" stroke-width="1.4" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "expr-sleepy",
+            name: "Buồn Ngủ zZ",
+            style: "Thư giãn",
+            price: 95000,
+            svg: `
+              <path d="M88 88 Q94 86.5 100 87.5 M120 87.5 Q126 86.5 132 88" stroke="#6E5345" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              <g class="avatar-anim-expr">
+                <text x="154" y="76" font-family="Quicksand, sans-serif" font-size="13" font-weight="700" fill="#8DA4BA">z</text>
+                <text x="163" y="66" font-family="Quicksand, sans-serif" font-size="10" font-weight="700" fill="#A8BCD0">z</text>
+              </g>
+            `
+          }
+        ],
+
+        // --- 8. TRANG ĐIỂM (6 KIỂU DỊU MẮT) ---
+        makeup: [
+          {
+            id: "mk-natural",
+            name: "Tự Nhiên",
+            style: "Má hồng nhẹ",
+            price: 0,
+            svg: `
+              <ellipse cx="86" cy="107" rx="6" ry="3.2" fill="#F2B4BE" opacity="0.52"/>
+              <ellipse cx="134" cy="107" rx="6" ry="3.2" fill="#F2B4BE" opacity="0.52"/>
+            `
+          },
+          {
+            id: "mk-peach-blush",
+            name: "Má Hồng Đào Phấn",
+            style: "Ngọt ngào",
+            price: 55000,
+            svg: `
+              <ellipse cx="86" cy="107" rx="8.2" ry="4.4" fill="#F3B6AE" opacity="0.72"/>
+              <ellipse cx="134" cy="107" rx="8.2" ry="4.4" fill="#F3B6AE" opacity="0.72"/>
+              <ellipse cx="110" cy="118.5" rx="4.5" ry="2.2" fill="#EB9EA8" opacity="0.45"/>
+            `
+          },
+          {
+            id: "mk-freckles",
+            name: "Tàn Nhang Nắng Nhẹ",
+            style: "Tây dịu dàng",
+            price: 70000,
+            svg: `
+              <ellipse cx="86" cy="107" rx="7.2" ry="3.8" fill="#F2B5AC" opacity="0.62"/>
+              <ellipse cx="134" cy="107" rx="7.2" ry="3.8" fill="#F2B5AC" opacity="0.62"/>
+              <circle cx="84" cy="107" r="0.95" fill="#B58268"/><circle cx="88.5" cy="105.8" r="0.9" fill="#B58268"/><circle cx="91" cy="108.2" r="0.85" fill="#B58268"/>
+              <circle cx="136" cy="107" r="0.95" fill="#B58268"/><circle cx="131.5" cy="105.8" r="0.9" fill="#B58268"/><circle cx="129" cy="108.2" r="0.85" fill="#B58268"/>
+            `
+          },
+          {
+            id: "mk-heart-cheek",
+            name: "Má Hồng Tim Nhỏ",
+            style: "Đáng yêu",
+            price: 85000,
+            svg: `
+              <ellipse cx="86" cy="107" rx="7.6" ry="4" fill="#F2B1BD" opacity="0.68"/>
+              <ellipse cx="134" cy="107" rx="7.6" ry="4" fill="#F2B1BD" opacity="0.68"/>
+              <path d="M137 109 C137 109, 134 106.8, 134 105.2 C134 104, 135.2 103.5, 136 104 C136.5 104.3, 136.8 104.7, 137 105.1 C137.2 104.7, 137.5 104.3, 138 104 C138.8 103.5, 140 104, 140 105.2 C140 106.8, 137 109, 137 109 Z" fill="#DC7B8C"/>
+            `
+          },
+          {
+            id: "mk-rose-lip",
+            name: "Phấn Mắt & Son Hồng",
+            style: "Tiểu thư",
+            price: 105000,
+            svg: `
+              <ellipse cx="94" cy="95" rx="7.5" ry="3.2" fill="#E8B8C2" opacity="0.58"/>
+              <ellipse cx="126" cy="95" rx="7.5" ry="3.2" fill="#E8B8C2" opacity="0.58"/>
+              <ellipse cx="86" cy="107" rx="7.5" ry="3.8" fill="#F0AEB8" opacity="0.66"/>
+              <ellipse cx="134" cy="107" rx="7.5" ry="3.8" fill="#F0AEB8" opacity="0.66"/>
+              <ellipse cx="110" cy="118.4" rx="5.6" ry="2.6" fill="#E08B98" opacity="0.62"/>
+            `
+          },
+          {
+            id: "mk-star-glitter",
+            name: "Nhũ Sao Lấp Lánh",
+            style: "Dự tiệc pastel",
+            price: 130000,
+            svg: `
+              <ellipse cx="94" cy="95" rx="7.5" ry="3.2" fill="#DDD2F0" opacity="0.62"/>
+              <ellipse cx="126" cy="95" rx="7.5" ry="3.2" fill="#DDD2F0" opacity="0.62"/>
+              <ellipse cx="86" cy="107" rx="7.5" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
+              <ellipse cx="134" cy="107" rx="7.5" ry="3.8" fill="#F2B4BE" opacity="0.65"/>
+              <path d="M85 103.5 L86 105.6 L88.2 106 L86.5 107.4 L87 109.5 L85 108.4 L83 109.5 L83.5 107.4 L81.8 106 L84 105.6 Z" fill="#FBE59E" stroke="#C59D44" stroke-width="0.6"/>
+              <circle cx="135" cy="105" r="1.5" fill="#FFFDF9"/>
+              <circle cx="132" cy="108.5" r="1.1" fill="#FBE59E"/>
+            `
+          }
+        ],
+
+        // --- 9. GIÀY & DÉP (7 ĐÔI ĐA DẠNG) ---
+        shoes: [
+          {
+            id: "shoe-maryjane",
+            name: "Giày Búp Bê Nâu",
+            style: "Học sinh dịu",
+            price: 0,
+            svg: `
+              <rect x="88" y="232" width="13" height="17" rx="3" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <rect x="119" y="232" width="13" height="17" rx="3" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <ellipse cx="94" cy="252" rx="11" ry="6.5" fill="#9C735B" stroke="#523B31" stroke-width="2"/>
+              <ellipse cx="126" cy="252" rx="11" ry="6.5" fill="#9C735B" stroke="#523B31" stroke-width="2"/>
+              <path d="M86 249 H102 M118 249 H134" stroke="#523B31" stroke-width="1.7"/>
+            `
+          },
+          {
+            id: "shoe-bear-slipper",
+            name: "Dép Bông Gấu Nhà",
+            style: "Dép đi nhà cozy",
+            price: 85000,
+            svg: `
+              <ellipse cx="94" cy="252" rx="12" ry="7.2" fill="#F6E5CA" stroke="#523B31" stroke-width="2"/>
+              <circle cx="86.5" cy="246" r="2.7" fill="#EBD0A8" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="101.5" cy="246" r="2.7" fill="#EBD0A8" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="91.5" cy="251.5" r="1.1" fill="#523B31"/><circle cx="96.5" cy="251.5" r="1.1" fill="#523B31"/>
+              <ellipse cx="126" cy="252" rx="12" ry="7.2" fill="#F6E5CA" stroke="#523B31" stroke-width="2"/>
+              <circle cx="118.5" cy="246" r="2.7" fill="#EBD0A8" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="133.5" cy="246" r="2.7" fill="#EBD0A8" stroke="#523B31" stroke-width="1.3"/>
+              <circle cx="123.5" cy="251.5" r="1.1" fill="#523B31"/><circle cx="128.5" cy="251.5" r="1.1" fill="#523B31"/>
+            `
+          },
+          {
+            id: "shoe-pastel-slides",
+            name: "Dép Quai Ngang Pastel",
+            style: "Dép đi dạo",
+            price: 95000,
+            svg: `
+              <ellipse cx="94" cy="253.5" rx="11.5" ry="5.6" fill="#F7E4EA" stroke="#523B31" stroke-width="1.9"/>
+              <path d="M84 251 C88 245, 100 245, 104 251 Z" fill="#E6ABB5" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+              <ellipse cx="126" cy="253.5" rx="11.5" ry="5.6" fill="#F7E4EA" stroke="#523B31" stroke-width="1.9"/>
+              <path d="M116 251 C120 245, 132 245, 136 251 Z" fill="#E6ABB5" stroke="#523B31" stroke-width="1.8" stroke-linejoin="round"/>
+            `
+          },
+          {
+            id: "shoe-beach-sandal",
+            name: "Dép Sandal Đi Biển",
+            style: "Mùa hè mát mẻ",
+            price: 115000,
+            svg: `
+              <ellipse cx="94" cy="254" rx="11" ry="5.2" fill="#D5B388" stroke="#523B31" stroke-width="1.9"/>
+              <path d="M86 252 L94 247 L102 252 M88 244 H100" stroke="#9B7554" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <ellipse cx="126" cy="254" rx="11" ry="5.2" fill="#D5B388" stroke="#523B31" stroke-width="1.9"/>
+              <path d="M118 252 L126 247 L134 252 M120 244 H132" stroke="#9B7554" stroke-width="2" stroke-linecap="round" fill="none"/>
+            `
+          },
+          {
+            id: "shoe-sneaker-cream",
+            name: "Giày Thể Thao Kem",
+            style: "Năng động",
+            price: 145000,
+            svg: `
+              <rect x="88" y="235" width="13" height="12" rx="2.5" fill="#E5EFE2" stroke="#523B31" stroke-width="1.5"/>
+              <rect x="119" y="235" width="13" height="12" rx="2.5" fill="#E5EFE2" stroke="#523B31" stroke-width="1.5"/>
+              <path d="M82 253 C82 245, 105 245, 106 253 C106 257, 82 257, 82 253 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2"/>
+              <path d="M84 254 H104" stroke="#9BBF95" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M114 253 C114 245, 137 245, 138 253 C138 257, 114 257, 114 253 Z" fill="#FFFDF9" stroke="#523B31" stroke-width="2"/>
+              <path d="M116 254 H136" stroke="#9BBF95" stroke-width="2.4" stroke-linecap="round"/>
+            `
+          },
+          {
+            id: "shoe-loafer-socks",
+            name: "Loafer Tất Cao Cổ",
+            style: "Học đường",
+            price: 165000,
+            svg: `
+              <rect x="88" y="224" width="13" height="24" rx="2.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <line x1="89" y1="228" x2="100" y2="228" stroke="#8EA6BF" stroke-width="2"/>
+              <rect x="119" y="224" width="13" height="24" rx="2.5" fill="#FFFDF9" stroke="#523B31" stroke-width="1.6"/>
+              <line x1="120" y1="228" x2="131" y2="228" stroke="#8EA6BF" stroke-width="2"/>
+              <ellipse cx="94" cy="252.5" rx="11.5" ry="6.4" fill="#5D463A" stroke="#523B31" stroke-width="2"/>
+              <rect x="90" y="248.5" width="8" height="3.2" rx="1" fill="#DFC384"/>
+              <ellipse cx="126" cy="252.5" rx="11.5" ry="6.4" fill="#5D463A" stroke="#523B31" stroke-width="2"/>
+              <rect x="122" y="248.5" width="8" height="3.2" rx="1" fill="#DFC384"/>
+            `
+          },
+          {
+            id: "shoe-vintage-boots",
+            name: "Ủng Cổ Ngắn Vintage",
+            style: "Cổ điển ấm áp",
+            price: 195000,
+            svg: `
+              <path d="M87 232 H102 V251 C102 256, 84 257, 83 252 V236 C83 233, 85 232, 87 232 Z" fill="#B68B6B" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M90 238 H98 M90 243 H98" stroke="#F6E5CA" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M118 232 H133 C135 232, 137 233, 137 236 V252 C136 257, 118 256, 118 251 V232 Z" fill="#B68B6B" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M122 238 H130 M122 243 H130" stroke="#F6E5CA" stroke-width="1.6" stroke-linecap="round"/>
+            `
+          }
+        ]
+      }
     };
 
     /* =========================================================================
@@ -7565,6 +9169,7 @@
         activeTimer: null,
         srsItems: [],
         notes: [],
+        todoLists: [],
         diaryEntries: [],
         stickers: {
           owned: ["denim-star"],
@@ -7589,7 +9194,68 @@
           equippedPaper: "paper-dot-cream",
           ownedColorPacks: ["pack-basic"],
           spent: 0
+        },
+        avatar: {
+          name: "Bé Mây",
+          skin: "milk",
+          hairColor: "choco",
+          showOnDesk: true,
+          spent: 0,
+          owned: {
+            outfit: ["out-knit-cream"],
+            hair: ["hair-bob"],
+            hat: ["hat-none"],
+            eyes: ["eyes-round"],
+            nose: ["nose-dot"],
+            mouth: ["mouth-smile"],
+            expr: ["expr-calm"],
+            makeup: ["mk-natural"],
+            shoes: ["shoe-maryjane"]
+          },
+          equipped: {
+            outfit: "out-knit-cream",
+            hair: "hair-bob",
+            hat: "hat-none",
+            eyes: "eyes-round",
+            nose: "nose-dot",
+            mouth: "mouth-smile",
+            expr: "expr-calm",
+            makeup: "mk-natural",
+            shoes: "shoe-maryjane"
+          }
         }
+      },
+
+      normalizeAvatar(raw) {
+        const defaults = {
+          outfit: "out-knit-cream",
+          hair: "hair-bob",
+          hat: "hat-none",
+          eyes: "eyes-round",
+          nose: "nose-dot",
+          mouth: "mouth-smile",
+          expr: "expr-calm",
+          makeup: "mk-natural",
+          shoes: "shoe-maryjane"
+        };
+        const owned = {};
+        const equipped = {};
+        Object.keys(defaults).forEach((cat) => {
+          const catalog = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
+          const valid = new Set(catalog.map((x) => x.id));
+          const set = new Set([defaults[cat]]);
+          const rawList = raw && raw.owned && Array.isArray(raw.owned[cat]) ? raw.owned[cat] : [];
+          rawList.forEach((id) => { if (valid.has(id)) set.add(id); });
+          owned[cat] = Array.from(set);
+          const rawEq = raw && raw.equipped ? raw.equipped[cat] : null;
+          equipped[cat] = (rawEq && set.has(rawEq)) ? rawEq : defaults[cat];
+        });
+        const skin = (raw && raw.skin && APP_CONFIG.AVATAR_SKIN_TONES[raw.skin]) ? raw.skin : "milk";
+        const hairColor = (raw && raw.hairColor && APP_CONFIG.AVATAR_HAIR_COLORS[raw.hairColor]) ? raw.hairColor : "choco";
+        const name = (raw && typeof raw.name === "string" && raw.name.trim()) ? raw.name.trim().slice(0, 22) : "Bé Mây";
+        const spent = (raw && Number.isFinite(Number(raw.spent)) && Number(raw.spent) >= 0) ? Math.round(Number(raw.spent)) : 0;
+        const showOnDesk = raw && raw.showOnDesk === false ? false : true;
+        return { name, skin, hairColor, showOnDesk, spent, owned, equipped };
       },
 
       normalizeShop(raw) {
@@ -7788,6 +9454,37 @@
         };
       },
 
+      normalizeTodoList(raw) {
+        const colors = SubjectTheme.getAllNoteColors();
+        const color = (raw && raw.color && colors[raw.color]) ? raw.color : "cream";
+        const validPapers = new Set(["lined", "dots", "grid", "cornell", "plain"]);
+        const paperStyle = (raw && validPapers.has(raw.paperStyle)) ? raw.paperStyle : "plain";
+        const font = (raw && raw.font && APP_CONFIG.FONT_PRESETS[raw.font]) ? raw.font : "default";
+        const rawItems = Array.isArray(raw && raw.items) ? raw.items : [];
+        const items = rawItems
+          .filter((it) => it && typeof it === "object")
+          .map((it, idx) => ({
+            id: String(it.id || `tdi_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`),
+            text: String(it.text || "").trim(),
+            richHtml: typeof it.richHtml === "string" ? it.richHtml : "",
+            done: Boolean(it.done)
+          }))
+          .filter((it) => it.text.length > 0);
+        const nowTs = Date.now();
+        return {
+          id: (raw && raw.id) || `todo_${nowTs}_${Math.random().toString(36).slice(2, 7)}`,
+          title: String((raw && raw.title) || ""),
+          color,
+          paperStyle,
+          font,
+          pinned: Boolean(raw && raw.pinned),
+          items,
+          stickers: this.normalizePageStickers(raw && raw.stickers),
+          createdAt: Number(raw && raw.createdAt) || nowTs,
+          updatedAt: Number(raw && raw.updatedAt) || nowTs
+        };
+      },
+
       normalizeDiaryEntry(raw) {
         const colors = SubjectTheme.getAllNoteColors();
         const color = (raw && raw.color && colors[raw.color]) ? raw.color : "cream";
@@ -7914,10 +9611,13 @@
               this.state.srsItems = srsList.map((item) => this.normalizeSrsItem(item));
               const notesList = Array.isArray(parsed.notes) ? parsed.notes : [];
               this.state.notes = notesList.map((item) => this.normalizeNote(item));
+              const todoArr = Array.isArray(parsed.todoLists) ? parsed.todoLists : [];
+              this.state.todoLists = todoArr.map((item) => this.normalizeTodoList(item));
               const diaryList = Array.isArray(parsed.diaryEntries) ? parsed.diaryEntries : [];
               this.state.diaryEntries = diaryList.map((item) => this.normalizeDiaryEntry(item));
               this.state.shop = this.normalizeShop(parsed.shop);
               this.state.stickers = this.normalizeStickers(parsed.stickers, this.state.shop);
+              this.state.avatar = this.normalizeAvatar(parsed.avatar);
             }
           }
         } catch (err) {
@@ -8181,6 +9881,31 @@
         this.save();
       },
 
+      addTodoList(initial = {}) {
+        const entry = this.normalizeTodoList(initial);
+        this.state.todoLists.unshift(entry);
+        this.save();
+        return entry;
+      },
+
+      updateTodoList(todoId, updates) {
+        const idx = this.state.todoLists.findIndex((t) => t.id === todoId);
+        if (idx === -1) return null;
+        this.state.todoLists[idx] = this.normalizeTodoList({
+          ...this.state.todoLists[idx],
+          ...updates,
+          id: todoId,
+          updatedAt: Date.now()
+        });
+        this.save();
+        return this.state.todoLists[idx];
+      },
+
+      deleteTodoList(todoId) {
+        this.state.todoLists = this.state.todoLists.filter((t) => t.id !== todoId);
+        this.save();
+      },
+
       addDiaryEntry(initial = {}) {
         const entry = this.normalizeDiaryEntry(initial);
         this.state.diaryEntries.unshift(entry);
@@ -8214,11 +9939,12 @@
 
       getStickerWallet() {
         const totalStudySec = this.getTotalStudySecondsAllTime();
-        const ratePerMin = APP_CONFIG.PIGGY_RATE_PER_MIN || 250;
+        const ratePerMin = APP_CONFIG.PIGGY_RATE_PER_MIN || 450;
         const totalEarned = Math.round((totalStudySec / 60) * ratePerMin);
         const stickerSpent = (this.state.stickers && Number(this.state.stickers.spent)) || 0;
         const shopSpent = (this.state.shop && Number(this.state.shop.spent)) || 0;
-        const spent = stickerSpent + shopSpent;
+        const avatarSpent = (this.state.avatar && Number(this.state.avatar.spent)) || 0;
+        const spent = stickerSpent + shopSpent + avatarSpent;
         const available = Math.max(0, totalEarned - spent);
         return {
           totalStudySec,
@@ -8227,6 +9953,53 @@
           spent,
           available
         };
+      },
+
+      buyAvatarItem(cat, itemId) {
+        const list = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
+        const item = list.find((x) => x.id === itemId);
+        if (!item) return { ok: false, reason: "Không tìm thấy vật phẩm" };
+        if (!this.state.avatar) this.state.avatar = this.normalizeAvatar(null);
+        const ownedList = this.state.avatar.owned[cat] || [];
+        if (ownedList.includes(itemId)) {
+          return { ok: false, reason: "Bạn đã sở hữu món này rồi" };
+        }
+        const wallet = this.getStickerWallet();
+        if (wallet.available < item.price) {
+          return { ok: false, reason: "Chưa đủ tiền tiết kiệm học tập để mua" };
+        }
+        ownedList.push(itemId);
+        this.state.avatar.owned[cat] = ownedList;
+        this.state.avatar.equipped[cat] = itemId;
+        this.state.avatar.spent = (this.state.avatar.spent || 0) + item.price;
+        this.save();
+        return { ok: true, item };
+      },
+
+      equipAvatarItem(cat, itemId) {
+        if (!this.state.avatar || !this.state.avatar.owned[cat]) return false;
+        if (!this.state.avatar.owned[cat].includes(itemId)) return false;
+        this.state.avatar.equipped[cat] = itemId;
+        this.save();
+        return true;
+      },
+
+      updateAvatarMeta(patch) {
+        if (!this.state.avatar) this.state.avatar = this.normalizeAvatar(null);
+        if (patch.name !== undefined) {
+          this.state.avatar.name = String(patch.name || "").trim().slice(0, 22) || "Bé Mây";
+        }
+        if (patch.skin && APP_CONFIG.AVATAR_SKIN_TONES[patch.skin]) {
+          this.state.avatar.skin = patch.skin;
+        }
+        if (patch.hairColor && APP_CONFIG.AVATAR_HAIR_COLORS[patch.hairColor]) {
+          this.state.avatar.hairColor = patch.hairColor;
+        }
+        if (patch.showOnDesk !== undefined) {
+          this.state.avatar.showOnDesk = Boolean(patch.showOnDesk);
+        }
+        this.save();
+        return this.state.avatar;
       },
 
       buySticker(stickerId) {
@@ -8499,9 +10272,11 @@
           dismissedGaps: this.state.dismissedGaps,
           srsItems: this.state.srsItems,
           notes: this.state.notes,
+          todoLists: this.state.todoLists,
           diaryEntries: this.state.diaryEntries,
           stickers: this.state.stickers,
-          shop: this.state.shop
+          shop: this.state.shop,
+          avatar: this.state.avatar
         };
         const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
@@ -8562,6 +10337,16 @@
                 }
               });
             }
+            if (Array.isArray(parsed.todoLists)) {
+              const existingTodoIds = new Set(this.state.todoLists.map((x) => x.id));
+              parsed.todoLists.forEach((item) => {
+                const norm = this.normalizeTodoList(item);
+                if (!existingTodoIds.has(norm.id)) {
+                  this.state.todoLists.push(norm);
+                  existingTodoIds.add(norm.id);
+                }
+              });
+            }
             if (Array.isArray(parsed.diaryEntries)) {
               const existingDiaryIds = new Set(this.state.diaryEntries.map((x) => x.id));
               parsed.diaryEntries.forEach((item) => {
@@ -8597,6 +10382,19 @@
                 migratedFreePenTape: true,
                 placed: incoming.placed
               }, this.state.shop);
+            }
+            if (parsed.avatar && typeof parsed.avatar === "object") {
+              const incAv = this.normalizeAvatar(parsed.avatar);
+              const curAv = this.normalizeAvatar(this.state.avatar);
+              const mergedOwned = {};
+              Object.keys(curAv.owned).forEach((cat) => {
+                mergedOwned[cat] = Array.from(new Set([...(curAv.owned[cat] || []), ...(incAv.owned[cat] || [])]));
+              });
+              this.state.avatar = this.normalizeAvatar({
+                ...incAv,
+                owned: mergedOwned,
+                spent: Math.max(curAv.spent || 0, incAv.spent || 0)
+              });
             }
             this.save();
             onDone(true, added);
@@ -9783,7 +11581,7 @@
       },
 
       calculateStats() {
-        const ratePerMin = APP_CONFIG.PIGGY_RATE_PER_MIN || 250;
+        const ratePerMin = APP_CONFIG.PIGGY_RATE_PER_MIN || 450;
         const dailyCost = APP_CONFIG.PIGGY_DAILY_COST || 160000;
         const todayKey = TimeUtils.toDateKey();
         const monthPrefix = todayKey.slice(0, 7); // YYYY-MM
@@ -9919,8 +11717,9 @@
 
     const NotesModalUI = {
       backdrop: document.getElementById("notesModal"),
-      mode: "notes",            // "notes" | "diary"
+      mode: "notes",            // "notes" | "todo" | "diary"
       activeNoteId: null,
+      activeTodoId: null,
       activeDiaryId: null,
       loadedBodyKey: null,
       filter: "all",            // "all" | "pinned" (ở Ghi Chú) hoặc "all" | "today" (ở Nhật Ký)
@@ -9996,6 +11795,10 @@
           if (!this.activeDiaryId) return null;
           return StorageModule.state.diaryEntries.find((d) => d.id === this.activeDiaryId) || null;
         }
+        if (this.mode === "todo") {
+          if (!this.activeTodoId) return null;
+          return StorageModule.state.todoLists.find((t) => t.id === this.activeTodoId) || null;
+        }
         if (!this.activeNoteId) return null;
         return StorageModule.state.notes.find((n) => n.id === this.activeNoteId) || null;
       },
@@ -10005,6 +11808,9 @@
         if (!cur) return null;
         if (this.mode === "diary") {
           return StorageModule.updateDiaryEntry(cur.id, patch);
+        }
+        if (this.mode === "todo") {
+          return StorageModule.updateTodoList(cur.id, patch);
         }
         return StorageModule.updateNote(cur.id, patch);
       },
@@ -10028,8 +11834,9 @@
       updateTopPill() {
         const pill = document.getElementById("notesCountPill");
         const nCount = StorageModule.state.notes.length;
+        const tCount = StorageModule.state.todoLists.length;
         const dCount = StorageModule.state.diaryEntries.length;
-        const total = nCount + dCount;
+        const total = nCount + tCount + dCount;
         if (pill) {
           if (total > 0) {
             pill.textContent = String(total);
@@ -10040,8 +11847,10 @@
           }
         }
         const tabN = document.getElementById("tabNotesCount");
+        const tabT = document.getElementById("tabTodoCount");
         const tabD = document.getElementById("tabDiaryCount");
         if (tabN) tabN.textContent = String(nCount);
+        if (tabT) tabT.textContent = String(tCount);
         if (tabD) tabD.textContent = String(dCount);
       },
 
@@ -10066,6 +11875,17 @@
             });
         }
 
+        if (this.mode === "todo") {
+          return [...StorageModule.state.todoLists]
+            .filter((t) => {
+              if (this.filter === "pending" && !t.items.some((x) => !x.done)) return false;
+              if (!q) return true;
+              const hay = `${t.title} ${t.items.map((x) => x.text).join(" ")}`.toLowerCase();
+              return hay.includes(q);
+            })
+            .sort((a, b) => Number(b.pinned) - Number(a.pinned) || (b.updatedAt || 0) - (a.updatedAt || 0));
+        }
+
         return [...StorageModule.state.notes]
           .filter((n) => {
             if (this.filter === "pinned" && !n.pinned) return false;
@@ -10077,18 +11897,21 @@
       },
 
       setMode(newMode) {
-        if (newMode !== "notes" && newMode !== "diary") return;
+        if (newMode !== "notes" && newMode !== "todo" && newMode !== "diary") return;
         this.mode = newMode;
         this.filter = "all";
         this.searchQuery = "";
         this.selectedPageStkUid = null;
         this.forceChecklistVisible = false;
+        this.hideHighlightFloat();
         this.closeMoodPopover();
         document.getElementById("notesSearchInput").value = "";
 
         const visible = this.getFilteredItems();
         if (newMode === "diary") {
           if (!this.getActiveItem() && visible.length > 0) this.activeDiaryId = visible[0].id;
+        } else if (newMode === "todo") {
+          if (!this.getActiveItem() && visible.length > 0) this.activeTodoId = visible[0].id;
         } else {
           if (!this.getActiveItem() && visible.length > 0) this.activeNoteId = visible[0].id;
         }
@@ -10096,17 +11919,19 @@
       },
 
       open(initialMode = null) {
-        if (initialMode === "notes" || initialMode === "diary") {
+        if (initialMode === "notes" || initialMode === "todo" || initialMode === "diary") {
           this.mode = initialMode;
           this.filter = "all";
         }
         const sorted = this.getFilteredItems();
         if (!this.getActiveItem() && sorted.length > 0) {
           if (this.mode === "diary") this.activeDiaryId = sorted[0].id;
+          else if (this.mode === "todo") this.activeTodoId = sorted[0].id;
           else this.activeNoteId = sorted[0].id;
         }
         this.forceChecklistVisible = false;
         this.selectedPageStkUid = null;
+        this.hideHighlightFloat();
         this.closeMoodPopover();
         this.updateLiveClock();
         this.render();
@@ -10152,6 +11977,17 @@
             stickers: []
           });
           this.activeDiaryId = entry.id;
+        } else if (this.mode === "todo") {
+          const todo = StorageModule.addTodoList({
+            title: "",
+            color: "cream",
+            paperStyle: "plain",
+            font: "default",
+            pinned: false,
+            items: [],
+            stickers: []
+          });
+          this.activeTodoId = todo.id;
         } else {
           const note = StorageModule.addNote({
             title: "",
@@ -10165,7 +12001,12 @@
           this.activeNoteId = note.id;
         }
         this.render();
-        document.getElementById("noteTitleField").focus();
+        if (this.mode === "todo") {
+          const addInp = document.getElementById("todoAddInput");
+          if (addInp) addInp.focus();
+        } else {
+          document.getElementById("noteTitleField").focus();
+        }
       },
 
       deselectPageSticker() {
@@ -10181,20 +12022,29 @@
         this.updateTopPill();
 
         const isDiary = this.mode === "diary";
+        const isTodo = this.mode === "todo";
         this.backdrop.querySelectorAll("[data-notes-mode]").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.notesMode === this.mode);
         });
 
         const secondFilterBtn = document.getElementById("btnNotesFilterSecond");
-        secondFilterBtn.dataset.notesFilter = isDiary ? "today" : "pinned";
-        secondFilterBtn.textContent = isDiary ? "Hôm nay" : "Đã ghim";
+        if (isDiary) {
+          secondFilterBtn.dataset.notesFilter = "today";
+          secondFilterBtn.textContent = "Hôm nay";
+        } else if (isTodo) {
+          secondFilterBtn.dataset.notesFilter = "pending";
+          secondFilterBtn.textContent = "Còn việc";
+        } else {
+          secondFilterBtn.dataset.notesFilter = "pinned";
+          secondFilterBtn.textContent = "Đã ghim";
+        }
 
         this.backdrop.querySelectorAll("[data-notes-filter]").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.notesFilter === this.filter);
         });
 
-        document.getElementById("btnNewNote").textContent = isDiary ? "+ Viết nhật ký" : "+ Mới";
-        document.getElementById("notesSearchInput").placeholder = isDiary ? "Tìm nhật ký, ngày..." : "Tìm ghi chú...";
+        document.getElementById("btnNewNote").textContent = isDiary ? "+ Viết nhật ký" : (isTodo ? "+ To-Do" : "+ Mới");
+        document.getElementById("notesSearchInput").placeholder = isDiary ? "Tìm nhật ký, ngày..." : (isTodo ? "Tìm việc cần làm..." : "Tìm ghi chú...");
 
         this.renderSidebar();
         this.renderStickerDrawer();
@@ -10206,12 +12056,14 @@
         const wrap = document.getElementById("notesList");
         const palette = SubjectTheme.getAllNoteColors();
         const isDiary = this.mode === "diary";
-        const activeId = isDiary ? this.activeDiaryId : this.activeNoteId;
+        const isTodo = this.mode === "todo";
+        const activeId = isDiary ? this.activeDiaryId : (isTodo ? this.activeTodoId : this.activeNoteId);
 
         if (list.length === 0) {
-          let msg = isDiary ? "Chưa có trang nhật ký nào." : "Chưa có ghi chú nào.";
-          if (this.searchQuery.trim()) msg = isDiary ? "Không tìm thấy trang nhật ký phù hợp." : "Không tìm thấy ghi chú phù hợp.";
+          let msg = isDiary ? "Chưa có trang nhật ký nào." : (isTodo ? "Chưa có danh sách To-Do nào." : "Chưa có ghi chú nào.");
+          if (this.searchQuery.trim()) msg = isDiary ? "Không tìm thấy trang nhật ký phù hợp." : (isTodo ? "Không tìm thấy mục To-Do phù hợp." : "Không tìm thấy ghi chú phù hợp.");
           else if (this.filter === "pinned") msg = "Chưa có ghi chú nào được ghim.";
+          else if (this.filter === "pending") msg = "Tất cả danh sách To-Do đều đã xong!";
           else if (this.filter === "today") msg = "Hôm nay chưa có dòng nhật ký nào.";
           wrap.innerHTML = `<div class="notes-empty-sidebar">${msg}</div>`;
           return;
@@ -10220,6 +12072,35 @@
         wrap.innerHTML = list.map((item) => {
           const c = palette[item.color] || palette.cream;
           const isActive = item.id === activeId;
+
+          if (isTodo) {
+            const total = item.items.length;
+            const done = item.items.filter((x) => x.done).length;
+            const titleText = item.title.trim() || "Danh sách việc cần làm";
+            const nextPending = item.items.find((x) => !x.done);
+            const snippet = total === 0
+              ? "Chưa có đầu việc"
+              : (nextPending ? `☐ ${nextPending.text}` : `✓ Đã hoàn thành ${total}/${total} việc`);
+            return `
+              <button
+                type="button"
+                class="note-list-card ${isActive ? "active" : ""}"
+                data-select-note-id="${escapeHTML(item.id)}"
+                style="--n-bg:${c.bg}; --n-border:${c.border}; --n-accent:${c.accent};"
+              >
+                <div class="note-list-top">
+                  <span class="note-list-title-wrap">
+                    <span class="tag-dot" style="background:${c.accent};"></span>
+                    <span class="note-list-title">${escapeHTML(titleText)}</span>
+                  </span>
+                  ${item.pinned ? `<span class="note-list-pin" title="Đã ghim">📌</span>` : ""}
+                </div>
+                <span class="note-list-snippet">${escapeHTML(snippet)}</span>
+                <span class="note-list-date">${done}/${total} việc · ${this.formatShortDate(item.updatedAt)}</span>
+              </button>
+            `;
+          }
+
           const checkDone = item.checklist.filter((x) => x.done).length;
           const snippetSource = item.content.trim().split(/\r?\n/).find((l) => l.trim())
             || (item.checklist.length > 0 ? `☑ ${checkDone}/${item.checklist.length} việc` : "Trống");
@@ -10272,9 +12153,11 @@
         wrap.querySelectorAll("[data-select-note-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (this.mode === "diary") this.activeDiaryId = btn.dataset.selectNoteId;
+            else if (this.mode === "todo") this.activeTodoId = btn.dataset.selectNoteId;
             else this.activeNoteId = btn.dataset.selectNoteId;
             this.forceChecklistVisible = false;
             this.selectedPageStkUid = null;
+            this.hideHighlightFloat();
             this.closeMoodPopover();
             this.render();
           });
@@ -10704,11 +12587,21 @@
         if (bar) bar.hidden = true;
       },
 
+      getHighlightTarget(node) {
+        if (!node) return null;
+        const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+        if (!el) return null;
+        const body = document.getElementById("noteBodyField");
+        if (body && body.contains(el)) return body;
+        const todoEditable = el.closest(".todo-item-text");
+        if (todoEditable) return todoEditable;
+        return null;
+      },
+
       updateHighlightFloat() {
         const bar = document.getElementById("noteHlFloatBar");
-        const field = document.getElementById("noteBodyField");
-        const stage = document.getElementById("notePaperStage");
-        if (!bar || !field || !stage) return;
+        const pane = document.getElementById("noteEditorPane");
+        if (!bar || !pane) return;
 
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
@@ -10716,23 +12609,24 @@
           return;
         }
         const range = sel.getRangeAt(0);
-        if (!field.contains(range.commonAncestorContainer) || !sel.toString().trim()) {
+        const target = this.getHighlightTarget(range.commonAncestorContainer);
+        if (!target || !sel.toString().trim()) {
           bar.hidden = true;
           return;
         }
 
         const rRect = range.getBoundingClientRect();
-        const sRect = stage.getBoundingClientRect();
+        const pRect = pane.getBoundingClientRect();
         if (rRect.width === 0 && rRect.height === 0) {
           bar.hidden = true;
           return;
         }
 
-        let left = (rRect.left + rRect.width / 2) - sRect.left;
-        left = Math.max(96, Math.min(sRect.width - 96, left));
-        let top = (rRect.top - sRect.top) - 8;
-        if (top < 32) {
-          top = (rRect.bottom - sRect.top) + 34;
+        let left = (rRect.left + rRect.width / 2) - pRect.left;
+        left = Math.max(106, Math.min(pRect.width - 106, left));
+        let top = (rRect.top - pRect.top) - 8;
+        if (top < 42) {
+          top = (rRect.bottom - pRect.top) + 34;
         }
 
         bar.style.left = `${Math.round(left)}px`;
@@ -10797,8 +12691,7 @@
 
       applyHighlight(colorKey) {
         const curItem = this.getActiveItem();
-        const field = document.getElementById("noteBodyField");
-        if (!curItem || !field) return;
+        if (!curItem) return;
 
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
@@ -10807,12 +12700,13 @@
         }
 
         const range = sel.getRangeAt(0);
-        if (!field.contains(range.commonAncestorContainer)) {
-          showToast("Hãy bôi đen đoạn chữ trong trang viết nhé!");
+        const target = this.getHighlightTarget(range.commonAncestorContainer);
+        if (!target) {
+          showToast("Hãy bôi đen đoạn chữ trong Ghi Chú, To-Do hoặc Nhật Ký nhé!");
           return;
         }
 
-        const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
+        const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
         const hits = [];
         let node;
         while ((node = walker.nextNode())) {
@@ -10860,7 +12754,7 @@
           }
         });
 
-        this.mergeAdjacentMarks(field);
+        this.mergeAdjacentMarks(target);
 
         if (lastTouchedNode && lastTouchedNode.parentNode) {
           const afterRange = document.createRange();
@@ -10871,7 +12765,139 @@
         }
 
         this.hideHighlightFloat();
-        this.saveBodyFromEditor();
+        if (target.id === "noteBodyField") {
+          this.saveBodyFromEditor();
+        } else if (target.dataset && target.dataset.todoTextId) {
+          this.saveTodoItemEl(target);
+        }
+      },
+
+      saveTodoItemEl(el) {
+        const cur = this.getActiveItem();
+        if (!cur || this.mode !== "todo" || !el) return;
+        const tid = el.dataset.todoTextId;
+        const plain = this.getEditorPlainText(el).trim();
+        const rich = this.sanitizeNoteHtml(el.innerHTML);
+        if (!plain) return;
+        const next = cur.items.map((x) => x.id === tid ? { ...x, text: plain, richHtml: rich } : x);
+        const updated = this.updateActiveItem({ items: next });
+        if (updated) {
+          this.renderSidebar();
+          this.updateEditorFooter(updated);
+        }
+      },
+
+      renderTodoStage(item) {
+        const listWrap = document.getElementById("todoItemsList");
+        const fill = document.getElementById("todoProgressFill");
+        const lbl = document.getElementById("todoProgressLabel");
+        const clearBtn = document.getElementById("btnTodoClearDone");
+        if (!listWrap || !item) return;
+
+        const items = Array.isArray(item.items) ? item.items : [];
+        const total = items.length;
+        const done = items.filter((x) => x.done).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        if (fill) fill.style.width = `${pct}%`;
+        if (lbl) lbl.textContent = `${done}/${total}`;
+        if (clearBtn) clearBtn.hidden = done === 0;
+
+        const pStyle = item.paperStyle || "plain";
+        listWrap.className = `todo-items-list paper-${pStyle}`;
+
+        if (total === 0) {
+          listWrap.innerHTML = `<div class="todo-empty-hint">Chưa có đầu việc nào. Nhập việc ở ô trên rồi nhấn <b>Enter</b> — bạn có thể bôi đen chữ trong từng dòng để tô highlight pastel nhé!</div>`;
+          return;
+        }
+
+        listWrap.innerHTML = items.map((t) => {
+          const htmlText = t.richHtml ? this.sanitizeNoteHtml(t.richHtml) : this.plainTextToHtml(t.text);
+          return `
+            <div class="todo-row ${t.done ? "done" : ""}" data-todo-row="${escapeHTML(t.id)}">
+              <button type="button" class="todo-check-btn" data-todo-toggle="${escapeHTML(t.id)}" aria-label="Đánh dấu xong">✓</button>
+              <div
+                class="todo-item-text"
+                contenteditable="true"
+                spellcheck="false"
+                data-todo-text-id="${escapeHTML(t.id)}"
+              >${htmlText}</div>
+              <button type="button" class="todo-row-del" data-todo-del="${escapeHTML(t.id)}" aria-label="Xóa việc" title="Xóa">✕</button>
+            </div>
+          `;
+        }).join("");
+
+        listWrap.querySelectorAll("[data-todo-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cur = this.getActiveItem();
+            if (!cur || this.mode !== "todo") return;
+            const next = cur.items.map((x) => x.id === btn.dataset.todoToggle ? { ...x, done: !x.done } : x);
+            const updated = this.updateActiveItem({ items: next });
+            this.renderSidebar();
+            this.renderTodoStage(updated);
+            this.updateEditorFooter(updated);
+          });
+        });
+
+        listWrap.querySelectorAll("[data-todo-del]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cur = this.getActiveItem();
+            if (!cur || this.mode !== "todo") return;
+            const next = cur.items.filter((x) => x.id !== btn.dataset.todoDel);
+            const updated = this.updateActiveItem({ items: next });
+            this.renderSidebar();
+            this.renderTodoStage(updated);
+            this.updateEditorFooter(updated);
+          });
+        });
+
+        listWrap.querySelectorAll(".todo-item-text").forEach((el) => {
+          el.addEventListener("input", () => {
+            this.saveTodoItemEl(el);
+            this.hideHighlightFloat();
+          });
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              el.blur();
+              const inp = document.getElementById("todoAddInput");
+              if (inp) inp.focus();
+            }
+          });
+          el.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const txt = (e.clipboardData || window.clipboardData).getData("text/plain");
+            if (txt) {
+              document.execCommand("insertText", false, txt.replace(/\r?\n/g, " "));
+              this.saveTodoItemEl(el);
+            }
+          });
+          el.addEventListener("mouseup", () => {
+            setTimeout(() => this.updateHighlightFloat(), 10);
+          });
+          el.addEventListener("keyup", () => {
+            this.updateHighlightFloat();
+          });
+          el.addEventListener("blur", () => {
+            const plain = this.getEditorPlainText(el).trim();
+            if (!plain) {
+              const cur = this.getActiveItem();
+              if (cur && this.mode === "todo") {
+                const next = cur.items.filter((x) => x.id !== el.dataset.todoTextId);
+                const updated = this.updateActiveItem({ items: next });
+                this.renderSidebar();
+                this.renderTodoStage(updated);
+                this.updateEditorFooter(updated);
+              }
+            }
+            setTimeout(() => {
+              const sel = window.getSelection();
+              if (!sel || sel.isCollapsed || !this.getHighlightTarget(sel.anchorNode)) {
+                this.hideHighlightFloat();
+              }
+            }, 120);
+          });
+        });
       },
 
       saveBodyFromEditor() {
@@ -10968,6 +12994,7 @@
       renderEditor() {
         const item = this.getActiveItem();
         const isDiary = this.mode === "diary";
+        const isTodo = this.mode === "todo";
         const pane = document.getElementById("noteEditorPane");
         const emptyBox = document.getElementById("noteEditorEmpty");
         const contentBox = document.getElementById("noteEditorContent");
@@ -10977,13 +13004,13 @@
           pane.style.setProperty("--ed-border", "#E6DDD0");
           emptyBox.style.display = "flex";
           contentBox.style.display = "none";
-          document.getElementById("noteEmptyIcon").textContent = isDiary ? "📔" : "📝";
+          document.getElementById("noteEmptyIcon").textContent = isDiary ? "📔" : (isTodo ? "☑️" : "📝");
           document.getElementById("noteEmptyText").textContent = isDiary
             ? "Chưa có trang nhật ký nào được chọn"
-            : "Chưa có ghi chú nào được chọn";
+            : (isTodo ? "Chưa có danh sách To-Do nào được chọn" : "Chưa có ghi chú nào được chọn");
           document.getElementById("btnEmptyCreateNote").textContent = isDiary
             ? "+ Viết nhật ký hôm nay"
-            : "+ Tạo ghi chú mới";
+            : (isTodo ? "+ Tạo danh sách To-Do" : "+ Tạo ghi chú mới");
           this.loadedBodyKey = null;
           this.applyNoteFont("default");
           this.hideHighlightFloat();
@@ -10998,7 +13025,6 @@
         emptyBox.style.display = "none";
         contentBox.style.display = "flex";
 
-        // Chấm màu giấy pastel (cơ bản + các hộp màu đã mở khóa)
         const dotsWrap = document.getElementById("noteColorDots");
         dotsWrap.innerHTML = Object.entries(SubjectTheme.getUnlockedNoteColors()).map(([key, pal]) => `
           <button
@@ -11017,16 +13043,14 @@
           });
         });
 
-        // Chọn loại giấy (Kẻ ngang / Chấm bi / Ô ly / Lề nhật ký / Trơn)
         const paperSelect = document.getElementById("notePaperStyleSelect");
-        const pStyle = item.paperStyle || (isDiary ? "dots" : "lined");
+        const pStyle = item.paperStyle || (isDiary ? "dots" : (isTodo ? "plain" : "lined"));
         paperSelect.value = pStyle;
 
         const pinBtn = document.getElementById("btnToggleNotePin");
         pinBtn.classList.toggle("active", item.pinned);
         pinBtn.textContent = item.pinned ? "📌 Đã ghim" : "📌 Ghim";
 
-        // Cập nhật thanh tóm tắt 1 dòng siêu gọn + đồng hồ giờ thực
         const moodBtn = document.getElementById("btnPickDiaryMood");
         const noteStyleBtn = document.getElementById("btnNoteStyleSummary");
         const slimDot = document.getElementById("noteSlimColorDot");
@@ -11041,10 +13065,13 @@
           slimDot.style.setProperty("--slim-dot-bg", c.bg);
           slimDot.style.setProperty("--slim-dot-border", c.accent);
         }
-        if (slimPaper) slimPaper.textContent = this.PAPER_LABELS[pStyle] || "Giấy kẻ ngang";
+        if (slimPaper) {
+          const activeFontKey = (item.font && APP_CONFIG.FONT_PRESETS[item.font]) ? item.font : "default";
+          const fontName = activeFontKey !== "default" ? ` · ${APP_CONFIG.FONT_PRESETS[activeFontKey].name}` : "";
+          slimPaper.textContent = `${this.PAPER_LABELS[pStyle] || "Giấy trơn"}${fontName}`;
+        }
         if (slimPin) slimPin.hidden = !item.pinned;
 
-        // Thanh Nhật Ký (Biểu cảm + Ngày/Giờ + Ký hiệu Bullet Journal)
         const diaryStrip = document.getElementById("diaryMetaStrip");
         diaryStrip.hidden = !isDiary;
         if (isDiary) {
@@ -11064,31 +13091,51 @@
         this.applyNoteFont(activeFont);
 
         const titleField = document.getElementById("noteTitleField");
-        const bodyField = document.getElementById("noteBodyField");
-        titleField.placeholder = isDiary ? "Tiêu đề ngày hôm nay (ví dụ: Một ngày dịu dàng)..." : "Tiêu đề ghi chú...";
-        bodyField.dataset.placeholder = isDiary
-          ? "Hôm nay của bạn thế nào? Bôi đen chữ để tô highlight pastel hoặc dùng ký hiệu Bullet Journal..."
-          : "Viết ghi chú, từ vựng, kế hoạch... (bôi đen chữ để tô highlight pastel)";
-
-        bodyField.className = `note-body-field paper-${pStyle}`;
+        titleField.placeholder = isDiary
+          ? "Tiêu đề ngày hôm nay (ví dụ: Một ngày dịu dàng)..."
+          : (isTodo ? "Tên danh sách việc (ví dụ: Mục tiêu hôm nay)..." : "Tiêu đề ghi chú...");
         if (titleField.value !== item.title) titleField.value = item.title;
 
-        const bodyKey = `${this.mode}:${item.id}`;
-        if (this.loadedBodyKey !== bodyKey) {
-          this.loadedBodyKey = bodyKey;
-          const htmlToShow = item.richHtml ? this.sanitizeNoteHtml(item.richHtml) : this.plainTextToHtml(item.content);
-          bodyField.innerHTML = htmlToShow;
-          bodyField.scrollTop = 0;
-          this.hideHighlightFloat();
+        const paperStage = document.getElementById("notePaperStage");
+        const todoStage = document.getElementById("todoStage");
+        const chkBtn = document.getElementById("btnToggleNoteChecklist");
+        const chkBox = document.getElementById("noteChecklistBox");
+
+        if (isTodo) {
+          paperStage.hidden = true;
+          todoStage.hidden = false;
+          chkBtn.hidden = true;
+          chkBox.hidden = true;
+          this.loadedBodyKey = null;
+          this.renderTodoStage(item);
+        } else {
+          paperStage.hidden = false;
+          todoStage.hidden = true;
+          chkBtn.hidden = false;
+
+          const bodyField = document.getElementById("noteBodyField");
+          bodyField.dataset.placeholder = isDiary
+            ? "Hôm nay của bạn thế nào? Bôi đen chữ để tô highlight pastel hoặc dùng ký hiệu Bullet Journal..."
+            : "Viết ghi chú, từ vựng, kế hoạch... (bôi đen chữ để tô highlight pastel)";
+
+          bodyField.className = `note-body-field paper-${pStyle}`;
+
+          const bodyKey = `${this.mode}:${item.id}`;
+          if (this.loadedBodyKey !== bodyKey) {
+            this.loadedBodyKey = bodyKey;
+            const htmlToShow = item.richHtml ? this.sanitizeNoteHtml(item.richHtml) : this.plainTextToHtml(item.content);
+            bodyField.innerHTML = htmlToShow;
+            bodyField.scrollTop = 0;
+            this.hideHighlightFloat();
+          }
+
+          const showChecklist = this.forceChecklistVisible || item.checklist.length > 0;
+          chkBtn.classList.toggle("active", showChecklist);
+          chkBox.hidden = !showChecklist;
+          this.renderChecklist(item);
+          this.renderPageStickers(item);
         }
 
-        const showChecklist = this.forceChecklistVisible || item.checklist.length > 0;
-        const chkBtn = document.getElementById("btnToggleNoteChecklist");
-        chkBtn.classList.toggle("active", showChecklist);
-        document.getElementById("noteChecklistBox").hidden = !showChecklist;
-
-        this.renderChecklist(item);
-        this.renderPageStickers(item);
         this.updateEditorFooter(item);
       },
 
@@ -11147,6 +13194,13 @@
 
       updateEditorFooter(item) {
         if (!item) return;
+        if (this.mode === "todo") {
+          const total = item.items.length;
+          const done = item.items.filter((x) => x.done).length;
+          document.getElementById("noteMetaStats").textContent = `${done}/${total} việc hoàn thành`;
+          document.getElementById("noteSavedStamp").textContent = `Đã lưu · ${this.formatStamp(item.updatedAt)}`;
+          return;
+        }
         const words = item.content.trim() ? item.content.trim().split(/\s+/).length : 0;
         const chkTotal = item.checklist.length;
         const chkDone = item.checklist.filter((c) => c.done).length;
@@ -11162,18 +13216,25 @@
         const item = this.getActiveItem();
         if (!item) return;
         const parts = [];
-        if (this.mode === "diary") {
-          const mood = this.getBearMood(item.mood);
-          parts.push(`[${this.formatDateKeyShort(item.date)} · ${item.time} · ${mood.name}]`);
-        }
-        if (item.title.trim()) parts.push(item.title.trim());
-        if (item.content.trim()) parts.push(item.content.trim());
-        if (item.checklist.length > 0) {
-          parts.push(item.checklist.map((c) => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("\n"));
+        if (this.mode === "todo") {
+          if (item.title.trim()) parts.push(item.title.trim());
+          if (item.items.length > 0) {
+            parts.push(item.items.map((c) => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("\n"));
+          }
+        } else {
+          if (this.mode === "diary") {
+            const mood = this.getBearMood(item.mood);
+            parts.push(`[${this.formatDateKeyShort(item.date)} · ${item.time} · ${mood.name}]`);
+          }
+          if (item.title.trim()) parts.push(item.title.trim());
+          if (item.content.trim()) parts.push(item.content.trim());
+          if (item.checklist.length > 0) {
+            parts.push(item.checklist.map((c) => `${c.done ? "[x]" : "[ ]"} ${c.text}`).join("\n"));
+          }
         }
         const text = parts.join("\n\n");
         if (!text) {
-          showToast(this.mode === "diary" ? "Trang nhật ký đang trống" : "Ghi chú đang trống");
+          showToast(this.mode === "diary" ? "Trang nhật ký đang trống" : (this.mode === "todo" ? "Danh sách To-Do đang trống" : "Ghi chú đang trống"));
           return;
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -11190,6 +13251,306 @@
           document.body.removeChild(ta);
           showToast("Đã sao chép nội dung");
         }
+      }
+    };
+
+    const AvatarUI = {
+      backdrop: document.getElementById("avatarModal"),
+      activeCat: "outfit",
+      previewOverride: null,
+
+      getCatalogItem(cat, id) {
+        const list = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
+        return list.find((x) => x.id === id) || list[0] || null;
+      },
+
+      buildFigureSVG(override = null, opts = {}) {
+        const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
+        const eq = { ...av.equipped };
+        if (override && override.cat && override.itemId) {
+          eq[override.cat] = override.itemId;
+        }
+
+        const skin = APP_CONFIG.AVATAR_SKIN_TONES[av.skin] || APP_CONFIG.AVATAR_SKIN_TONES.milk;
+        const hairCol = APP_CONFIG.AVATAR_HAIR_COLORS[av.hairColor] || APP_CONFIG.AVATAR_HAIR_COLORS.choco;
+
+        const paintHair = (s) => String(s || "")
+          .replace(/__H_MAIN__/g, hairCol.main)
+          .replace(/__H_DARK__/g, hairCol.dark)
+          .replace(/__H_HI__/g, hairCol.hi);
+
+        const hairItem   = this.getCatalogItem("hair", eq.hair);
+        const outfitItem = this.getCatalogItem("outfit", eq.outfit);
+        const hatItem    = this.getCatalogItem("hat", eq.hat);
+        const eyesItem   = this.getCatalogItem("eyes", eq.eyes);
+        const noseItem   = this.getCatalogItem("nose", eq.nose);
+        const mouthItem  = this.getCatalogItem("mouth", eq.mouth);
+        const exprItem   = this.getCatalogItem("expr", eq.expr);
+        const makeupItem = this.getCatalogItem("makeup", eq.makeup);
+        const shoesItem  = this.getCatalogItem("shoes", eq.shoes);
+
+        const vb = opts.viewBox || "0 0 220 278";
+        const animate = opts.animate !== false;
+        const showShadow = opts.showShadow !== false;
+        const animCls = animate ? "avatar-anim-body" : "";
+
+        return `<svg viewBox="${vb}" fill="none" aria-label="Nhân vật nữ chibi">
+          ${showShadow ? `<ellipse cx="110" cy="260" rx="42" ry="7" fill="rgba(166, 146, 126, 0.24)"/>` : ""}
+          <g class="${animCls}">
+            ${hairItem ? paintHair(hairItem.back) : ""}
+            <rect x="88" y="208" width="13" height="43" rx="6" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
+            <rect x="119" y="208" width="13" height="43" rx="6" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
+            <path d="M84 152 L73 190 C71.5 194.5, 76 198, 80.5 196 C83.5 194.5, 85 191, 86 187 L93 158 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M136 152 L147 190 C148.5 194.5, 144 198, 139.5 196 C136.5 194.5, 135 191, 134 187 L127 158 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="103" y="131" width="14" height="19" rx="6" fill="${skin.shade}" stroke="#523B31" stroke-width="2"/>
+            <path d="M87 148 C96 144, 124 144, 133 148 L135 196 H85 Z" fill="${skin.fill}" stroke="#523B31" stroke-width="1.8"/>
+            ${shoesItem ? shoesItem.svg : ""}
+            ${outfitItem ? outfitItem.svg : ""}
+            <circle cx="71" cy="100" r="6.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
+            <circle cx="149" cy="100" r="6.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2"/>
+            <ellipse cx="110" cy="95" rx="39" ry="37.5" fill="${skin.fill}" stroke="#523B31" stroke-width="2.4"/>
+            ${makeupItem ? makeupItem.svg : ""}
+            ${eyesItem ? eyesItem.svg : ""}
+            ${noseItem ? noseItem.svg : ""}
+            ${mouthItem ? mouthItem.svg : ""}
+            ${hairItem ? paintHair(hairItem.front) : ""}
+            ${exprItem ? exprItem.svg : ""}
+            ${hatItem ? hatItem.svg : ""}
+          </g>
+        </svg>`;
+      },
+
+      getThumbViewBox(cat) {
+        if (cat === "outfit") return "52 132 116 112";
+        if (cat === "hair")   return "42 14 136 136";
+        if (cat === "hat")    return "42 4 136 106";
+        if (cat === "shoes")  return "66 218 88 48";
+        if (cat === "expr")   return "46 56 134 86";
+        return "66 68 88 68";
+      },
+
+      open() {
+        this.previewOverride = null;
+        this.renderModal();
+        this.backdrop.classList.add("open");
+        this.backdrop.setAttribute("aria-hidden", "false");
+      },
+
+      close() {
+        this.previewOverride = null;
+        this.backdrop.classList.remove("open");
+        this.backdrop.setAttribute("aria-hidden", "true");
+      },
+
+      refreshAll() {
+        const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
+
+        const topBadge = document.getElementById("avatarTopBadge");
+        if (topBadge) {
+          topBadge.innerHTML = this.buildFigureSVG(null, {
+            viewBox: "56 16 108 118",
+            animate: false,
+            showShadow: false
+          });
+        }
+
+        const deskWrap = document.getElementById("avatarDeskWidget");
+        const deskBtn = document.getElementById("btnAvatarDeskOpen");
+        const deskName = document.getElementById("avatarDeskName");
+        if (deskWrap && deskBtn) {
+          deskWrap.hidden = !av.showOnDesk;
+          if (av.showOnDesk) {
+            deskBtn.innerHTML = this.buildFigureSVG(null, { animate: true, showShadow: true });
+          }
+        }
+        if (deskName) deskName.textContent = av.name || "Bé Mây";
+
+        if (this.backdrop && this.backdrop.classList.contains("open")) {
+          this.renderModal();
+        }
+      },
+
+      renderModal() {
+        const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
+        const wallet = StorageModule.getStickerWallet();
+
+        const moneyPill = document.getElementById("avatarMoneyPill");
+        if (moneyPill) moneyPill.textContent = `🪙 ${PiggyBankUI.formatVND(wallet.available)}`;
+
+        const stage = document.getElementById("avatarStageFigure");
+        if (stage) {
+          stage.innerHTML = this.buildFigureSVG(this.previewOverride, { animate: true, showShadow: true });
+        }
+
+        const tryBadge = document.getElementById("avatarTryonBadge");
+        const tryText = document.getElementById("avatarTryonText");
+        if (tryBadge && tryText) {
+          if (this.previewOverride) {
+            const it = this.getCatalogItem(this.previewOverride.cat, this.previewOverride.itemId);
+            tryText.textContent = it ? `Thử: ${it.name}` : "Đang mặc thử";
+            tryBadge.hidden = false;
+          } else {
+            tryBadge.hidden = true;
+          }
+        }
+
+        const nameInput = document.getElementById("avatarNameInput");
+        if (nameInput && nameInput.value !== av.name) {
+          nameInput.value = av.name;
+        }
+
+        const deskToggle = document.getElementById("btnAvatarToggleDesk");
+        if (deskToggle) {
+          deskToggle.classList.toggle("active", Boolean(av.showOnDesk));
+          deskToggle.textContent = av.showOnDesk ? "📌 Đang hiện ở góc" : "📌 Hiện ở góc";
+        }
+
+        const hairRow = document.getElementById("avatarHairColorRow");
+        if (hairRow) {
+          hairRow.innerHTML = Object.entries(APP_CONFIG.AVATAR_HAIR_COLORS).map(([k, v]) => `
+            <button
+              type="button"
+              class="avatar-swatch ${k === av.hairColor ? "active" : ""}"
+              data-av-hair-color="${k}"
+              title="${v.name}"
+              style="--sw-bg:${v.main};"
+            ></button>
+          `).join("");
+          hairRow.querySelectorAll("[data-av-hair-color]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              StorageModule.updateAvatarMeta({ hairColor: btn.dataset.avHairColor });
+              this.refreshAll();
+            });
+          });
+        }
+
+        const skinRow = document.getElementById("avatarSkinColorRow");
+        if (skinRow) {
+          skinRow.innerHTML = Object.entries(APP_CONFIG.AVATAR_SKIN_TONES).map(([k, v]) => `
+            <button
+              type="button"
+              class="avatar-swatch ${k === av.skin ? "active" : ""}"
+              data-av-skin="${k}"
+              title="${v.name}"
+              style="--sw-bg:${v.fill};"
+            ></button>
+          `).join("");
+          skinRow.querySelectorAll("[data-av-skin]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              StorageModule.updateAvatarMeta({ skin: btn.dataset.avSkin });
+              this.refreshAll();
+            });
+          });
+        }
+
+        this.backdrop.querySelectorAll("[data-avatar-cat]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.avatarCat === this.activeCat);
+        });
+
+        const cat = this.activeCat;
+        const items = (APP_CONFIG.AVATAR_CATALOG && APP_CONFIG.AVATAR_CATALOG[cat]) || [];
+        const ownedSet = new Set((av.owned && av.owned[cat]) || []);
+        const equippedId = av.equipped ? av.equipped[cat] : null;
+        const vb = this.getThumbViewBox(cat);
+
+        const grid = document.getElementById("avatarGrid");
+        grid.innerHTML = items.map((item) => {
+          const isOwned = ownedSet.has(item.id);
+          const isEquipped = isOwned && equippedId === item.id;
+          const isTrying = Boolean(this.previewOverride && this.previewOverride.cat === cat && this.previewOverride.itemId === item.id);
+          const canBuy = !isOwned && wallet.available >= item.price;
+
+          const cardCls = isEquipped ? "owned equipped" : (isTrying ? "trying" : (isOwned ? "owned" : "locked"));
+          const priceTxt = isOwned ? (isEquipped ? "Đang dùng" : "Đã có") : (item.price === 0 ? "Miễn phí" : PiggyBankUI.formatCompactVND(item.price));
+          const reqCls = (isOwned || canBuy) ? "met" : "";
+
+          const thumbSVG = this.buildFigureSVG({ cat, itemId: item.id }, {
+            viewBox: vb,
+            animate: false,
+            showShadow: false
+          });
+
+          let actionHTML = "";
+          if (isEquipped) {
+            actionHTML = `<button type="button" class="sticker-action-btn equipped-btn" disabled>✓ Đang mặc</button>`;
+          } else if (isOwned) {
+            actionHTML = `<button type="button" class="sticker-action-btn equip-btn" data-av-equip="${escapeHTML(item.id)}">Mặc ngay</button>`;
+          } else if (canBuy) {
+            actionHTML = `<button type="button" class="sticker-action-btn buy-ready" data-av-buy="${escapeHTML(item.id)}">Mua · ${PiggyBankUI.formatCompactVND(item.price)}</button>`;
+          } else {
+            actionHTML = `<button type="button" class="sticker-action-btn locked-btn" data-av-try="${escapeHTML(item.id)}" title="Bấm để mặc thử trên nhân vật">${isTrying ? "Đang thử" : "Mặc thử"}</button>`;
+          }
+
+          return `
+            <div class="avatar-item-card ${cardCls}">
+              <button type="button" class="avatar-thumb-btn" data-av-preview="${escapeHTML(item.id)}" title="${isOwned ? "Bấm để mặc ngay" : "Bấm để mặc thử xem trước"}">
+                ${thumbSVG}
+              </button>
+              <div class="avatar-item-name">${escapeHTML(item.name)}</div>
+              <div class="avatar-item-style">${escapeHTML(item.style || "")}</div>
+              <div class="sticker-req ${reqCls}">${priceTxt}</div>
+              ${actionHTML}
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-av-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.avPreview;
+            if (ownedSet.has(id)) {
+              this.previewOverride = null;
+              StorageModule.equipAvatarItem(cat, id);
+              this.refreshAll();
+            } else {
+              this.previewOverride = { cat, itemId: id };
+              this.renderModal();
+            }
+          });
+        });
+
+        grid.querySelectorAll("[data-av-try]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            this.previewOverride = { cat, itemId: btn.dataset.avTry };
+            this.renderModal();
+            showToast("Đang mặc thử · Học thêm để mua nhé!");
+          });
+        });
+
+        grid.querySelectorAll("[data-av-equip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            this.previewOverride = null;
+            StorageModule.equipAvatarItem(cat, btn.dataset.avEquip);
+            this.refreshAll();
+          });
+        });
+
+        grid.querySelectorAll("[data-av-buy]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const res = StorageModule.buyAvatarItem(cat, btn.dataset.avBuy);
+            if (res.ok) {
+              this.previewOverride = null;
+              this.refreshAll();
+              StickerShopUI.refreshAll();
+              showToast(`Đã mua & mặc "${res.item.name}" cho bé!`);
+            } else {
+              showToast(res.reason);
+            }
+          });
+        });
+      },
+
+      randomizeOwned() {
+        const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
+        Object.keys(av.owned).forEach((cat) => {
+          const list = av.owned[cat] || [];
+          if (list.length > 0) {
+            av.equipped[cat] = list[Math.floor(Math.random() * list.length)];
+          }
+        });
+        this.previewOverride = null;
+        StorageModule.save();
+        this.refreshAll();
+        showToast("Đã phối nhanh một bộ dễ thương!");
       }
     };
 
@@ -11518,6 +13879,9 @@
         this.renderBoardStickers();
         if (this.backdrop.classList.contains("open")) {
           this.renderModal();
+        }
+        if (typeof AvatarUI !== "undefined") {
+          AvatarUI.refreshAll();
         }
       },
 
@@ -12255,7 +14619,46 @@
       });
 
       // Modal Cửa hàng Văn Phòng Phẩm & Sticker
-      document.getElementById("btnOpenStickers").addEventListener("click", () => StickerShopUI.open());
+            // Modal Tủ Đồ Nhân Vật Nữ
+      document.getElementById("btnOpenAvatar").addEventListener("click", () => AvatarUI.open());
+      document.getElementById("btnAvatarDeskOpen").addEventListener("click", () => AvatarUI.open());
+      document.getElementById("btnCloseAvatarModal").addEventListener("click", () => AvatarUI.close());
+      document.getElementById("avatarModal").addEventListener("click", (e) => {
+        if (e.target.id === "avatarModal") AvatarUI.close();
+      });
+      document.querySelectorAll("[data-avatar-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          AvatarUI.activeCat = btn.dataset.avatarCat;
+          AvatarUI.previewOverride = null;
+          AvatarUI.renderModal();
+        });
+      });
+      document.getElementById("btnAvatarResetTry").addEventListener("click", () => {
+        AvatarUI.previewOverride = null;
+        AvatarUI.renderModal();
+      });
+      document.getElementById("avatarNameInput").addEventListener("input", (e) => {
+        StorageModule.updateAvatarMeta({ name: e.target.value });
+        const dn = document.getElementById("avatarDeskName");
+        if (dn) dn.textContent = StorageModule.state.avatar.name;
+      });
+      document.getElementById("btnAvatarToggleDesk").addEventListener("click", () => {
+        const next = !(StorageModule.state.avatar && StorageModule.state.avatar.showOnDesk);
+        StorageModule.updateAvatarMeta({ showOnDesk: next });
+        AvatarUI.refreshAll();
+        showToast(next ? "Đã đặt bé ở góc màn hình" : "Đã ẩn bé khỏi góc màn hình");
+      });
+      document.getElementById("btnHideAvatarDesk").addEventListener("click", (e) => {
+        e.stopPropagation();
+        StorageModule.updateAvatarMeta({ showOnDesk: false });
+        AvatarUI.refreshAll();
+        showToast("Đã ẩn bé · Có thể bật lại trong Tủ Đồ Nhân Vật");
+      });
+      document.getElementById("btnAvatarRandom").addEventListener("click", () => {
+        AvatarUI.randomizeOwned();
+      });
+
+document.getElementById("btnOpenStickers").addEventListener("click", () => StickerShopUI.open());
       document.getElementById("btnCloseStickerModal").addEventListener("click", () => StickerShopUI.close());
       document.querySelectorAll("[data-shop-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -12312,10 +14715,13 @@
         btn.addEventListener("click", () => {
           NotesModalUI.filter = btn.dataset.notesFilter;
           const visible = NotesModalUI.getFilteredItems();
-          const curActive = NotesModalUI.mode === "diary" ? NotesModalUI.activeDiaryId : NotesModalUI.activeNoteId;
+          const curActive = NotesModalUI.mode === "diary"
+            ? NotesModalUI.activeDiaryId
+            : (NotesModalUI.mode === "todo" ? NotesModalUI.activeTodoId : NotesModalUI.activeNoteId);
           if (!visible.some((n) => n.id === curActive)) {
             const firstId = visible.length > 0 ? visible[0].id : null;
             if (NotesModalUI.mode === "diary") NotesModalUI.activeDiaryId = firstId;
+            else if (NotesModalUI.mode === "todo") NotesModalUI.activeTodoId = firstId;
             else NotesModalUI.activeNoteId = firstId;
           }
           NotesModalUI.render();
@@ -12341,9 +14747,12 @@
       document.getElementById("notePaperStyleSelect").addEventListener("change", (e) => {
         const updated = NotesModalUI.updateActiveItem({ paperStyle: e.target.value });
         if (updated) {
-          document.getElementById("noteBodyField").className = `note-body-field paper-${updated.paperStyle}`;
-          const slimPaper = document.getElementById("noteSlimPaperText");
-          if (slimPaper) slimPaper.textContent = NotesModalUI.PAPER_LABELS[updated.paperStyle] || "Giấy kẻ ngang";
+          if (NotesModalUI.mode === "todo") {
+            document.getElementById("todoItemsList").className = `todo-items-list paper-${updated.paperStyle}`;
+          } else {
+            document.getElementById("noteBodyField").className = `note-body-field paper-${updated.paperStyle}`;
+          }
+          NotesModalUI.renderEditor();
         }
       });
       document.getElementById("noteTitleField").addEventListener("input", (e) => {
@@ -12391,7 +14800,41 @@
         const updated = NotesModalUI.updateActiveItem({ font: fontKey });
         if (updated) {
           NotesModalUI.applyNoteFont(updated.font);
+          NotesModalUI.renderEditor();
         }
+      });
+      document.getElementById("todoAddForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("todoAddInput");
+        const val = inp.value.trim();
+        if (!val) return;
+        let cur = NotesModalUI.getActiveItem();
+        if (!cur || NotesModalUI.mode !== "todo") return;
+        const newItem = {
+          id: `tdi_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          text: val,
+          richHtml: "",
+          done: false
+        };
+        const updated = NotesModalUI.updateActiveItem({ items: [...cur.items, newItem] });
+        inp.value = "";
+        NotesModalUI.renderSidebar();
+        NotesModalUI.renderTodoStage(updated);
+        NotesModalUI.updateEditorFooter(updated);
+        inp.focus();
+      });
+      document.getElementById("btnTodoClearDone").addEventListener("click", () => {
+        const cur = NotesModalUI.getActiveItem();
+        if (!cur || NotesModalUI.mode !== "todo") return;
+        const next = cur.items.filter((x) => !x.done);
+        const updated = NotesModalUI.updateActiveItem({ items: next });
+        NotesModalUI.renderSidebar();
+        NotesModalUI.renderTodoStage(updated);
+        NotesModalUI.updateEditorFooter(updated);
+        showToast("Đã dọn các việc hoàn thành");
+      });
+      document.getElementById("todoItemsList").addEventListener("scroll", () => {
+        NotesModalUI.hideHighlightFloat();
       });
       document.getElementById("appFontSelect").addEventListener("change", (e) => {
         const fontKey = APP_CONFIG.FONT_PRESETS[e.target.value] ? e.target.value : "default";
@@ -12443,12 +14886,18 @@
       document.getElementById("btnDeleteNote").addEventListener("click", () => {
         const cur = NotesModalUI.getActiveItem();
         if (!cur) return;
-        const msg = NotesModalUI.mode === "diary" ? "Xóa trang nhật ký này?" : "Xóa ghi chú này?";
+        const msg = NotesModalUI.mode === "diary"
+          ? "Xóa trang nhật ký này?"
+          : (NotesModalUI.mode === "todo" ? "Xóa danh sách To-Do này?" : "Xóa ghi chú này?");
         if (confirm(msg)) {
           if (NotesModalUI.mode === "diary") {
             StorageModule.deleteDiaryEntry(cur.id);
             const remaining = NotesModalUI.getFilteredItems();
             NotesModalUI.activeDiaryId = remaining.length > 0 ? remaining[0].id : null;
+          } else if (NotesModalUI.mode === "todo") {
+            StorageModule.deleteTodoList(cur.id);
+            const remaining = NotesModalUI.getFilteredItems();
+            NotesModalUI.activeTodoId = remaining.length > 0 ? remaining[0].id : null;
           } else {
             StorageModule.deleteNote(cur.id);
             const remaining = NotesModalUI.getFilteredItems();
@@ -12456,8 +14905,9 @@
           }
           NotesModalUI.forceChecklistVisible = false;
           NotesModalUI.selectedPageStkUid = null;
+          NotesModalUI.hideHighlightFloat();
           NotesModalUI.render();
-          showToast(NotesModalUI.mode === "diary" ? "Đã xóa trang nhật ký" : "Đã xóa ghi chú");
+          showToast(NotesModalUI.mode === "diary" ? "Đã xóa trang nhật ký" : (NotesModalUI.mode === "todo" ? "Đã xóa danh sách To-Do" : "Đã xóa ghi chú"));
         }
       });
 
@@ -12571,12 +15021,16 @@
           if (e.key === "Escape") StickerShopUI.close();
           return;
         }
+        if (AvatarUI.backdrop.classList.contains("open")) {
+          if (e.key === "Escape") AvatarUI.close();
+          return;
+        }
         if (StickerShopUI.selectedUid && e.key === "Escape") {
           StickerShopUI.deselectBoardSticker();
           return;
         }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        if (tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable)) return;
 
         if (e.code === "Space") {
           e.preventDefault();

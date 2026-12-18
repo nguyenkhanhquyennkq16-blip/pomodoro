@@ -101,22 +101,14 @@
       margin: 0 auto;
     }
 
-    /* Thanh tiêu đề sổ tay: cột trái chứa nút, cột phải là góc riêng của Bé Mây */
+    /* Thanh tiêu đề sổ tay gọn gàng trên cùng */
     .topbar {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px 14px;
       margin-bottom: 18px;
-    }
-
-    .topbar-nav-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 9px;
-      flex: 1;
-      min-width: 0;
     }
 
     .topbar-left {
@@ -820,31 +812,57 @@
     }
 
     /* =========================================================================
-       PHẦN SỔ NHẬT KÝ (NGÀY / TUẦN / THÁNG)
+       PHẦN SỔ NHẬT KÝ (NGÀY / TUẦN / THÁNG) + GÓC BÉ MÂY CÂN XỨNG
        ========================================================================= */
-    .journal-header {
+    .journal-hero-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .journal-hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 9px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .journal-hero-right {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .journal-period-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
     }
 
     .view-tabs {
       display: inline-flex;
       background: #F4EFE6;
-      padding: 4px;
+      padding: 3.5px;
       border-radius: 10px;
-      gap: 4px;
+      gap: 3px;
     }
 
     .view-tab {
       border: none;
       background: transparent;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 5.5px 12px;
+      border-radius: 7.5px;
+      font-size: 0.81rem;
       font-weight: 700;
       color: var(--ink-sub);
     }
@@ -855,32 +873,58 @@
       box-shadow: 0 2px 5px rgba(82, 59, 49, 0.07);
     }
 
-    .period-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
     .period-nav-group {
       display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+      max-width: 100%;
+    }
+
+    .period-arrow-btn {
+      padding: 3px 9px;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      min-height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .period-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .journal-sub-actions {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
 
-    .period-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--ink-main);
+    .journal-date-input {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      height: 30px;
+      width: auto;
+      border-radius: 8px;
+    }
+
+    .journal-quick-btn {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      height: 30px;
+      border-radius: 8px;
     }
 
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 9px;
+      margin-bottom: 13px;
     }
 
     @media (max-width: 560px) {
@@ -893,19 +937,20 @@
       background: #FAF6F0;
       border: 1px solid var(--card-border);
       border-radius: var(--radius-md);
-      padding: 11px 12px;
+      padding: 9px 11px;
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--ink-sub);
       margin-bottom: 3px;
     }
 
     .stat-value {
-      font-size: 1.02rem;
+      font-size: 0.94rem;
       font-weight: 700;
+      line-height: 1.3;
       color: var(--ink-main);
     }
 
@@ -4624,16 +4669,16 @@
     .avatar-desk-widget {
       position: relative;
       flex-shrink: 0;
-      width: 218px;
-      padding: 6px 8px 7px;
+      width: 194px;
+      padding: 5px 6px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      border-radius: 18px;
-      background: rgba(255, 253, 249, 0.86);
+      border-radius: 16px;
+      background: rgba(255, 253, 249, 0.9);
       border: 1.5px dashed rgba(166, 146, 126, 0.42);
-      box-shadow: 0 5px 16px rgba(74, 53, 37, 0.065);
+      box-shadow: 0 4px 12px rgba(74, 53, 37, 0.055);
       user-select: none;
       transition: background-color 0.28s ease, border-color 0.28s ease, width 0.22s ease;
     }
@@ -4659,12 +4704,12 @@
 
     .avatar-desk-stage {
       position: relative;
-      width: 198px;
-      height: 126px;
+      width: 180px;
+      height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 13px;
+      border-radius: 11px;
       overflow: hidden;
       background: #FBF7F0;
       border: 1px solid rgba(166, 146, 126, 0.22);
@@ -4691,11 +4736,11 @@
     /* Bong bóng thoại động viên thông minh (kem ấm viền nâu, thoáng, không bị cắt mép) */
     .avatar-speech-bubble {
       position: absolute;
-      top: 16px;
-      right: calc(100% + 12px);
-      z-index: 32;
+      top: 12px;
+      right: calc(100% + 10px);
+      z-index: 42;
       width: max-content;
-      max-width: min(226px, calc(100vw - 248px));
+      max-width: min(214px, calc(100vw - 230px));
       padding: 8px 12px;
       border-radius: 14px;
       background: #FFFDF6;
@@ -4947,34 +4992,66 @@
       display: none;
     }
 
-    /* Tự động thu gọn mượt mà khi thu nhỏ cửa sổ để không đè lên thanh nút */
-    @media (max-width: 960px) {
+    /* Tự động co giãn cân xứng trong thẻ Sổ Nhật Ký ở mọi kích cỡ màn hình */
+    @media (max-width: 1020px) and (min-width: 881px) {
       .avatar-desk-widget {
-        width: 186px;
-        padding: 5px 6px 6px;
+        width: 172px;
+        padding: 4px 5px 5px;
       }
       .avatar-desk-stage {
-        width: 170px;
-        height: 110px;
+        width: 160px;
+        height: 100px;
+      }
+      .period-title {
+        font-size: 0.84rem;
       }
     }
 
-    @media (max-width: 760px) {
-      .topbar {
+    @media (max-width: 560px) {
+      .journal-hero-row {
         flex-direction: column;
         align-items: stretch;
         gap: 10px;
       }
+      .journal-hero-right {
+        justify-content: center;
+      }
       .avatar-desk-widget {
-        align-self: flex-end;
-        width: 184px;
+        width: 190px;
       }
       .avatar-desk-stage {
-        width: 168px;
-        height: 108px;
+        width: 176px;
+        height: 110px;
       }
       .avatar-desk-hide {
         opacity: 0.88;
+      }
+      .avatar-speech-bubble {
+        top: auto;
+        bottom: calc(100% + 9px);
+        left: 50%;
+        right: auto;
+        max-width: min(230px, calc(100vw - 44px));
+        transform: translate(-50%, 6px) scale(0.92);
+      }
+      .avatar-speech-bubble.show {
+        transform: translate(-50%, 0) scale(1);
+      }
+      .avatar-speech-bubble::before {
+        top: 100%;
+        left: 50%;
+        right: auto;
+        margin-left: -7px;
+        border-width: 8px 7px 0 7px;
+        border-color: #523B31 transparent transparent transparent;
+      }
+      .avatar-speech-bubble::after {
+        top: calc(100% - 2px);
+        left: 50%;
+        right: auto;
+        margin-left: -5.5px;
+        border-width: 6.5px 5.5px 0 5.5px;
+        border-color: #FFFDF6 transparent transparent transparent;
       }
     }
 
@@ -5317,8 +5394,7 @@
        ========================================================================= -->
   <div class="app-shell">
     <header class="topbar">
-      <div class="topbar-nav-col">
-        <div class="topbar-left">
+      <div class="topbar-left">
         <button type="button" class="brand brand-btn" id="btnOpenSrs" title="Mở Spaced Repetition">
           <div class="brand-badge" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -5388,29 +5464,11 @@
         </button>
       </div>
 
-        <div class="topbar-actions" role="toolbar" aria-label="Thao tác nhanh">
-          <button class="btn-top-mini accent" id="btnManualAdd" title="Ghi thêm phiên học thủ công">+ Phiên</button>
-          <button class="btn-top-mini" id="btnExport" title="Xuất sao lưu (.json)">↓ Lưu</button>
-          <button class="btn-top-mini" id="btnImport" title="Nhập sao lưu (.json)">↑ Nhập</button>
-          <input type="file" id="importFileInput" accept="application/json" hidden />
-        </div>
-      </div>
-
-      <!-- Nút khôi phục nhỏ chỉ hiện khi bạn chủ động bấm ẩn Bé Mây -->
-      <button type="button" class="avatar-desk-restore-btn" id="btnRestoreAvatarDesk" hidden title="Hiện lại Bé Mây ở góc trên bên phải">✨ Hiện Bé Mây</button>
-
-      <!-- Góc Bé Mây đặt ở vùng trống phía trên bên phải (có bong bóng thoại & hiệu ứng tương tác) -->
-      <div class="avatar-desk-widget" id="avatarDeskWidget" data-pomo-state="idle" data-break-activity="none">
-        <div class="avatar-speech-bubble" id="avatarSpeechBubble" role="status" aria-live="polite"></div>
-        <div class="avatar-burst-layer" id="avatarBurstLayer" aria-hidden="true"></div>
-        <button type="button" class="avatar-desk-hide" id="btnHideAvatarDesk" title="Ẩn bé khỏi góc màn hình">✕</button>
-        <div class="avatar-desk-stage">
-          <button type="button" class="avatar-desk-btn" id="btnAvatarDeskOpen" title="Bấm vào Bé Mây để trò chuyện · Đổi hành động khi nghỉ!"></button>
-        </div>
-        <div class="avatar-desk-footer">
-          <button type="button" class="avatar-desk-name" id="avatarDeskName" title="Bấm để mở Tủ Đồ thay trang phục">Bé Mây</button>
-          <button type="button" class="avatar-desk-status-tag" id="avatarDeskStatusTag" title="Trạng thái hiện tại">Đứng chờ</button>
-        </div>
+      <div class="topbar-actions" role="toolbar" aria-label="Thao tác nhanh">
+        <button class="btn-top-mini accent" id="btnManualAdd" title="Ghi thêm phiên học thủ công">+ Phiên</button>
+        <button class="btn-top-mini" id="btnExport" title="Xuất sao lưu (.json)">↓ Lưu</button>
+        <button class="btn-top-mini" id="btnImport" title="Nhập sao lưu (.json)">↑ Nhập</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
       </div>
     </header>
 
@@ -5532,13 +5590,34 @@
 
       <!-- CỘT PHẢI: SỔ NHẬT KÝ NGÀY / TUẦN / THÁNG -->
       <section class="paper-card journal-card" aria-label="Sổ nhật ký học tập">
-        <div class="journal-header">
-          <div class="view-tabs" role="tablist">
-            <button class="view-tab active" data-view="day">Ngày</button>
-            <button class="view-tab" data-view="week">Tuần</button>
-            <button class="view-tab" data-view="month">Tháng</button>
+        <div class="journal-hero-row">
+          <div class="journal-hero-left">
+            <div class="view-tabs" role="tablist">
+              <button class="view-tab active" data-view="day">Ngày</button>
+              <button class="view-tab" data-view="week">Tuần</button>
+              <button class="view-tab" data-view="month">Tháng</button>
+            </div>
+            <div id="journalPeriodSlot" class="journal-period-slot"></div>
           </div>
-          <div id="journalExtraAction"></div>
+
+          <div class="journal-hero-right">
+            <!-- Nút khôi phục nhỏ chỉ hiện khi bạn chủ động bấm ẩn Bé Mây -->
+            <button type="button" class="avatar-desk-restore-btn" id="btnRestoreAvatarDesk" hidden title="Hiện lại Bé Mây trong góc sổ">✨ Hiện Bé Mây</button>
+
+            <!-- Góc học tập mini của Bé Mây đặt gọn gàng ngay bên phải mục Ngày/Tuần/Tháng -->
+            <div class="avatar-desk-widget" id="avatarDeskWidget" data-pomo-state="idle" data-break-activity="none">
+              <div class="avatar-speech-bubble" id="avatarSpeechBubble" role="status" aria-live="polite"></div>
+              <div class="avatar-burst-layer" id="avatarBurstLayer" aria-hidden="true"></div>
+              <button type="button" class="avatar-desk-hide" id="btnHideAvatarDesk" title="Ẩn bé khỏi góc sổ">✕</button>
+              <div class="avatar-desk-stage">
+                <button type="button" class="avatar-desk-btn" id="btnAvatarDeskOpen" title="Bấm vào Bé Mây để trò chuyện · Đổi hành động khi nghỉ!"></button>
+              </div>
+              <div class="avatar-desk-footer">
+                <button type="button" class="avatar-desk-name" id="avatarDeskName" title="Bấm để mở Tủ Đồ thay trang phục">Bé Mây</button>
+                <button type="button" class="avatar-desk-status-tag" id="avatarDeskStatusTag" title="Trạng thái hiện tại">Đứng chờ</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Nội dung từng tab được render động bởi JournalUI -->
@@ -13206,15 +13285,15 @@
         });
 
         const body = document.getElementById("journalBody");
-        const extra = document.getElementById("journalExtraAction");
-        extra.innerHTML = "";
+        const periodSlot = document.getElementById("journalPeriodSlot");
+        if (periodSlot) periodSlot.innerHTML = "";
 
         if (this.view === "day") {
-          this.renderDayView(body, extra);
+          this.renderDayView(body, periodSlot);
         } else if (this.view === "week") {
-          this.renderWeekView(body);
+          this.renderWeekView(body, periodSlot);
         } else {
-          this.renderMonthView(body);
+          this.renderMonthView(body, periodSlot);
         }
       },
 
@@ -13278,9 +13357,19 @@
         const streak = StorageModule.calculateStreak();
         const isToday = this.selectedDate === TimeUtils.toDateKey();
 
-        extraSlot.innerHTML = `
-          <input type="date" id="dayDatePicker" class="text-input" style="padding:6px 10px; font-size:0.84rem; width:auto;" value="${this.selectedDate}" />
-        `;
+        if (extraSlot) {
+          extraSlot.innerHTML = `
+            <div class="period-nav-group">
+              <button class="btn period-arrow-btn" id="btnPrevDay" aria-label="Ngày trước">←</button>
+              <span class="period-title">${TimeUtils.formatVietnameseDate(this.selectedDate)}</span>
+              <button class="btn period-arrow-btn" id="btnNextDay" aria-label="Ngày sau">→</button>
+            </div>
+            <div class="journal-sub-actions">
+              <input type="date" id="dayDatePicker" class="text-input journal-date-input" value="${this.selectedDate}" aria-label="Chọn ngày" />
+              ${!isToday ? `<button class="btn journal-quick-btn" id="btnGoToday">Hôm nay</button>` : ""}
+            </div>
+          `;
+        }
 
         // Tổng hợp thời gian theo từng môn trong ngày + pill Nghỉ gọn ở cuối (nếu có)
         const bySubject = new Map();
@@ -13324,15 +13413,6 @@
              </div>`;
 
         container.innerHTML = `
-          <div class="period-nav">
-            <div class="period-nav-group">
-              <button class="btn btn-sm" id="btnPrevDay">←</button>
-              <span class="period-title">${TimeUtils.formatVietnameseDate(this.selectedDate)}</span>
-              <button class="btn btn-sm" id="btnNextDay">→</button>
-            </div>
-            ${!isToday ? `<button class="btn btn-sm" id="btnGoToday">Hôm nay</button>` : ""}
-          </div>
-
           <div class="stats-strip">
             <div class="stat-box">
               <div class="stat-label">Tổng thời gian ngày</div>
@@ -13434,7 +13514,7 @@
         });
       },
 
-      renderWeekView(container) {
+      renderWeekView(container, periodSlot) {
         const dayNames = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
         const todayKey = TimeUtils.toDateKey();
         const days = [];
@@ -13459,16 +13539,20 @@
         const maxSec = Math.max(60, ...days.map((d) => d.seconds));
         const rangeLabel = `${days[0].shortDate} – ${days[6].shortDate}/${TimeUtils.parseDateKey(days[6].dateKey).getFullYear()}`;
 
-        container.innerHTML = `
-          <div class="period-nav">
+        if (periodSlot) {
+          periodSlot.innerHTML = `
             <div class="period-nav-group">
-              <button class="btn btn-sm" id="btnPrevWeek">←</button>
+              <button class="btn period-arrow-btn" id="btnPrevWeek" aria-label="Tuần trước">←</button>
               <span class="period-title">Tuần ${rangeLabel}</span>
-              <button class="btn btn-sm" id="btnNextWeek">→</button>
+              <button class="btn period-arrow-btn" id="btnNextWeek" aria-label="Tuần sau">→</button>
             </div>
-            <button class="btn btn-sm" id="btnThisWeek">Tuần này</button>
-          </div>
+            <div class="journal-sub-actions">
+              <button class="btn journal-quick-btn" id="btnThisWeek">Tuần này</button>
+            </div>
+          `;
+        }
 
+        container.innerHTML = `
           <div class="stats-strip">
             <div class="stat-box">
               <div class="stat-label">Tổng thời gian tuần</div>
@@ -13526,7 +13610,7 @@
         });
       },
 
-      renderMonthView(container) {
+      renderMonthView(container, periodSlot) {
         const y = this.monthYear;
         const m = this.monthIndex;
         const firstDay = new Date(y, m, 1);
@@ -13570,16 +13654,20 @@
           `);
         }
 
-        container.innerHTML = `
-          <div class="period-nav">
+        if (periodSlot) {
+          periodSlot.innerHTML = `
             <div class="period-nav-group">
-              <button class="btn btn-sm" id="btnPrevMonth">←</button>
+              <button class="btn period-arrow-btn" id="btnPrevMonth" aria-label="Tháng trước">←</button>
               <span class="period-title">Tháng ${m + 1} / ${y}</span>
-              <button class="btn btn-sm" id="btnNextMonth">→</button>
+              <button class="btn period-arrow-btn" id="btnNextMonth" aria-label="Tháng sau">→</button>
             </div>
-            <button class="btn btn-sm" id="btnThisMonth">Tháng này</button>
-          </div>
+            <div class="journal-sub-actions">
+              <button class="btn journal-quick-btn" id="btnThisMonth">Tháng này</button>
+            </div>
+          `;
+        }
 
+        container.innerHTML = `
           <div class="stats-strip">
             <div class="stat-box">
               <div class="stat-label">Tổng thời gian tháng</div>
@@ -17808,7 +17896,7 @@
         e.stopPropagation();
         StorageModule.updateAvatarMeta({ showOnDesk: false });
         AvatarUI.refreshAll();
-        showToast("Đã ẩn bé · Bấm 'Hiện Bé Mây' góc trên phải để mở lại");
+        showToast("Đã ẩn bé · Bấm 'Hiện Bé Mây' trong góc sổ để mở lại");
       });
       const btnRestoreDesk = document.getElementById("btnRestoreAvatarDesk");
       if (btnRestoreDesk) {

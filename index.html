@@ -16917,8 +16917,7 @@
                   stroke="${hairCol.dark}" stroke-width="1.5" stroke-linecap="round" opacity="0.58" fill="none"/>
             <path d="M98 33 C84 44, 73 59, 64 81 M122 33 C136 44, 147 59, 156 81 M89 45 C78 56, 70 69, 63 86 M131 45 C142 56, 150 69, 157 86 M103 42 C93 52, 83 64, 75 79 M117 42 C127 52, 137 64, 145 79"
                   stroke="${hairCol.dark}" stroke-width="1.25" stroke-linecap="round" opacity="0.40" fill="none"/>
-            <path d="M68 50 C81 39.5, 95 38.5, 105 44.5 M152 50 C139 39.5, 125 38.5, 115 44.5"
-                  stroke="url(#${glossId})" stroke-width="4.8" stroke-linecap="round" opacity="0.66" fill="none"/>
+
             ${crownBraidOverlay}
           `;
         }
@@ -16949,10 +16948,7 @@
                   stroke="${hairCol.dark}" stroke-width="1.5" stroke-linecap="round" opacity="0.58" fill="none"/>
             <path d="M95 34 C81 45, 71 60, 66 80 M126 34 C140 45, 149 60, 154 80 M103 45 C92 55, 83 68, 76 82 M118 45 C129 55, 138 68, 144 82 M85 38 C72 51, 63 68, 59 90 M136 38 C149 51, 157 68, 161 90"
                   stroke="${hairCol.dark}" stroke-width="1.3" stroke-linecap="round" opacity="0.40" fill="none"/>
-            <path d="M70 54 C80 44, 92 43, 101 48 M150 54 C140 44, 128 43, 119 48"
-                  stroke="url(#${glossId})" stroke-width="5.2" stroke-linecap="round" opacity="0.72" fill="none"/>
-            <ellipse cx="83" cy="63" rx="5.2" ry="2.4" transform="rotate(-18 83 63)" fill="#FFFDF9" opacity="0.48"/>
-            <ellipse cx="137" cy="63" rx="5.0" ry="2.3" transform="rotate(18 137 63)" fill="#FFFDF9" opacity="0.46"/>
+
           `;
         }
 
@@ -16984,8 +16980,7 @@
                   stroke="${hairCol.dark}" stroke-width="1.45" stroke-linecap="round" opacity="0.58" fill="none"/>
             <path d="M95 44 C107 58, 123 70, 145 79 M104 39 C117 52, 133 64, 151 74 M114 35 C128 47, 143 60, 158 78 M87 45 C79 56, 73 67, 67 80"
                   stroke="${hairCol.dark}" stroke-width="1.25" stroke-linecap="round" opacity="0.40" fill="none"/>
-            <path d="M72 52 C88 41, 114 41, 144 54"
-                  stroke="url(#${glossId})" stroke-width="4.8" stroke-linecap="round" opacity="0.64" fill="none"/>
+
           `;
         }
 
@@ -17039,10 +17034,7 @@
                    M108.5 48.0 C107.2 60.5, 106.2 73.5, 106.8 84.5
                    M121.0 48.5 C124.2 60.0, 126.5 72.5, 128.0 83.2"
                 stroke="${hairCol.dark}" stroke-width="1.2" stroke-linecap="round" opacity="0.40" fill="none"/>
-          <path d="M71 58.5 C86 49.5, 102 48.0, 114 50.8 C126 53.5, 139 53.5, 150 59.5"
-                stroke="url(#${glossId})" stroke-width="5.0" stroke-linecap="round" opacity="0.68" fill="none"/>
-          <path d="M84 65.5 C94 61.5, 106 61.0, 116 62.5"
-                stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" opacity="0.45" fill="none"/>
+
         `;
       },
 
@@ -17072,6 +17064,9 @@
         if (isWavy) {
           return `
             <g class="bm-face-framing-locks">
+              <!-- Bóng đổ mềm tách lớp của 2 lọn chữ S lên má & nền tóc sau -->
+              <path d="M64.0 80.0 C58.2 95.5, 59.0 113.5, 66.5 128.5 C70.5 136.5, 76.8 142.0, 83.8 142.2 C78.5 137.8, 74.5 131.5, 71.8 123.2 C68.0 111.5, 67.4 98.0, 70.4 83.2 Z" fill="${ink}" opacity="0.14"/>
+              <path d="M156.0 80.0 C161.8 95.5, 161.0 113.5, 153.5 128.5 C149.5 136.5, 143.2 142.0, 136.2 142.2 C141.5 137.8, 145.5 131.5, 148.2 123.2 C152.0 111.5, 152.6 98.0, 149.6 83.2 Z" fill="${ink}" opacity="0.14"/>
               <path d="M62.0 74.0 C55.5 90.0, 56.2 110.0, 64.2 126.5 C68.5 135.2, 75.5 141.2, 83.2 141.5 C77.5 137.0, 73.2 130.5, 70.2 121.8 C66.2 110.0, 65.5 96.5, 68.8 81.5 Z"
                     fill="url(#${gId})" stroke="none"/>
               <path d="M68.8 81.5 C65.5 96.5, 66.2 110.0, 70.2 121.8 C73.2 130.5, 77.5 137.0, 83.2 141.5 C75.5 141.2, 68.5 135.2, 64.2 126.5 C58.8 115.5, 57.0 102.5, 59.2 88.5"
@@ -17091,6 +17086,9 @@
 
         return `
           <g class="bm-face-framing-locks">
+            <!-- Bóng đổ mềm tách lớp của 2 lọn chữ S lên má & nền tóc sau -->
+            <path d="M64.0 81.0 C59.2 96.5, 60.2 116.0, 67.2 130.5 C71.2 138.2, 77.2 142.2, 83.4 141.2 C78.8 137.2, 74.8 131.0, 71.6 122.8 C67.2 111.2, 66.8 97.2, 69.8 83.2 Z" fill="${ink}" opacity="0.14"/>
+            <path d="M156.0 81.0 C160.8 96.5, 159.8 116.0, 152.8 130.5 C148.8 138.2, 142.8 142.2, 136.6 141.2 C141.2 137.2, 145.2 131.0, 148.4 122.8 C152.8 111.2, 153.2 97.2, 150.2 83.2 Z" fill="${ink}" opacity="0.14"/>
             <path d="M62.2 76.0 C57.0 92.5, 58.0 113.5, 65.5 129.0 C69.8 137.2, 76.2 141.5, 82.8 140.5 C77.8 136.5, 73.5 130.2, 70.2 121.8 C65.5 109.8, 65.0 95.5, 68.4 81.5 Z"
                   fill="url(#${gId})" stroke="none"/>
             <path d="M68.4 81.5 C65.0 95.5, 65.5 109.8, 70.2 121.8 C73.5 130.2, 77.8 136.5, 82.8 140.5 C76.2 141.5, 69.8 137.2, 65.5 129.0 C60.5 118.5, 58.6 105.5, 60.2 91.0"
@@ -17771,41 +17769,288 @@
         }
       },
 
+      // =========================================================================
+      // BỘ TÔ MÀU 3D & ÁNH SÁNG ANIME CHO TOÀN BỘ 16 KIỂU TÓC (PROMPT 4)
+      // - Chuyển sắc Gradient: đậm ở chân tóc/đỉnh đầu -> sáng dần thân tóc -> hơi ửng nhạt đuôi tóc
+      // - Ambient Occlusion: lớp bóng tối mềm ở phần tóc sau cổ / sau gáy (dưới cằm) tách lớp trước & sau
+      // - Anime Hair Highlight: dải sáng trắng kem (độ mờ 35%) ziczac mềm + đốm sáng nhỏ trên trán,
+      //   tự động đổi tông sáng hài hòa theo màu tóc người dùng chọn
+      // =========================================================================
+      mixHairHex(hexA, hexB, t) {
+        const parse = (hex) => {
+          const clean = String(hex || "#7A5440").replace("#", "").trim();
+          const full = clean.length === 3
+            ? clean.split("").map((c) => c + c).join("")
+            : clean.padEnd(6, "0").slice(0, 6);
+          const n = parseInt(full, 16);
+          return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+        };
+        const [r1, g1, b1] = parse(hexA);
+        const [r2, g2, b2] = parse(hexB);
+        const k = Math.max(0, Math.min(1, Number(t) || 0));
+        const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+        return `#${toHex(r1 + (r2 - r1) * k)}${toHex(g1 + (g2 - g1) * k)}${toHex(b1 + (b2 - b1) * k)}`;
+      },
+
+      computeHairShading(hairCol) {
+        const main = (hairCol && hairCol.main) || "#7A5440";
+        const dark = (hairCol && hairCol.dark) || "#5C3D2D";
+        const hi   = (hairCol && hairCol.hi)   || "#A47A63";
+        const brightTip = this.mixHairHex(main, hi, 0.85);
+        return {
+          rootColor:     this.mixHairHex(dark, main, 0.24),       // Đậm giàu chiều sâu ở chân tóc / đỉnh đầu
+          midColor:      main,                                    // Tông màu gốc dịu ở thân trên
+          bodyGlow:      this.mixHairHex(main, hi, 0.48),         // Sáng dần mượt mà ở thân tóc
+          tipBlush:      this.mixHairHex(brightTip, "#FFF0E6", 0.28), // Hơi ửng nhạt mềm ở đuôi tóc (ảnh 5)
+          aoShadow:      this.mixHairHex(dark, "#2C1A14", 0.44),  // Bóng tối mềm Ambient Occlusion sau cổ/gáy
+          highlightCream:this.mixHairHex("#FFFDF5", hi, 0.26),    // Trắng kem pha nhẹ tông sáng theo màu tóc
+          highlightSpec: this.mixHairHex("#FFFFFF", hi, 0.14),    // Ánh phản xạ mảnh trắng kem trong suốt
+          rimGlow:       this.mixHairHex("#FFF9F0", hi, 0.42)     // Viền sáng lụa trên vòm đỉnh đầu
+        };
+      },
+
+      // Lớp bóng đổ tách lớp Ambient Occlusion mềm ở phần tóc sau cổ / sau gáy (dưới cằm)
+      renderHairBackAO(hairId, aoId, shade) {
+        const napeShortIds = new Set([
+          "hair-double-buns", "hair-twin-braids", "hair-ponytail",
+          "hair-high-bun", "hair-curly-twintails"
+        ]);
+        const mediumIds = new Set([
+          "hair-bob", "hair-side-tail", "hair-rapunzel-braid"
+        ]);
+
+        if (napeShortIds.has(hairId)) {
+          return `
+            <g class="bm-hair-ao">
+              <path d="M62 126 C78 139, 142 139, 158 126 C158 139, 152 148, 142 151 C124 154, 96 154, 78 151 C68 148, 62 139, 62 126 Z"
+                    fill="url(#${aoId})"/>
+              <ellipse cx="110" cy="143" rx="34" ry="11" fill="${shade.aoShadow}" opacity="0.30"/>
+            </g>
+          `;
+        }
+
+        if (mediumIds.has(hairId)) {
+          return `
+            <g class="bm-hair-ao">
+              <path d="M58 124 C74 139, 146 139, 162 124 C162 142, 155 154, 143 159 C124 162, 96 162, 77 159 C65 154, 58 142, 58 124 Z"
+                    fill="url(#${aoId})"/>
+              <path d="M74 135 C88 147, 132 147, 146 135 C144 148, 134 156, 110 157 C86 156, 76 148, 74 135 Z"
+                    fill="${shade.aoShadow}" opacity="0.32"/>
+            </g>
+          `;
+        }
+
+        // Các kiểu tóc dài / xoăn sóng / nửa buộc / cổ trang / tiên cá / tiên nữ:
+        // Bóng đổ mềm lan tự nhiên dưới cằm và phía sau cổ -> tách bật hoàn toàn tóc trước khỏi tóc sau!
+        return `
+          <g class="bm-hair-ao">
+            <path d="M56 122 C74 139, 146 139, 164 122 C166 150, 158 176, 146 188 C126 196, 94 196, 74 188 C62 176, 54 150, 56 122 Z"
+                  fill="url(#${aoId})"/>
+            <path d="M72 134 C86 148, 134 148, 148 134 C149 156, 140 171, 110 173 C80 171, 71 156, 72 134 Z"
+                  fill="${shade.aoShadow}" opacity="0.34"/>
+          </g>
+        `;
+      },
+
+      // Vệt sáng bóng tóc Anime (Anime Hair Highlight):
+      // Dải ánh sáng trắng kem (opacity="0.35") uốn lượn ziczac mềm + các đốm sáng nhỏ vắt ngang phần tóc mái phía trên trán,
+      // tự động đổi tông sáng hài hòa theo màu tóc người dùng chọn + viền sáng 3D đỉnh đầu (bước cuối ảnh 5)
+      renderAnimeHairHighlight(variant, uid, shade, hairId) {
+        const hiBandId = `bmHairAnimeHi_${uid}`;
+        const hiSpotId = `bmHairSpotHi_${uid}`;
+
+        // Ánh sáng viền đỉnh đầu nhẹ nhàng tạo khối tròn 3D (như bước tô cuối ở ảnh 5)
+        const crownRim = `
+          <path d="M64 46 C76 29, 96 25, 108 27.5 M156 46 C144 29, 124 25, 112 27.5"
+                stroke="${shade.rimGlow}" stroke-width="2.6" stroke-linecap="round" opacity="0.24" fill="none"/>
+        `;
+
+        // 1. Mái bay rẽ ngôi (Ảnh 1)
+        if (variant === "curtain") {
+          return `
+            <g class="bm-hair-anime-highlight">
+              ${crownRim}
+              <!-- Dải sáng ziczac mềm trắng kem (độ mờ 35%) uốn theo 2 cánh mái bay -->
+              <g opacity="0.35">
+                <path d="M63 60 C68 50, 74 47, 79 51 C84 44, 91 41, 96 46 C100 41, 104 40, 107 44 L106 49 C102 46, 98 48, 95 53 C90 48, 84 51, 79 58 C74 54, 68 58, 65 66 Z"
+                      fill="url(#${hiBandId})"/>
+                <path d="M157 60 C152 50, 146 47, 141 51 C136 44, 129 41, 124 46 C120 41, 116 40, 113 44 L114 49 C118 46, 122 48, 125 53 C130 48, 136 51, 141 58 C146 54, 152 58, 155 66 Z"
+                      fill="url(#${hiBandId})"/>
+                <path d="M66 57 C72 48, 77 48, 81 52 C86 45, 92 44, 96 48 C100 44, 103 44, 106 46 M154 57 C148 48, 143 48, 139 52 C134 45, 128 44, 124 48 C120 44, 117 44, 114 46"
+                      stroke="${shade.highlightSpec}" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- Các đốm sáng nhỏ lấp lánh trên thân mái bay -->
+              <ellipse cx="83" cy="54" rx="4.8" ry="2.2" transform="rotate(-24 83 54)" fill="url(#${hiSpotId})" opacity="0.46"/>
+              <ellipse cx="137" cy="54" rx="4.8" ry="2.2" transform="rotate(24 137 54)" fill="url(#${hiSpotId})" opacity="0.46"/>
+              <circle cx="94" cy="48" r="1.9" fill="${shade.highlightSpec}" opacity="0.42"/>
+              <circle cx="126" cy="48" r="1.9" fill="${shade.highlightSpec}" opacity="0.42"/>
+              <circle cx="72" cy="63" r="1.5" fill="${shade.highlightSpec}" opacity="0.35"/>
+              <circle cx="148" cy="63" r="1.5" fill="${shade.highlightSpec}" opacity="0.35"/>
+            </g>
+          `;
+        }
+
+        // 2. Mái bay xoăn bồng (GIỐNG HỆT BƯỚC TÔ MÀU CUỐI ẢNH 5): dải ziczac mềm + cụm đốm sáng bồng bềnh
+        if (variant === "fluffy") {
+          return `
+            <g class="bm-hair-anime-highlight">
+              ${crownRim}
+              <!-- Dải sáng trắng kem ziczac mềm (độ mờ 35%) ôm theo hai tầng mái xoăn bồng -->
+              <g opacity="0.35">
+                <path d="M64 62 C69 51, 76 47, 81 52 C86 45, 93 43, 98 48 C102 44, 106 43, 108 46 L106 53 C102 50, 98 52, 94 57 C89 52, 83 55, 78 62 C73 59, 69 62, 66 69 Z"
+                      fill="url(#${hiBandId})"/>
+                <path d="M156 62 C151 51, 144 47, 139 52 C134 45, 127 43, 122 48 C118 44, 114 43, 112 46 L114 53 C118 50, 122 52, 126 57 C131 52, 137 55, 142 62 C147 59, 151 62, 154 69 Z"
+                      fill="url(#${hiBandId})"/>
+                <path d="M67 59 C73 50, 78 50, 83 54 C88 47, 94 46, 99 50 M153 59 C147 50, 142 50, 137 54 C132 47, 126 46, 121 50"
+                      stroke="${shade.highlightSpec}" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- Cụm đốm sáng tròn/oval trắng kem đặc trưng bước 5–6 ảnh mẫu số 5 -->
+              <ellipse cx="83" cy="57" rx="5.8" ry="2.8" transform="rotate(-20 83 57)" fill="url(#${hiSpotId})" opacity="0.54"/>
+              <ellipse cx="94" cy="52" rx="3.4" ry="2.0" transform="rotate(-12 94 52)" fill="url(#${hiSpotId})" opacity="0.46"/>
+              <circle cx="72" cy="64" r="2.1" fill="${shade.highlightSpec}" opacity="0.44"/>
+              <ellipse cx="137" cy="57" rx="5.8" ry="2.8" transform="rotate(20 137 57)" fill="url(#${hiSpotId})" opacity="0.54"/>
+              <ellipse cx="126" cy="52" rx="3.4" ry="2.0" transform="rotate(12 126 52)" fill="url(#${hiSpotId})" opacity="0.46"/>
+              <circle cx="148" cy="64" r="2.1" fill="${shade.highlightSpec}" opacity="0.44"/>
+            </g>
+          `;
+        }
+
+        // 3. Mái lệch cong mềm (Ảnh 7)
+        if (variant === "side") {
+          return `
+            <g class="bm-hair-anime-highlight">
+              ${crownRim}
+              <!-- Dải sáng trắng kem (độ mờ 35%) ziczac chéo mềm chạy dọc theo nếp mái lệch -->
+              <g opacity="0.35">
+                <path d="M68 58 C75 49, 83 45, 89 49 C96 42, 106 42, 113 48 C121 43, 131 45, 138 52 C143 49, 148 52, 152 58 L149 64 C144 58, 139 56, 134 59 C127 52, 118 51, 111 56 C103 49, 95 50, 88 56 C82 52, 76 56, 71 64 Z"
+                      fill="url(#${hiBandId})"/>
+                <path d="M72 56 C78 49, 85 48, 90 51 C97 45, 106 45, 113 50 C121 46, 130 48, 137 54 C142 52, 146 54, 149 59"
+                      stroke="${shade.highlightSpec}" stroke-width="1.45" stroke-linecap="round" fill="none"/>
+              </g>
+              <ellipse cx="106" cy="49" rx="5.2" ry="2.3" transform="rotate(6 106 49)" fill="url(#${hiSpotId})" opacity="0.48"/>
+              <ellipse cx="129" cy="53" rx="4.4" ry="2.0" transform="rotate(16 129 53)" fill="url(#${hiSpotId})" opacity="0.42"/>
+              <circle cx="84" cy="53" r="1.9" fill="${shade.highlightSpec}" opacity="0.40"/>
+              <circle cx="143" cy="60" r="1.6" fill="${shade.highlightSpec}" opacity="0.36"/>
+            </g>
+          `;
+        }
+
+        // 4. Mái thưa cong bất đối xứng (Mặc định - Ảnh 2, 3, 5, 7):
+        // Vòng sáng ziczac Anime mềm trắng kem (độ mờ 35%) vắt ngang phần tóc mái phía trên trán + các đốm sáng nhỏ
+        return `
+          <g class="bm-hair-anime-highlight">
+            ${crownRim}
+            <!-- Dải ánh sáng trắng kem (độ mờ 35%) uốn lượn ziczac mềm vắt ngang mái trên trán -->
+            <g opacity="0.35">
+              <path d="M66 61
+                       C72 53, 78 51, 83 55
+                       C89 48, 96 47, 101 52
+                       C107 46, 115 46, 120 52
+                       C126 47, 133 49, 138 55
+                       C144 51, 150 54, 154 61
+                       L151 67
+                       C146 61, 141 59, 136 62
+                       C131 56, 124 55, 119 59
+                       C113 54, 106 54, 100 59
+                       C94 55, 88 56, 82 62
+                       C77 58, 72 61, 69 67 Z"
+                    fill="url(#${hiBandId})"/>
+              <!-- Nét phản xạ ziczac mảnh tinh tế chạy trên đỉnh dải sáng -->
+              <path d="M69 59 C75 52, 80 53, 84 56 C90 50, 96 50, 101 54 C107 49, 114 49, 119 54 C125 50, 132 51, 137 56 C142 53, 147 55, 151 60"
+                    stroke="${shade.highlightSpec}" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Các đốm sáng nhỏ màu trắng kem dịu vắt ngang phần mái trên trán -->
+            <ellipse cx="82" cy="58" rx="4.4" ry="2.1" transform="rotate(-16 82 58)" fill="url(#${hiSpotId})" opacity="0.46"/>
+            <ellipse cx="109" cy="53" rx="5.2" ry="2.2" transform="rotate(-4 109 53)" fill="url(#${hiSpotId})" opacity="0.50"/>
+            <ellipse cx="131" cy="56" rx="4.2" ry="2.0" transform="rotate(14 131 56)" fill="url(#${hiSpotId})" opacity="0.44"/>
+            <circle cx="94" cy="54" r="1.8" fill="${shade.highlightSpec}" opacity="0.42"/>
+            <circle cx="121" cy="54" r="1.6" fill="${shade.highlightSpec}" opacity="0.38"/>
+            <circle cx="144" cy="61" r="1.5" fill="${shade.highlightSpec}" opacity="0.35"/>
+          </g>
+        `;
+      },
+
       renderUnifiedHairBase(uid, hairCol, opts = {}) {
         const gId = `bmHairUnified_${uid}`;
-        const orbId = `bmHairOrb_${uid}`;
+        const orbId = `bmHairOrb3D_${uid}`;
+        const aoId = `bmHairAO_${uid}`;
+        const rootId = `bmHairRoot_${uid}`;
+        const hiBandId = `bmHairAnimeHi_${uid}`;
+        const hiSpotId = `bmHairSpotHi_${uid}`;
         const glossId = `bmHairGloss_${uid}`;
         const ink = "#4A3525";
         const hairItem = opts.hairItem || null;
         const hairId = (hairItem && hairItem.id) || "hair-bob";
         const variant = this.getBangsVariantForHair(hairItem);
         const gradY2 = this.getHairGradBottom(hairId);
+        const shade = this.computeHairShading(hairCol);
 
         const defs = `
+          <!-- 1. Chuyển sắc Gradient 3D Anime: đậm ở chân tóc/đỉnh đầu -> sáng dần thân tóc -> hơi ửng nhạt ở đuôi tóc -->
           <linearGradient id="${gId}" gradientUnits="userSpaceOnUse" x1="110" y1="22" x2="110" y2="${gradY2}">
-            <stop offset="0%" stop-color="${hairCol.hi}"/>
-            <stop offset="20%" stop-color="${hairCol.main}"/>
-            <stop offset="76%" stop-color="${hairCol.main}"/>
-            <stop offset="100%" stop-color="${hairCol.dark}"/>
+            <stop offset="0%" stop-color="${shade.rootColor}"/>
+            <stop offset="24%" stop-color="${shade.midColor}"/>
+            <stop offset="62%" stop-color="${shade.bodyGlow}"/>
+            <stop offset="86%" stop-color="${hairCol.hi}"/>
+            <stop offset="100%" stop-color="${shade.tipBlush}"/>
           </linearGradient>
+          <!-- Gradient 3D cho búi tóc củ tỏi / búi cao / búi cổ trang đồng bộ tông chuyển sắc -->
+          <radialGradient id="${orbId}" cx="42%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="${shade.tipBlush}"/>
+            <stop offset="36%" stop-color="${shade.bodyGlow}"/>
+            <stop offset="72%" stop-color="${shade.midColor}"/>
+            <stop offset="100%" stop-color="${shade.rootColor}"/>
+          </radialGradient>
+          <!-- 2. Bóng đổ tách lớp (Ambient Occlusion) mềm phía sau cổ / sau gáy dưới cằm -->
+          <radialGradient id="${aoId}" gradientUnits="userSpaceOnUse" cx="110" cy="145" r="56" fx="110" fy="138">
+            <stop offset="0%" stop-color="${shade.aoShadow}" stop-opacity="0.62"/>
+            <stop offset="44%" stop-color="${shade.aoShadow}" stop-opacity="0.46"/>
+            <stop offset="76%" stop-color="${shade.aoShadow}" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="${shade.aoShadow}" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Bóng chân tóc mềm cực nhẹ tại ngôi đỉnh đầu -->
+          <radialGradient id="${rootId}" gradientUnits="userSpaceOnUse" cx="110" cy="27" r="34">
+            <stop offset="0%" stop-color="${shade.aoShadow}" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="${shade.rootColor}" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="${shade.rootColor}" stop-opacity="0"/>
+          </radialGradient>
+          <!-- 3. Dải ánh sáng Anime trắng kem tự động đổi tông sáng theo màu tóc -->
+          <linearGradient id="${hiBandId}" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="${shade.highlightCream}" stop-opacity="0"/>
+            <stop offset="16%" stop-color="${shade.highlightCream}" stop-opacity="0.96"/>
+            <stop offset="50%" stop-color="${shade.highlightSpec}" stop-opacity="1"/>
+            <stop offset="84%" stop-color="${shade.highlightCream}" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="${shade.highlightCream}" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="${hiSpotId}" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${shade.highlightSpec}" stop-opacity="1"/>
+            <stop offset="58%" stop-color="${shade.highlightCream}" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="${shade.highlightCream}" stop-opacity="0"/>
+          </radialGradient>
         `;
 
-        // 1. Khối Hair Base liền mạch + kiểu sóng / tỉa lọn / búi / bím tương ứng từng kiểu tóc trong Tủ Đồ
+        // Lớp tóc sau liền mạch + lớp bóng đổ Ambient Occlusion tách biệt rõ tóc trước & tóc sau
+        const aoSvg = this.renderHairBackAO(hairId, aoId, shade);
         const under = `
           <g class="bm-hair-base-under" data-hair-id="${hairId}">
             ${this.renderHairBackStyle(hairId, gId, orbId, hairCol, ink)}
+            ${aoSvg}
           </g>
         `;
 
-        // 2. Lớp phủ phía trước: Tóc mái bất đối xứng + 2 lọn chữ S ôm má + Ahoge (hòa liền 100% Hair Base)
+        // Lớp tóc trước: 2 lọn chữ S ôm má + Tóc mái bất đối xứng + chiều sâu chân ngôi + Anime Highlight + Ahoge
         const bangsSvg = this.renderFrontBangs(variant, gId, glossId, hairCol, ink, hairId);
         const locksSvg = this.renderFaceFramingLocks(variant, gId, hairCol, ink, hairId);
+        const rootDepthSvg = `<ellipse cx="110" cy="31" rx="28" ry="12" fill="url(#${rootId})" pointer-events="none"/>`;
+        const highlightSvg = this.renderAnimeHairHighlight(variant, uid, shade, hairId);
         const ahogeSvg = this.renderAhoge(variant, hairCol, ink, Boolean(opts.hideAhoge), hairId);
 
         const over = `
           <g class="bm-hair-base-over" data-bangs="${variant}" data-hair-id="${hairId}">
             ${locksSvg}
             ${bangsSvg}
+            ${rootDepthSvg}
+            ${highlightSvg}
             ${ahogeSvg}
           </g>
         `;

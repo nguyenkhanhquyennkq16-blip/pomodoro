@@ -16822,6 +16822,122 @@
         return "";
       },
 
+      // =========================================================================
+      // CẤU TRÚC KHUNG TÓC LIỀN MẠCH (UNIFIED HAIR BASE - PROMPT 1)
+      // - Một khối nền thống nhất ôm đỉnh đầu (+10.5px trên đỉnh hộp sọ y=35 -> y=24.5),
+      //   chảy mượt qua thái dương nối thẳng xuống đuôi sau, không cắt ngang/thắt eo ở tai.
+      // - Phần chân tóc che tự nhiên >= 40% vùng trán trên (hộp sọ y=35 -> lông mày y=86.5:
+      //   ngôi giữa y=55.5 đạt ~40%, vòm trán hai bên y=61..72 đạt 50%..72%).
+      // - Dùng chung 1 tọa độ biên ngoài & 1 gradient userSpaceOnUse để mặt trước/sau hòa liền 100%.
+      // =========================================================================
+      USE_UNIFIED_HAIR_BASE: true,
+
+      renderUnifiedHairBase(uid, hairCol, opts = {}) {
+        const gId = `bmHairUnified_${uid}`;
+        const glossId = `bmHairGloss_${uid}`;
+        const ink = "#4A3525";
+
+        // Thông số hình học khung đầu chuẩn (tọa độ cục bộ trong bm-head-group):
+        // Hộp sọ: đỉnh y=35, thái dương x=64/156 (y=89), tai y=103, lông mày y=86.5, má dưới (72.19, 125.12)
+        // Điểm chia chính xác theo De Casteljau trên đường biên ngoài tại y=125.12:
+        // Trái: (48, 94) -> C(47.65, 104.07), (47.32, 114.53), (47.31, 125.12)
+        // Phải: (172, 94) -> C(172.35, 104.07), (172.68, 114.53), (172.69, 125.12)
+        const defs = `
+          <linearGradient id="${gId}" gradientUnits="userSpaceOnUse" x1="110" y1="23" x2="110" y2="181">
+            <stop offset="0%" stop-color="${hairCol.hi}"/>
+            <stop offset="22%" stop-color="${hairCol.main}"/>
+            <stop offset="76%" stop-color="${hairCol.main}"/>
+            <stop offset="100%" stop-color="${hairCol.dark}"/>
+          </linearGradient>
+        `;
+
+        // 1. Khối Hair Base liền mạch (đỉnh đầu +10.5px -> thái dương -> nối thẳng xuống đuôi sau, không thắt eo ở tai)
+        const under = `
+          <g class="bm-hair-base-under">
+            <path d="M110 25.0
+                     C95 22.0, 73 25.5, 60.5 44.0
+                     C50.5 59.5, 48.5 76.0, 48.0 94.0
+                     C47.2 117.0, 46.5 142.0, 49.5 166.0
+                     C55.0 174.5, 68.0 178.0, 84.0 176.8
+                     C97.0 179.5, 123.0 179.5, 136.0 176.8
+                     C152.0 178.0, 165.0 174.5, 170.5 166.0
+                     C173.5 142.0, 172.8 117.0, 172.0 94.0
+                     C171.5 76.0, 169.5 59.5, 159.5 44.0
+                     C147.0 25.5, 125.0 22.0, 110 25.0 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Chiều sâu dịu phía sau gáy/cổ (nằm sâu bên trong, hoàn toàn không tạo vết cắt ở hai bên mép tóc) -->
+            <path d="M74 134 C86 147, 134 147, 146 134 L149 175.5 C129 179.5, 91 179.5, 71 175.5 Z"
+                  fill="${hairCol.dark}" opacity="0.28"/>
+            <!-- Nếp chảy dọc rất mảnh dọc thân đuôi sau -->
+            <path d="M58 130 C57.2 147, 58.2 162, 61.2 173 M162 130 C162.8 147, 161.8 162, 158.8 173"
+                  stroke="${hairCol.dark}" stroke-width="1.2" stroke-linecap="round" opacity="0.26" fill="none"/>
+          </g>
+        `;
+
+        // 2. Lớp phủ trùm đỉnh đầu - thái dương - chân tóc che trán liền mạch (chung biên ngoài & chung gradient với under)
+        const over = `
+          <g class="bm-hair-base-over">
+            <!-- Bóng chân tóc mềm nhẹ đổ lên vùng da trán & thái dương -->
+            <path d="M67.5 87.5 C73 73.5, 85 66.5, 99 64.5 C105 63.5, 108.5 61.5, 110 58.8 C111.5 61.5, 115 63.5, 121 64.5 C135 66.5, 147 73.5, 152.5 87.5 L153.5 82.0 C147.5 68.5, 135 62.0, 121 60.0 C115 59.0, 111.5 57.2, 110 54.5 C108.5 57.2, 105 59.0, 99 60.0 C85 62.0, 72.5 68.5, 66.5 82.0 Z"
+                  fill="${ink}" opacity="0.11"/>
+
+            <!-- Khối nền trùm đỉnh + che >=40%-70% trán + ôm mượt thái dương, không viền cắt ngang ở má/tai -->
+            <path d="M47.31 125.12
+                     C47.32 114.53, 47.65 104.07, 48.0 94.0
+                     C48.5 76.0, 50.5 59.5, 60.5 44.0
+                     C73.0 25.5, 95.0 22.0, 110.0 25.0
+                     C125.0 22.0, 147.0 25.5, 159.5 44.0
+                     C169.5 59.5, 171.5 76.0, 172.0 94.0
+                     C172.35 104.07, 172.68 114.53, 172.69 125.12
+                     L147.81 125.12
+                     C152.2 115.5, 154.6 102.5, 152.5 84.0
+                     C147.0 70.0, 135.0 63.0, 121.0 61.0
+                     C115.0 60.0, 111.5 58.2, 110.0 55.5
+                     C108.5 58.2, 105.0 60.0, 99.0 61.0
+                     C85.0 63.0, 73.0 70.0, 67.5 84.0
+                     C65.4 102.5, 67.8 115.5, 72.19 125.12 Z"
+                  fill="url(#${gId})" stroke="none"/>
+
+            <!-- Đường viền ngoài đỉnh đầu -> thái dương khớp từng pixel với khối nền dưới, liền mạch không đứt đoạn -->
+            <path d="M47.31 125.12
+                     C47.32 114.53, 47.65 104.07, 48.0 94.0
+                     C48.5 76.0, 50.5 59.5, 60.5 44.0
+                     C73.0 25.5, 95.0 22.0, 110.0 25.0
+                     C125.0 22.0, 147.0 25.5, 159.5 44.0
+                     C169.5 59.5, 171.5 76.0, 172.0 94.0
+                     C172.35 104.07, 172.68 114.53, 172.69 125.12"
+                  fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Đường chân tóc che trán tự nhiên ôm cong quanh thái dương và nối êm vào đường viền má -->
+            <path d="M72.19 125.12
+                     C67.8 115.5, 65.4 102.5, 67.5 84.0
+                     C73.0 70.0, 85.0 63.0, 99.0 61.0
+                     C105.0 60.0, 108.5 58.2, 110.0 55.5
+                     C111.5 58.2, 115.0 60.0, 121.0 61.0
+                     C135.0 63.0, 147.0 70.0, 152.5 84.0
+                     C154.6 102.5, 152.2 115.5, 147.81 125.12"
+                  fill="none" stroke="${ink}" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Ngôi rẽ đỉnh đầu mảnh tự nhiên & vầng sáng mượt ôm theo độ cong hộp sọ -->
+            <path d="M110.0 25.6 C109.4 35.0, 109.4 45.5, 110.0 55.2"
+                  stroke="${hairCol.dark}" stroke-width="1.45" stroke-linecap="round" opacity="0.56" fill="none"/>
+            <path d="M68 51.5 C81 40.5, 95 39.0, 105 44.2 M152 51.5 C139 40.5, 125 39.0, 115 44.2"
+                  stroke="url(#${glossId})" stroke-width="4.6" stroke-linecap="round" opacity="0.62" fill="none"/>
+            <path d="M60 72 C58 88, 57.5 104, 58.5 120 M160 72 C162 88, 162.5 104, 161.5 120"
+                  stroke="${hairCol.dark}" stroke-width="1.15" stroke-linecap="round" opacity="0.24" fill="none"/>
+          </g>
+        `;
+
+        const anchors = {
+          crownY: 1,
+          clipPos: { x: 147, y: 56, rot: 20 },
+          twinPos: [{ x: 56, y: 74, rot: -18 }, { x: 164, y: 74, rot: 18 }],
+          backBowY: 40
+        };
+
+        return { defs, under, over, anchors };
+      },
+
       buildFigureSVG(override = null, opts = {}) {
         const av = StorageModule.state.avatar || StorageModule.normalizeAvatar(null);
         const eq = { ...av.equipped };
@@ -16852,9 +16968,17 @@
 
         const vb = opts.viewBox || "0 -16 220 280";
         const hideAhoge = Boolean(hatItem && hatItem.closedCrown);
-        const frontHairSvg = hairItem
-          ? paintHair(hideAhoge ? String(hairItem.front || "").replace(/<path class="bm-hair-ahoge"[^>]*\/>/g, "") : hairItem.front)
-          : "";
+        const unifiedHair = this.USE_UNIFIED_HAIR_BASE
+          ? this.renderUnifiedHairBase(uid, hairCol, { hideAhoge, hairItem })
+          : null;
+        const backHairSvg = unifiedHair
+          ? this.softenInk(unifiedHair.under)
+          : (hairItem ? paintHair(hairItem.back) : "");
+        const frontHairSvg = unifiedHair
+          ? this.softenInk(unifiedHair.over)
+          : (hairItem
+            ? paintHair(hideAhoge ? String(hairItem.front || "").replace(/<path class="bm-hair-ahoge"[^>]*\/>/g, "") : hairItem.front)
+            : "");
         const animate = opts.animate !== false;
         const showShadow = opts.showShadow !== false;
         const isDeskWidget = Boolean(opts.isDeskWidget);
@@ -16875,8 +16999,8 @@
         const noseShift  = ' transform="translate(0, 7)"';
         const mouthShift = mouthItem && mouthItem.id !== "mouth-smile" ? ' transform="translate(0, 4.2)"' : ' transform="translate(0, 1.8)"';
 
-        // Điểm neo tự động theo từng kiểu tóc để Nón / Bờm / Kẹp tăm / Nơ đôi luôn ôm khít không bị lệch
-        const hairAnchors = (hairItem && hairItem.anchors) || {};
+        // Điểm neo tự động theo khung tóc liền mạch (hoặc theo kiểu tóc cụ thể)
+        const hairAnchors = (unifiedHair && unifiedHair.anchors) || (hairItem && hairItem.anchors) || {};
         const hatShiftY = (!hatItem || hatItem.id === "hat-none") ? 0 : (Number(hairAnchors.crownY) || 0);
         const hatTransformAttr = hatShiftY ? ` transform="translate(0, ${hatShiftY})"` : "";
         const headAccLayers = this.renderAnchoredHeadAcc(accItem, hairAnchors);
@@ -16899,6 +17023,7 @@
             <clipPath id="bmSeatedClip_${uid}">
               <rect x="-70" y="-44" width="360" height="228"/>
             </clipPath>
+            ${unifiedHair ? unifiedHair.defs : ""}
             <!-- Gradient 3D cho mái tóc trước (phồng sáng nhẹ đỉnh đầu, dịu sâu ở chân mái) -->
             <linearGradient id="bmHairFront_${uid}" x1="50%" y1="0%" x2="50%" y2="100%">
               <stop offset="0%" stop-color="${hairCol.hi}" stop-opacity="0.96"/>
@@ -16995,7 +17120,7 @@
                 <g class="bm-head-group" transform="translate(110, 92) scale(1.08) translate(-110, -92)">
                   ${headAccLayers.back}
                   ${hatItem && hatItem.back ? `<g${hatTransformAttr}>${applyUid(hatItem.back)}</g>` : ""}
-                  ${hairItem ? paintHair(hairItem.back) : ""}
+                  ${backHairSvg}
                 </g>
                 <g transform="translate(110, 141) scale(0.82, 0.85) translate(-110, -141)">
                   ${outfitItem && outfitItem.back ? applyUid(outfitItem.back) : ""}

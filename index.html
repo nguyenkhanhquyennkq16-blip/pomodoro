@@ -16823,19 +16823,340 @@
       },
 
       // =========================================================================
-      // CẤU TRÚC KHUNG TÓC LIỀN MẠCH (UNIFIED HAIR BASE - PROMPT 1)
-      // - Một khối nền thống nhất ôm đỉnh đầu (+10.5px trên đỉnh hộp sọ y=35 -> y=24.5),
-      //   chảy mượt qua thái dương nối thẳng xuống đuôi sau, không cắt ngang/thắt eo ở tai.
-      // - Phần chân tóc che tự nhiên >= 40% vùng trán trên (hộp sọ y=35 -> lông mày y=86.5:
-      //   ngôi giữa y=55.5 đạt ~40%, vòm trán hai bên y=61..72 đạt 50%..72%).
-      // - Dùng chung 1 tọa độ biên ngoài & 1 gradient userSpaceOnUse để mặt trước/sau hòa liền 100%.
+      // CẤU TRÚC KHUNG TÓC LIỀN MẠCH + TÓC MÁI & TÓC MAI CHỮ S + AHOGE (PROMPT 1 & 2)
+      // - Khối Hair Base liền mạch: đỉnh đầu +10.5px trên hộp sọ (y=24.5), chảy mượt qua
+      //   thái dương nối thẳng xuống đuôi sau, không cắt ngang hay thắt eo ở tai.
+      // - Tóc mái (Front Hair): 4 kiểu mái bất đối xứng uốn cong mềm bằng Cubic Bezier
+      //   (Mái thưa cong mềm ảnh 3/7, Mái bay rẽ ngôi ảnh 1, Mái bay xoăn bồng ảnh 5, Mái lệch mềm),
+      //   xóa sạch răng cưa tam giác cứng, che >= 40% vùng trán trên & không che mắt.
+      // - 2 lọn tóc ôm má hình chữ S (Face-framing locks) rủ từ thái dương xuống ngang cằm.
+      // - 1–2 cọng tóc vểnh (Ahoge) cong sinh động trên đỉnh đầu (tự ẩn khi đội nón kín).
       // =========================================================================
       USE_UNIFIED_HAIR_BASE: true,
+
+      getBangsVariantForHair(hairItem) {
+        const id = (hairItem && hairItem.id) || "hair-bob";
+        if (id === "hair-wavy-princess" || id === "hair-mermaid-waves" || id === "hair-celestial-flow") {
+          return "fluffy";   // Mái bay rẽ ngôi bồng xoăn mềm (Ảnh 5)
+        }
+        if (id === "hair-long-straight" || id === "hair-twin-braids" || id === "hair-halfup-bow" ||
+            id === "hair-crown-braid" || id === "hair-butterfly-updo" || id === "hair-rapunzel-braid") {
+          return "curtain";  // Mái bay rẽ ngôi ôm má (Ảnh 1)
+        }
+        if (id === "hair-side-tail") {
+          return "side";     // Mái lệch cong mềm (Ảnh 7)
+        }
+        return "airy";       // Mái thưa cong bất đối xứng (Ảnh 3 & 7 - mặc định)
+      },
+
+      renderFrontBangs(variant, gId, glossId, hairCol, ink) {
+        // Mọi biến thể mái đều dùng chung đường biên ngoài trùng khớp 100% với Hair Base:
+        // (47.31, 125.12) -> C(47.32, 114.53) (47.65, 104.07) (48.0, 94.0)
+        // -> C(48.5, 76.0) (50.5, 59.5) (60.5, 44.0) -> C(73.0, 25.5) (95.0, 22.0) (110.0, 25.0)
+        // -> C(125.0, 22.0) (147.0, 25.5) (159.5, 44.0) -> C(169.5, 59.5) (171.5, 76.0) (172.0, 94.0)
+        // -> C(172.35, 104.07) (172.68, 114.53) (172.69, 125.12)
+        const outerCrownPath = `M47.31 125.12
+          C47.32 114.53, 47.65 104.07, 48.0 94.0
+          C48.5 76.0, 50.5 59.5, 60.5 44.0
+          C73.0 25.5, 95.0 22.0, 110.0 25.0
+          C125.0 22.0, 147.0 25.5, 159.5 44.0
+          C169.5 59.5, 171.5 76.0, 172.0 94.0
+          C172.35 104.07, 172.68 114.53, 172.69 125.12`;
+
+        // 1. KIỂU MÁI BAY RẼ NGÔI (Ảnh 1): rẽ ngôi nhẹ lệch 1px, 2 cánh mái dày-mỏng uốn cong mềm ôm trán & thái dương
+        if (variant === "curtain") {
+          return `
+            <!-- Bóng đổ mềm của hai cánh mái bay lên trán -->
+            <path d="M64 93 C76 84, 92 74, 103 61 C107 57, 109 55, 110 58 C113 65, 127 77, 149 91 L153 84 C139 71, 122 60, 110 51 C98 60, 80 70, 66 84 Z"
+                  fill="${ink}" opacity="0.11"/>
+            <!-- Khối mái bay rẽ ngôi liền mạch với đỉnh đầu & thái dương -->
+            <path d="${outerCrownPath}
+                     L147.81 125.12
+                     C151.8 115.0, 153.8 102.0, 152.2 88.5
+                     C146.5 85.0, 139.0 80.5, 132.5 75.5
+                     C124.5 69.2, 117.5 61.5, 112.2 55.2
+                     C111.0 53.8, 109.2 53.8, 108.0 55.4
+                     C103.0 62.2, 95.8 70.5, 86.2 77.0
+                     C79.5 81.5, 72.5 85.5, 67.2 88.8
+                     C65.8 102.0, 68.0 115.0, 72.19 125.12 Z"
+                  fill="url(#${gId})" stroke="none"/>
+            <!-- Hai lọn mái bay phụ bất đối xứng ôm cong vào vầng trán (dày mỏng xen kẽ, không đối xứng cứng) -->
+            <path d="M107.5 48.0 C96.0 54.0, 82.0 64.5, 70.5 84.5 C76.0 83.2, 84.5 78.2, 93.5 70.5 C99.8 65.0, 104.8 59.0, 108.4 54.5 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M111.8 48.5 C122.5 53.5, 136.5 63.5, 148.8 83.2 C142.2 82.0, 134.8 77.5, 127.0 71.2 C121.5 66.8, 116.8 61.5, 112.4 55.2 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Lọn tóc con mảnh lơ thơ lệch bên phải cho cảm giác tóc thật -->
+            <path d="M111.2 54.2 C113.5 61.8, 117.8 69.5, 123.5 74.8 C120.0 69.2, 116.8 62.5, 114.6 56.2 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Viền ngoài liền mạch với Hair Base -->
+            <path d="${outerCrownPath}" fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Đường ngôi rẽ tự nhiên + nếp tóc chảy dọc mềm mượt theo hai bên mái bay -->
+            <path d="M109.6 25.5 C109.0 34.5, 109.0 44.5, 109.8 54.2"
+                  stroke="${hairCol.dark}" stroke-width="1.5" stroke-linecap="round" opacity="0.62" fill="none"/>
+            <path d="M98 34 C84 44, 73 59, 66 78 M122 34 C136 44, 147 59, 154 78 M89 47 C79 57, 73 68, 69 81 M131 47 C141 57, 147 68, 151 81"
+                  stroke="${hairCol.dark}" stroke-width="1.2" stroke-linecap="round" opacity="0.34" fill="none"/>
+            <path d="M68 50 C81 39.5, 95 38.5, 105 44.5 M152 50 C139 39.5, 125 38.5, 115 44.5"
+                  stroke="url(#${glossId})" stroke-width="4.8" stroke-linecap="round" opacity="0.66" fill="none"/>
+          `;
+        }
+
+        // 2. KIỂU MÁI BAY XOĂN BỒNG MỀM (Ảnh 5): hai tầng mái bay bồng bềnh uốn sóng mềm mại quanh trán
+        if (variant === "fluffy") {
+          return `
+            <path d="M65 92 C78 86, 94 79, 106 64 C109 60, 111 60, 114 64 C124 78, 140 86, 154 92 L155 83 C141 72, 126 60, 111 53 C96 60, 80 72, 65 83 Z"
+                  fill="${ink}" opacity="0.12"/>
+            <path d="${outerCrownPath}
+                     L147.81 125.12
+                     C152.0 115.0, 154.0 102.0, 152.5 87.5
+                     C144.0 87.0, 134.5 82.0, 126.5 74.5
+                     C120.5 68.8, 115.5 62.5, 111.5 56.8
+                     C107.0 63.0, 100.8 70.5, 92.8 76.8
+                     C84.5 83.2, 75.0 87.2, 67.5 87.5
+                     C66.0 102.0, 68.0 115.0, 72.19 125.12 Z"
+                  fill="url(#${gId})" stroke="none"/>
+            <!-- Tầng mái xoăn bồng bất đối xứng bên trái (lọn dày uốn chữ S mềm + lọn mảnh) -->
+            <path d="M108.5 46.5 C95.0 51.0, 80.5 60.5, 70.0 78.5 C66.8 84.0, 70.8 89.2, 78.5 87.0 C87.8 84.2, 97.0 77.2, 103.8 68.5 C106.8 64.5, 109.2 60.2, 110.2 56.2 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Tầng mái xoăn bồng bất đối xứng bên phải (hơi khác nhịp, rủ mềm hơn) -->
+            <path d="M112.5 47.0 C125.8 52.0, 139.5 61.5, 149.8 79.0 C152.8 84.2, 148.5 89.0, 141.0 86.5 C132.5 83.6, 124.2 76.5, 118.0 68.2 C115.2 64.2, 113.0 60.2, 111.5 56.5 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Lọn mái xoăn tơ mảnh rủ nhẹ vào giữa trán (không chạm lông mày) -->
+            <path d="M109.2 55.2 C106.2 63.5, 102.0 71.5, 96.5 76.8 C100.8 73.5, 105.5 67.2, 109.8 58.2 Z"
+                  fill="url(#${gId})" stroke="${ink}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${outerCrownPath}" fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M110.8 25.5 C111.5 35.0, 111.4 45.0, 110.6 55.8"
+                  stroke="${hairCol.dark}" stroke-width="1.5" stroke-linecap="round" opacity="0.6" fill="none"/>
+            <path d="M94 37 C82 47, 74 60, 72 76 M127 37 C139 47, 146 60, 148 76"
+                  stroke="${hairCol.dark}" stroke-width="1.25" stroke-linecap="round" opacity="0.34" fill="none"/>
+            <!-- Đốm sáng bồng bềnh mềm kiểu ảnh 5 -->
+            <path d="M70 54 C80 44, 92 43, 101 48 M150 54 C140 44, 128 43, 119 48"
+                  stroke="url(#${glossId})" stroke-width="5.2" stroke-linecap="round" opacity="0.72" fill="none"/>
+            <ellipse cx="83" cy="63" rx="5.2" ry="2.4" transform="rotate(-18 83 63)" fill="#FFFDF9" opacity="0.48"/>
+            <ellipse cx="137" cy="63" rx="5.0" ry="2.3" transform="rotate(18 137 63)" fill="#FFFDF9" opacity="0.46"/>
+          `;
+        }
+
+        // 3. KIỂU MÁI LỆCH CONG MỀM (Ảnh 7 hàng 2 trái): rẽ lệch nhẹ bên trái, mái cong chảy mềm vắt sang phải
+        if (variant === "side") {
+          return `
+            <path d="M66 86 C76 74, 88 64, 93 58 C105 71, 126 84, 152 91 L153 84 C132 76, 110 64, 94 52 C84 62, 74 71, 66 81 Z"
+                  fill="${ink}" opacity="0.11"/>
+            <path d="${outerCrownPath}
+                     L147.81 125.12
+                     C152.0 115.0, 154.2 102.5, 152.5 87.5
+                     C140.5 86.2, 126.5 82.8, 115.0 77.2
+                     C112.5 80.5, 109.2 83.0, 105.5 83.8
+                     C107.2 79.2, 107.0 74.0, 105.2 69.8
+                     C100.8 65.5, 96.8 61.5, 93.2 57.5
+                     C88.5 64.5, 81.2 72.8, 72.5 80.2
+                     C69.8 82.5, 68.0 84.5, 67.2 86.5
+                     C65.8 102.0, 68.0 115.0, 72.19 125.12 Z"
+                  fill="url(#${gId})" stroke="none"/>
+            <!-- Viền biên mái lệch mềm uốn cong (không nhọn răng cưa) -->
+            <path d="M67.2 86.5
+                     C75.5 78.2, 86.0 68.0, 93.2 57.5
+                     C97.8 63.2, 102.8 68.0, 106.8 72.2
+                     C107.8 76.2, 107.2 80.5, 105.5 83.8
+                     C109.6 82.8, 113.2 80.2, 115.2 77.0
+                     C126.5 83.2, 140.5 86.5, 152.5 87.5"
+                  fill="none" stroke="${ink}" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${outerCrownPath}" fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M92 31 C91 40, 91.5 49, 93.2 57.2"
+                  stroke="${hairCol.dark}" stroke-width="1.45" stroke-linecap="round" opacity="0.58" fill="none"/>
+            <path d="M95 45 C107 58, 123 70, 144 79 M104 41 C117 53, 132 64, 149 74 M87 46 C80 56, 74 67, 70 78"
+                  stroke="${hairCol.dark}" stroke-width="1.2" stroke-linecap="round" opacity="0.32" fill="none"/>
+            <path d="M72 52 C88 41, 114 41, 144 54"
+                  stroke="url(#${glossId})" stroke-width="4.8" stroke-linecap="round" opacity="0.64" fill="none"/>
+          `;
+        }
+
+        // 4. KIỂU MÁI THƯA CONG MỀM BẤT ĐỐI XỨNG (Ảnh 3 & 7 - MẶC ĐỊNH):
+        // Xóa sạch răng cưa đều! Gồm các lọn mái dày - mỏng xen kẽ, hơi uốn cong nhẹ sang phải,
+        // điểm rơi mềm ở y=83..89.5 (phủ tự nhiên >50% trán, trên lông mày/mắt, có khe thở da trán rất nhẹ).
+        return `
+          <!-- Bóng đổ mềm uốn lượn ngay dưới chân các lọn mái thưa -->
+          <path d="M68 88 C75 91.5, 83 91.8, 90 88.2 C95 92.2, 105 92.8, 113 89.2 C119 92.2, 128 92.5, 136 88.8 C142 91.2, 148 90.5, 153 87.2 L153 81.5 C135 84.0, 86 84.0, 68 81.5 Z"
+                fill="${ink}" opacity="0.11"/>
+
+          <!-- Khối trùm đỉnh đầu + mái thưa cong bất đối xứng liền mạch (chung biên ngoài với Hair Base) -->
+          <path d="${outerCrownPath}
+                   L147.81 125.12
+                   C151.8 115.0, 154.0 102.5, 152.5 85.0
+                   C147.5 86.2, 142.8 86.5, 138.8 84.8
+                   C137.2 80.5, 135.8 75.5, 134.8 71.2
+                   C134.5 77.5, 133.2 83.8, 129.0 87.8
+                   C124.2 89.2, 119.5 87.2, 117.2 82.8
+                   C116.2 77.5, 115.6 72.5, 115.2 68.5
+                   C114.6 76.2, 112.4 84.2, 107.2 88.8
+                   C103.5 89.5, 100.2 87.0, 99.0 82.5
+                   C98.2 77.2, 98.0 72.5, 98.2 69.0
+                   C96.5 76.2, 93.2 83.2, 87.5 87.2
+                   C83.5 88.0, 80.0 85.8, 78.6 81.5
+                   C77.8 77.5, 77.4 74.0, 77.2 71.5
+                   C75.5 77.5, 72.2 82.8, 67.5 85.2
+                   C66.0 102.5, 68.2 115.0, 72.19 125.12 Z"
+                fill="url(#${gId})" stroke="none"/>
+
+          <!-- Lọn mái mỏng phụ uốn cong nhẹ sang phải chồng lên trên tạo chiều sâu nhiều lớp như ảnh 3 -->
+          <path d="M107.5 44.0 C105.0 56.0, 102.8 70.5, 104.2 83.5 C106.2 87.5, 110.2 88.8, 113.2 86.2 C115.2 78.0, 115.0 64.0, 112.2 46.5 Z"
+                fill="url(#${gId})" stroke="none" opacity="0.92"/>
+          <path d="M119.5 47.0 C122.5 58.0, 125.8 71.0, 130.8 83.0 C133.5 86.2, 137.5 86.8, 139.8 84.2 C139.2 74.5, 135.2 60.5, 128.0 48.0 Z"
+                fill="url(#${gId})" stroke="none" opacity="0.9"/>
+
+          <!-- Đường viền ngoài đỉnh đầu -> thái dương trùng khít 100% Hair Base -->
+          <path d="${outerCrownPath}" fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Viền chân mái cong bất đối xứng (mềm mại, uốn lượn tự nhiên, không có góc nhọn tam giác cứng) -->
+          <path d="M67.5 85.2
+                   C72.2 82.8, 75.5 77.5, 77.2 71.5
+                   C77.4 74.0, 77.8 77.5, 78.6 81.5
+                   C80.0 85.8, 83.5 88.0, 87.5 87.2
+                   C93.2 83.2, 96.5 76.2, 98.2 69.0
+                   C98.0 72.5, 98.2 77.2, 99.0 82.5
+                   C100.2 87.0, 103.5 89.5, 107.2 88.8
+                   C112.4 84.2, 114.6 76.2, 115.2 68.5
+                   C115.6 72.5, 116.2 77.5, 117.2 82.8
+                   C119.5 87.2, 124.2 89.2, 129.0 87.8
+                   C133.2 83.8, 134.5 77.5, 134.8 71.2
+                   C135.8 75.5, 137.2 80.5, 138.8 84.8
+                   C142.8 86.5, 147.5 86.2, 152.5 85.0"
+                fill="none" stroke="${ink}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Các nét tơ tóc mảnh đổ từ xoáy đỉnh đầu xuống từng lọn mái tạo độ tơi thật -->
+          <path d="M107.5 31.0 C102.0 43.0, 98.5 56.5, 98.2 69.0
+                   M109.5 31.5 C112.5 43.5, 114.8 56.5, 115.2 68.5
+                   M102.0 34.0 C91.0 46.5, 83.5 60.5, 79.2 76.0
+                   M116.5 34.0 C127.5 46.0, 134.5 59.5, 136.8 75.0
+                   M108.5 48.0 C107.2 60.5, 106.2 73.5, 106.8 84.5
+                   M121.0 48.5 C124.2 60.0, 126.5 72.5, 128.0 83.2"
+                stroke="${hairCol.dark}" stroke-width="1.15" stroke-linecap="round" opacity="0.36" fill="none"/>
+
+          <!-- Dải bóng lụa cong mượt vắt ngang mái (kiểu ảnh 2 & 3) -->
+          <path d="M71 58.5 C86 49.5, 102 48.0, 114 50.8 C126 53.5, 139 53.5, 150 59.5"
+                stroke="url(#${glossId})" stroke-width="5.0" stroke-linecap="round" opacity="0.68" fill="none"/>
+          <path d="M84 65.5 C94 61.5, 106 61.0, 116 62.5"
+                stroke="#FFFDF9" stroke-width="1.9" stroke-linecap="round" opacity="0.45" fill="none"/>
+        `;
+      },
+
+      renderFaceFramingLocks(variant, gId, hairCol, ink) {
+        // 2 lọn tóc mai mảnh uốn hình chữ S nhẹ rủ từ thái dương xuống ngang cằm (y=76 -> y=140),
+        // ôm sát viền hai bên má (không che mắt x=74.4..97.8 & 122.2..145.6) giúp mặt nhỏ nhắn, bầu bĩnh!
+        const isWavy = (variant === "fluffy" || variant === "curtain");
+        if (isWavy) {
+          // Lọn chữ S uốn sóng mềm hơi bồng hơn cho kiểu mái bay rẽ ngôi (Ảnh 1 & 5)
+          return `
+            <g class="bm-face-framing-locks">
+              <!-- Lọn ôm má trái hình chữ S mềm mại rủ xuống ngang cằm -->
+              <path d="M62.0 74.0
+                       C55.5 90.0, 56.2 110.0, 64.2 126.5
+                       C68.5 135.2, 75.5 141.2, 83.2 141.5
+                       C77.5 137.0, 73.2 130.5, 70.2 121.8
+                       C66.2 110.0, 65.5 96.5, 68.8 81.5 Z"
+                    fill="url(#${gId})" stroke="none"/>
+              <path d="M68.8 81.5
+                       C65.5 96.5, 66.2 110.0, 70.2 121.8
+                       C73.2 130.5, 77.5 137.0, 83.2 141.5
+                       C75.5 141.2, 68.5 135.2, 64.2 126.5
+                       C58.8 115.5, 57.0 102.5, 59.2 88.5"
+                    fill="none" stroke="${ink}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Sợi tơ phụ chữ S mỏng bên má trái -->
+              <path d="M65.8 92.0 C63.2 105.0, 65.5 119.5, 72.8 131.5 C75.2 135.2, 78.2 138.0, 81.0 139.8"
+                    stroke="${hairCol.dark}" stroke-width="1.05" stroke-linecap="round" opacity="0.34" fill="none"/>
+
+              <!-- Lọn ôm má phải hình chữ S bất đối xứng nhẹ (mềm tự nhiên, không cứng) -->
+              <path d="M158.0 74.0
+                       C164.5 90.5, 163.5 110.5, 155.8 126.8
+                       C151.5 135.4, 144.8 140.8, 137.5 140.5
+                       C143.0 136.2, 147.2 129.8, 150.0 121.2
+                       C153.8 109.5, 154.5 96.2, 151.2 81.5 Z"
+                    fill="url(#${gId})" stroke="none"/>
+              <path d="M151.2 81.5
+                       C154.5 96.2, 153.8 109.5, 150.0 121.2
+                       C147.2 129.8, 143.0 136.2, 137.5 140.5
+                       C144.8 140.8, 151.5 135.4, 155.8 126.8
+                       C161.2 115.5, 163.0 102.5, 160.8 88.5"
+                    fill="none" stroke="${ink}" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M154.2 92.0 C156.8 105.0, 154.5 119.5, 147.5 131.0 C145.2 134.8, 142.2 137.5, 139.5 139.0"
+                    stroke="${hairCol.dark}" stroke-width="1.05" stroke-linecap="round" opacity="0.34" fill="none"/>
+            </g>
+          `;
+        }
+
+        // Lọn chữ S mảnh thanh thoát ôm sát má (Ảnh 3 & 7)
+        return `
+          <g class="bm-face-framing-locks">
+            <!-- Lọn chữ S trái rủ mềm từ thái dương xuống ngang cằm -->
+            <path d="M62.2 76.0
+                     C57.0 92.5, 58.0 113.5, 65.5 129.0
+                     C69.8 137.2, 76.2 141.5, 82.8 140.5
+                     C77.8 136.5, 73.5 130.2, 70.2 121.8
+                     C65.5 109.8, 65.0 95.5, 68.4 81.5 Z"
+                  fill="url(#${gId})" stroke="none"/>
+            <path d="M68.4 81.5
+                     C65.0 95.5, 65.5 109.8, 70.2 121.8
+                     C73.5 130.2, 77.8 136.5, 82.8 140.5
+                     C76.2 141.5, 69.8 137.2, 65.5 129.0
+                     C60.5 118.5, 58.6 105.5, 60.2 91.0"
+                  fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M65.8 94.0 C63.8 107.0, 66.2 120.8, 73.2 132.2"
+                  stroke="${hairCol.dark}" stroke-width="1.0" stroke-linecap="round" opacity="0.32" fill="none"/>
+
+            <!-- Lọn chữ S phải mảnh ôm sát má phải (bất đối xứng tự nhiên nhẹ) -->
+            <path d="M157.8 76.0
+                     C163.0 92.5, 162.0 113.5, 154.5 128.5
+                     C150.2 136.5, 144.2 140.8, 137.8 139.6
+                     C142.8 135.8, 146.8 129.6, 150.0 121.2
+                     C154.5 109.5, 155.0 95.5, 151.6 81.5 Z"
+                  fill="url(#${gId})" stroke="none"/>
+            <path d="M151.6 81.5
+                     C155.0 95.5, 154.5 109.5, 150.0 121.2
+                     C146.8 129.6, 142.8 135.8, 137.8 139.6
+                     C144.2 140.8, 150.2 136.5, 154.5 128.5
+                     C159.5 118.2, 161.4 105.2, 159.8 91.0"
+                  fill="none" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M154.2 94.0 C156.2 107.0, 153.8 120.8, 147.0 131.8"
+                  stroke="${hairCol.dark}" stroke-width="1.0" stroke-linecap="round" opacity="0.32" fill="none"/>
+          </g>
+        `;
+      },
+
+      renderAhoge(variant, hairCol, ink, hideAhoge) {
+        if (hideAhoge) return "";
+        // 1–2 cọng tóc vểnh (Ahoge) mềm mại trên đỉnh đầu (y=25 -> y=10.5..14), tự động ẩn khi đội nón kín
+        if (variant === "curtain" || variant === "fluffy") {
+          return `
+            <g class="bm-hair-ahoge-group">
+              <path class="bm-hair-ahoge" d="M109.5 25.4 C108.5 16.5, 114.2 10.5, 121.8 12.2 C116.8 14.5, 113.8 19.2, 112.4 25.2 Z"
+                    fill="${hairCol.main}" stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="bm-hair-ahoge" d="M108.2 25.2 C105.0 19.2, 100.8 16.5, 97.2 17.8 C101.2 18.8, 104.2 21.5, 106.2 25.0 Z"
+                    fill="${hairCol.hi}" stroke="${ink}" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          `;
+        }
+        if (variant === "side") {
+          return `
+            <g class="bm-hair-ahoge-group">
+              <path class="bm-hair-ahoge" d="M97.0 25.2 C94.2 17.5, 99.5 11.2, 107.5 12.6 C102.5 15.0, 100.2 19.5, 99.8 25.0 Z"
+                    fill="${hairCol.main}" stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          `;
+        }
+        return `
+          <g class="bm-hair-ahoge-group">
+            <path class="bm-hair-ahoge" d="M108.8 25.2 C106.2 15.8, 113.2 9.8, 121.2 12.8 C115.8 14.5, 112.5 19.0, 111.6 25.2 Z"
+                  fill="${hairCol.main}" stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="bm-hair-ahoge" d="M111.6 25.0 C115.2 19.8, 119.5 18.0, 123.5 19.4 C119.4 20.4, 116.2 22.4, 113.8 25.2 Z"
+                  fill="${hairCol.hi}" stroke="${ink}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        `;
+      },
 
       renderUnifiedHairBase(uid, hairCol, opts = {}) {
         const gId = `bmHairUnified_${uid}`;
         const glossId = `bmHairGloss_${uid}`;
         const ink = "#4A3525";
+        const variant = this.getBangsVariantForHair(opts.hairItem);
 
         // Thông số hình học khung đầu chuẩn (tọa độ cục bộ trong bm-head-group):
         // Hộp sọ: đỉnh y=35, thái dương x=64/156 (y=89), tai y=103, lông mày y=86.5, má dưới (72.19, 125.12)
@@ -16865,72 +17186,29 @@
                      C171.5 76.0, 169.5 59.5, 159.5 44.0
                      C147.0 25.5, 125.0 22.0, 110 25.0 Z"
                   fill="url(#${gId})" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Chiều sâu dịu phía sau gáy/cổ (nằm sâu bên trong, hoàn toàn không tạo vết cắt ở hai bên mép tóc) -->
             <path d="M74 134 C86 147, 134 147, 146 134 L149 175.5 C129 179.5, 91 179.5, 71 175.5 Z"
                   fill="${hairCol.dark}" opacity="0.28"/>
-            <!-- Nếp chảy dọc rất mảnh dọc thân đuôi sau -->
             <path d="M58 130 C57.2 147, 58.2 162, 61.2 173 M162 130 C162.8 147, 161.8 162, 158.8 173"
                   stroke="${hairCol.dark}" stroke-width="1.2" stroke-linecap="round" opacity="0.26" fill="none"/>
           </g>
         `;
 
-        // 2. Lớp phủ trùm đỉnh đầu - thái dương - chân tóc che trán liền mạch (chung biên ngoài & chung gradient với under)
+        // 2. Lớp phủ phía trước: Tóc mái bất đối xứng + 2 lọn chữ S ôm má + Ahoge đỉnh đầu (hòa liền 100% Hair Base)
+        const bangsSvg = this.renderFrontBangs(variant, gId, glossId, hairCol, ink);
+        const locksSvg = this.renderFaceFramingLocks(variant, gId, hairCol, ink);
+        const ahogeSvg = this.renderAhoge(variant, hairCol, ink, Boolean(opts.hideAhoge));
+
         const over = `
-          <g class="bm-hair-base-over">
-            <!-- Bóng chân tóc mềm nhẹ đổ lên vùng da trán & thái dương -->
-            <path d="M67.5 87.5 C73 73.5, 85 66.5, 99 64.5 C105 63.5, 108.5 61.5, 110 58.8 C111.5 61.5, 115 63.5, 121 64.5 C135 66.5, 147 73.5, 152.5 87.5 L153.5 82.0 C147.5 68.5, 135 62.0, 121 60.0 C115 59.0, 111.5 57.2, 110 54.5 C108.5 57.2, 105 59.0, 99 60.0 C85 62.0, 72.5 68.5, 66.5 82.0 Z"
-                  fill="${ink}" opacity="0.11"/>
-
-            <!-- Khối nền trùm đỉnh + che >=40%-70% trán + ôm mượt thái dương, không viền cắt ngang ở má/tai -->
-            <path d="M47.31 125.12
-                     C47.32 114.53, 47.65 104.07, 48.0 94.0
-                     C48.5 76.0, 50.5 59.5, 60.5 44.0
-                     C73.0 25.5, 95.0 22.0, 110.0 25.0
-                     C125.0 22.0, 147.0 25.5, 159.5 44.0
-                     C169.5 59.5, 171.5 76.0, 172.0 94.0
-                     C172.35 104.07, 172.68 114.53, 172.69 125.12
-                     L147.81 125.12
-                     C152.2 115.5, 154.6 102.5, 152.5 84.0
-                     C147.0 70.0, 135.0 63.0, 121.0 61.0
-                     C115.0 60.0, 111.5 58.2, 110.0 55.5
-                     C108.5 58.2, 105.0 60.0, 99.0 61.0
-                     C85.0 63.0, 73.0 70.0, 67.5 84.0
-                     C65.4 102.5, 67.8 115.5, 72.19 125.12 Z"
-                  fill="url(#${gId})" stroke="none"/>
-
-            <!-- Đường viền ngoài đỉnh đầu -> thái dương khớp từng pixel với khối nền dưới, liền mạch không đứt đoạn -->
-            <path d="M47.31 125.12
-                     C47.32 114.53, 47.65 104.07, 48.0 94.0
-                     C48.5 76.0, 50.5 59.5, 60.5 44.0
-                     C73.0 25.5, 95.0 22.0, 110.0 25.0
-                     C125.0 22.0, 147.0 25.5, 159.5 44.0
-                     C169.5 59.5, 171.5 76.0, 172.0 94.0
-                     C172.35 104.07, 172.68 114.53, 172.69 125.12"
-                  fill="none" stroke="${ink}" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Đường chân tóc che trán tự nhiên ôm cong quanh thái dương và nối êm vào đường viền má -->
-            <path d="M72.19 125.12
-                     C67.8 115.5, 65.4 102.5, 67.5 84.0
-                     C73.0 70.0, 85.0 63.0, 99.0 61.0
-                     C105.0 60.0, 108.5 58.2, 110.0 55.5
-                     C111.5 58.2, 115.0 60.0, 121.0 61.0
-                     C135.0 63.0, 147.0 70.0, 152.5 84.0
-                     C154.6 102.5, 152.2 115.5, 147.81 125.12"
-                  fill="none" stroke="${ink}" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Ngôi rẽ đỉnh đầu mảnh tự nhiên & vầng sáng mượt ôm theo độ cong hộp sọ -->
-            <path d="M110.0 25.6 C109.4 35.0, 109.4 45.5, 110.0 55.2"
-                  stroke="${hairCol.dark}" stroke-width="1.45" stroke-linecap="round" opacity="0.56" fill="none"/>
-            <path d="M68 51.5 C81 40.5, 95 39.0, 105 44.2 M152 51.5 C139 40.5, 125 39.0, 115 44.2"
-                  stroke="url(#${glossId})" stroke-width="4.6" stroke-linecap="round" opacity="0.62" fill="none"/>
-            <path d="M60 72 C58 88, 57.5 104, 58.5 120 M160 72 C162 88, 162.5 104, 161.5 120"
-                  stroke="${hairCol.dark}" stroke-width="1.15" stroke-linecap="round" opacity="0.24" fill="none"/>
+          <g class="bm-hair-base-over" data-bangs="${variant}">
+            ${locksSvg}
+            ${bangsSvg}
+            ${ahogeSvg}
           </g>
         `;
 
         const anchors = {
           crownY: 1,
-          clipPos: { x: 147, y: 56, rot: 20 },
+          clipPos: variant === "side" ? { x: 74, y: 58, rot: -20 } : { x: 147, y: 56, rot: 20 },
           twinPos: [{ x: 56, y: 74, rot: -18 }, { x: 164, y: 74, rot: 18 }],
           backBowY: 40
         };
